@@ -734,7 +734,37 @@ Dart-сторона: `lib/data/services/platform_device_repository.dart`.
 только на реальном Android-устройстве (в эмуляторе нет датчика шагов).
 В браузере экран «Устройство» честно пишет «Доступно на Android-телефоне».
 
-## 16. План по неделям
+## 16. Неделя 12 — CI/CD (GitHub Actions)
+
+Файл: [`.github/workflows/build.yml`](.github/workflows/build.yml). Запускается
+на каждый пуш и pull request.
+
+```mermaid
+flowchart LR
+    push[push / PR] --> checks[Анализ и тесты<br/>format · analyze · test --coverage<br/>порог покрытия 40%]
+    push --> integration[Integration-тест<br/>Linux + xvfb]
+    checks --> android[Android<br/>APK + AAB, --obfuscate]
+    checks --> web[Web<br/>flutter build web]
+    android -->|main| release[Releases: APK, AAB]
+    web -->|main| pages[GitHub Pages]
+```
+
+| Job | Шаги |
+|---|---|
+| **Анализ и тесты** | `flutter pub get` → `dart format --set-exit-if-changed` → `flutter analyze` → `flutter test --coverage` → `dart run tool/coverage.dart --min 40` (таблица покрытия на странице запуска, `lcov.info` — артефакт) |
+| **Integration-тест** | сборка Linux-версии и запуск сквозного сценария под виртуальным экраном (`xvfb-run`) |
+| **Android** | `flutter build apk` и `flutter build appbundle` (release, `--obfuscate --split-debug-info`) → артефакты APK, AAB и символы отладки |
+| **Web** | `flutter build web` → артефакт для Pages |
+| **Публикация** (только основная ветка) | APK и AAB в Releases, web на GitHub Pages |
+
+Сборки ждут прохождения проверок (`needs: checks`): APK не собирается из
+кода, который не прошёл анализ или тесты. `concurrency` отменяет устаревший
+запуск при новом пуше в ту же ветку.
+
+**Скачать сборку:** вкладка **Actions** → нужный запуск → внизу **Artifacts**
+(`habit-study-tracker-apk`, `habit-study-tracker-aab`, `coverage-lcov`).
+
+## 17. План по неделям
 
 | Неделя | Тема | Статус |
 |---|---|---|
@@ -749,8 +779,8 @@ Dart-сторона: `lib/data/services/platform_device_repository.dart`.
 | 9 | Google Maps, геолокация (места для привычек) | ✅ |
 | 10 | Производительность, DevTools | ✅ |
 | 11 | Камера/датчики, Platform Channel (Kotlin) | ✅ |
-| 12 | CI/CD (GitHub Actions) | ⏳ |
-| 13 | Тестирование, покрытие > 40% | ⏳ (уже ~87%) |
+| 12 | CI/CD (GitHub Actions) | ✅ |
+| 13 | Тестирование, покрытие > 40% | ⏳ (уже ~83%) |
 | 14 | Release-сборка, Crashlytics | ⏳ |
 
 Шпаргалка по коду для защиты: [`docs/defense_guide.md`](docs/defense_guide.md).
