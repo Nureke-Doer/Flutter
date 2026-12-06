@@ -1037,4 +1037,95 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get historyAll => 'Вся история отметок';
+
+  @override
+  String get deviceTitle => 'Устройство и датчики';
+
+  @override
+  String get deviceAndroidOnly => 'Доступно на Android-телефоне';
+
+  @override
+  String get deviceBattery => 'Заряд батареи';
+
+  @override
+  String get deviceModel => 'Устройство';
+
+  @override
+  String get deviceSteps => 'Шаги сегодня';
+
+  @override
+  String get deviceStepsHint =>
+      'Числовые привычки с включённым «Шагомером» заполняются автоматически.';
+
+  @override
+  String get deviceStepsEnable => 'Включить шагомер';
+
+  @override
+  String get deviceStepsDenied =>
+      'Нет датчика шагов или разрешения «Физическая активность»';
+
+  @override
+  String get deviceScreenTime => 'Время экрана сегодня';
+
+  @override
+  String deviceScreenTimeValue(int hours, int minutes) {
+    return '$hours ч $minutes мин';
+  }
+
+  @override
+  String get deviceScreenTimeNoAccess =>
+      'Нужен доступ «Статистика использования»';
+
+  @override
+  String get deviceChannelHint =>
+      'Заряд, модель, время экрана и шагомер приходят из собственного Platform Channel на Kotlin (MethodChannel и EventChannel).';
+
+  @override
+  String get editAutoSteps => 'Шагомер';
+
+  @override
+  String get editAutoStepsHint => 'Значение за день — шаги с датчика телефона';
+
+  @override
+  String get editAutoScreenTime => 'По времени экрана';
+
+  @override
+  String get editAutoScreenTimeHint =>
+      'Больше лимита за день — автоматически ✘';
+
+  @override
+  String get editScreenLimit => 'Лимит времени экрана в день';
+
+  @override
+  String get minutesUnit => 'мин';
+
+  @override
+  String get photoAdd => 'Добавить фото';
+
+  @override
+  String get photoAdded => 'Фото сохранено в фотодневник';
+
+  @override
+  String get photoCamera => 'Сделать фото';
+
+  @override
+  String get photoGallery => 'Выбрать из галереи';
+
+  @override
+  String get photoDiary => 'Фотодневник';
+
+  @override
+  String photoDiaryTitle(String title) {
+    return 'Фотодневник: $title';
+  }
+
+  @override
+  String get photoEmpty => 'Фото пока нет';
+
+  @override
+  String get photoEmptyHint =>
+      'Подтвердите выполнение фото — оно появится здесь';
+
+  @override
+  String get photoProof => 'Фото-подтверждение';
 }

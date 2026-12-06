@@ -43,6 +43,9 @@ class _HabitEditScreenState extends State<HabitEditScreen> {
   late final TextEditingController _targetController;
 
   late HabitKind _kind;
+
+  /// Автоотметка с датчиков (неделя 11).
+  late HabitAutoSource _autoSource;
   String? _categoryId;
   late HabitIcon _icon;
   late int _colorValue;
@@ -72,6 +75,7 @@ class _HabitEditScreenState extends State<HabitEditScreen> {
       text: h?.target == null ? '' : formatInput(h!.target!),
     );
     _kind = h?.kind ?? HabitKind.positive;
+    _autoSource = h?.autoSource ?? HabitAutoSource.none;
     _categoryId = h?.categoryId ?? widget.initialCategoryId;
     _icon = h?.icon ?? HabitIcon.check;
     _colorValue = h?.colorValue ?? habitPalette.first;
@@ -153,6 +157,13 @@ class _HabitEditScreenState extends State<HabitEditScreen> {
     if (!formValid || _daysError) return;
 
     final numeric = _kind == HabitKind.numeric;
+    // Шагомер — только у числовой привычки, время экрана — только у отказа.
+    final autoSource = switch ((_kind, _autoSource)) {
+      (HabitKind.numeric, HabitAutoSource.steps) => HabitAutoSource.steps,
+      (HabitKind.quit, HabitAutoSource.screenTime) =>
+        HabitAutoSource.screenTime,
+      _ => HabitAutoSource.none,
+    };
     final unit = _unitController.text.trim();
     final base =
         widget.initial ??
@@ -169,7 +180,11 @@ class _HabitEditScreenState extends State<HabitEditScreen> {
       icon: _icon,
       colorValue: _colorValue,
       unit: () => numeric && unit.isNotEmpty ? unit : null,
-      target: () => numeric ? _parseTarget() : null,
+      // Цель — для числовой; для «меньше телефона» — лимит минут экрана.
+      target: () => numeric || autoSource == HabitAutoSource.screenTime
+          ? _parseTarget()
+          : null,
+      autoSource: autoSource,
       schedule: _schedule,
       reminderMinutes: () => _reminderMinutes,
       placeId: () => _placeId,
@@ -311,6 +326,50 @@ class _HabitEditScreenState extends State<HabitEditScreen> {
                         ),
                       ],
                     ),
+                    SwitchListTile(
+                      key: const Key('autoSteps'),
+                      contentPadding: EdgeInsets.zero,
+                      secondary: const Icon(Icons.directions_walk),
+                      title: Text(l10n.editAutoSteps),
+                      subtitle: Text(l10n.editAutoStepsHint),
+                      value: _autoSource == HabitAutoSource.steps,
+                      onChanged: (on) => setState(
+                        () => _autoSource = on
+                            ? HabitAutoSource.steps
+                            : HabitAutoSource.none,
+                      ),
+                    ),
+                  ],
+                  if (_kind == HabitKind.quit) ...[
+                    SwitchListTile(
+                      key: const Key('autoScreenTime'),
+                      contentPadding: EdgeInsets.zero,
+                      secondary: const Icon(Icons.phonelink_erase_outlined),
+                      title: Text(l10n.editAutoScreenTime),
+                      subtitle: Text(l10n.editAutoScreenTimeHint),
+                      value: _autoSource == HabitAutoSource.screenTime,
+                      onChanged: (on) => setState(
+                        () => _autoSource = on
+                            ? HabitAutoSource.screenTime
+                            : HabitAutoSource.none,
+                      ),
+                    ),
+                    if (_autoSource == HabitAutoSource.screenTime)
+                      TextFormField(
+                        key: const Key('screenLimitField'),
+                        controller: _targetController,
+                        keyboardType: TextInputType.number,
+                        decoration: InputDecoration(
+                          labelText: l10n.editScreenLimit,
+                          suffixText: l10n.minutesUnit,
+                        ),
+                        validator: (v) {
+                          final t = _parseTarget();
+                          return t == null || t <= 0
+                              ? l10n.editTargetError
+                              : null;
+                        },
+                      ),
                   ],
                   _Label(l10n.editSchedule),
                   SegmentedButton<ScheduleType>(

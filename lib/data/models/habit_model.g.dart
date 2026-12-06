@@ -45,6 +45,13 @@ HabitModel _$HabitModelFromJson(Map<String, dynamic> json) => HabitModel(
   reminderMinutes: (json['reminderMinutes'] as num?)?.toInt(),
   archived: json['archived'] as bool? ?? false,
   placeId: json['placeId'] as String?,
+  autoSource:
+      $enumDecodeNullable(
+        _$HabitAutoSourceEnumMap,
+        json['autoSource'],
+        unknownValue: HabitAutoSource.none,
+      ) ??
+      HabitAutoSource.none,
 );
 
 Map<String, dynamic> _$HabitModelToJson(HabitModel instance) =>
@@ -64,6 +71,7 @@ Map<String, dynamic> _$HabitModelToJson(HabitModel instance) =>
       'reminderMinutes': instance.reminderMinutes,
       'archived': instance.archived,
       'placeId': instance.placeId,
+      'autoSource': _$HabitAutoSourceEnumMap[instance.autoSource]!,
       'createdAt': instance.createdAt,
     };
 
@@ -98,4 +106,10 @@ const _$ScheduleTypeEnumMap = {
   ScheduleType.daily: 'daily',
   ScheduleType.weekdays: 'weekdays',
   ScheduleType.timesPerWeek: 'timesPerWeek',
+};
+
+const _$HabitAutoSourceEnumMap = {
+  HabitAutoSource.none: 'none',
+  HabitAutoSource.steps: 'steps',
+  HabitAutoSource.screenTime: 'screenTime',
 };

@@ -1018,4 +1018,95 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get historyAll => 'Full history';
+
+  @override
+  String get deviceTitle => 'Device & sensors';
+
+  @override
+  String get deviceAndroidOnly => 'Available on an Android phone';
+
+  @override
+  String get deviceBattery => 'Battery level';
+
+  @override
+  String get deviceModel => 'Device';
+
+  @override
+  String get deviceSteps => 'Steps today';
+
+  @override
+  String get deviceStepsHint =>
+      'Numeric habits with “Step counter” enabled are filled in automatically.';
+
+  @override
+  String get deviceStepsEnable => 'Turn on step counter';
+
+  @override
+  String get deviceStepsDenied =>
+      'No step sensor or no “Physical activity” permission';
+
+  @override
+  String get deviceScreenTime => 'Screen time today';
+
+  @override
+  String deviceScreenTimeValue(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String get deviceScreenTimeNoAccess =>
+      '“Usage access” permission is required';
+
+  @override
+  String get deviceChannelHint =>
+      'Battery, model, screen time and steps come from a custom Kotlin Platform Channel (MethodChannel and EventChannel).';
+
+  @override
+  String get editAutoSteps => 'Step counter';
+
+  @override
+  String get editAutoStepsHint =>
+      'The daily value is taken from the phone\'s step sensor';
+
+  @override
+  String get editAutoScreenTime => 'By screen time';
+
+  @override
+  String get editAutoScreenTimeHint => 'Over the daily limit — automatically ✘';
+
+  @override
+  String get editScreenLimit => 'Daily screen time limit';
+
+  @override
+  String get minutesUnit => 'min';
+
+  @override
+  String get photoAdd => 'Add photo';
+
+  @override
+  String get photoAdded => 'Photo saved to the diary';
+
+  @override
+  String get photoCamera => 'Take a photo';
+
+  @override
+  String get photoGallery => 'Choose from gallery';
+
+  @override
+  String get photoDiary => 'Photo diary';
+
+  @override
+  String photoDiaryTitle(String title) {
+    return 'Photo diary: $title';
+  }
+
+  @override
+  String get photoEmpty => 'No photos yet';
+
+  @override
+  String get photoEmptyHint =>
+      'Confirm a day with a photo and it will appear here';
+
+  @override
+  String get photoProof => 'Photo proof';
 }

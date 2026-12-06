@@ -1,4 +1,5 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <!-- Доступ в интернет для REST API (Open Library, DummyJSON) и Firebase. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Неделя 8: уведомления (Android 13+ спрашивает разрешение) и
@@ -9,6 +10,12 @@
     <!-- Неделя 9: геопозиция для карты мест (спрашивается во время работы). -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- Неделя 11: шагомер (Android 10+ спрашивает разрешение)
+         и время экрана (доступ выдаётся вручную в настройках). -->
+    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
+    <uses-permission
+        android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
 
     <application
         android:label="Habit &amp; Study"

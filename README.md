@@ -685,7 +685,56 @@ Hive ◀──applyRemote (если новее)── Firestore snapshots (др�
 - Замер кадров на устройстве: `integration_test/scroll_performance_test.dart`
   + `test_driver/perf_driver.dart` (`flutter drive --profile …`).
 
-## 15. План по неделям
+## 15. Неделя 11 — камера, датчики и свой Platform Channel (Kotlin)
+
+### Собственный Platform Channel
+
+Нативный код: [`MainActivity.kt`](android/app/src/main/kotlin/kz/almau/habit_study_tracker/MainActivity.kt),
+Dart-сторона: `lib/data/services/platform_device_repository.dart`.
+
+| Канал | Метод / событие | Что делает (Android API) |
+|---|---|---|
+| `MethodChannel` `…/device` | `getBatteryLevel` | заряд, % (`BatteryManager`) |
+| | `getDeviceInfo` | производитель, модель, версия Android (`Build`) |
+| | `getScreenTimeMinutes` | время экрана за сегодня (`UsageStatsManager`); без доступа — ошибка `NO_PERMISSION` |
+| | `hasUsageAccess`, `openUsageAccessSettings` | проверить / открыть экран выдачи доступа «Статистика использования» |
+| | `hasStepSensor` | есть ли датчик шагов |
+| `EventChannel` `…/steps` | поток событий | показания шагомера `Sensor.TYPE_STEP_COUNTER` |
+
+- **MethodChannel** — запрос → ответ (`invokeMethod`), **EventChannel** — поток
+  событий (`receiveBroadcastStream`): подписка на датчик живёт, пока Dart слушает.
+- Ошибки платформы (`PlatformException`) и отсутствие нативной части
+  (`MissingPluginException`: браузер, iOS) превращаются в «недоступно» —
+  приложение не падает.
+- Тесты каналов без телефона: нативная сторона подменяется
+  `setMockMethodCallHandler` / `setMockStreamHandler`
+  (`test/data/platform_device_repository_test.dart`).
+
+### Датчики
+
+- **Шагомер:** «Профиль → Устройство и датчики → Включить шагомер»
+  (разрешение «Физическая активность»). Числовая привычка с переключателем
+  «Шагомер» заполняется автоматически. Шаги за день = показание − показание
+  утром; перезагрузка телефона учитывается (`updateStepDay`, 6 тестов).
+- **Время экрана:** отказ «Меньше телефона» с переключателем «По времени
+  экрана» и лимитом в минутах — если за день больше лимита, день
+  автоматически отмечается ✘.
+
+### Камера: фото-подтверждение и фотодневник
+
+- «Детали привычки → Фото-подтверждение»: камера или галерея (`image_picker`,
+  фото сжимается до 1280 px / качество 70) → фото сохраняется за сегодня,
+  привычка отмечается ✔.
+- «Фотодневник»: сетка миниатюр (`GridView.builder`, миниатюры декодируются
+  в маленьком размере), просмотр на весь экран с масштабированием
+  (`InteractiveViewer`), удаление.
+- Фото хранятся только на устройстве (Hive, base64) и не синхронизируются.
+
+**Проверить на телефоне:** камера, шагомер, время экрана и заряд работают
+только на реальном Android-устройстве (в эмуляторе нет датчика шагов).
+В браузере экран «Устройство» честно пишет «Доступно на Android-телефоне».
+
+## 16. План по неделям
 
 | Неделя | Тема | Статус |
 |---|---|---|
@@ -699,7 +748,7 @@ Hive ◀──applyRemote (если новее)── Firestore snapshots (др�
 | 8 | Firebase: Auth, Firestore, FCM | ✅ |
 | 9 | Google Maps, геолокация (места для привычек) | ✅ |
 | 10 | Производительность, DevTools | ✅ |
-| 11 | Камера/датчики, Platform Channel (Kotlin) | ⏳ |
+| 11 | Камера/датчики, Platform Channel (Kotlin) | ✅ |
 | 12 | CI/CD (GitHub Actions) | ⏳ |
 | 13 | Тестирование, покрытие > 40% | ⏳ (уже ~87%) |
 | 14 | Release-сборка, Crashlytics | ⏳ |

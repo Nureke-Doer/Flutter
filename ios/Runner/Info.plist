@@ -26,6 +26,12 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Геопозиция нужна, чтобы показать вас на карте и напомнить о привычке рядом с её местом.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Камера нужна для фото-подтверждения выполнения привычки.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Фото из галереи можно добавить в фотодневник привычки.</string>
+	<key>NSMotionUsageDescription</key>
+	<string>Шагомер автоматически отмечает привычку «Шаги».</string>
 	<key>GMSApiKey</key>
 	<string>$(MAPS_API_KEY)</string>
 	<key>LSRequiresIPhoneOS</key>

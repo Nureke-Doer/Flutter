@@ -13,6 +13,7 @@ import '../blocs/habits/habits_bloc.dart';
 import '../blocs/places/places_cubit.dart';
 import '../router/app_router.dart';
 import '../widgets/entry_actions.dart';
+import 'habit_photos_screen.dart';
 import '../widgets/habit_visuals.dart';
 import '../widgets/month_calendar.dart';
 import '../widgets/monthly_table.dart';
@@ -199,6 +200,31 @@ class HabitDetailScreen extends StatelessWidget {
                 child: MonthlyTable(habit: habit, months: history.monthly),
               ),
             ],
+            const SizedBox(height: Gaps.s),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton.icon(
+                    key: const Key('photoProofButton'),
+                    onPressed: () => addPhotoProof(context, habit),
+                    icon: const Icon(Icons.add_a_photo_outlined),
+                    label: Text(l10n.photoProof),
+                  ),
+                ),
+                const SizedBox(width: Gaps.s),
+                Expanded(
+                  child: OutlinedButton.icon(
+                    key: const Key('photoDiaryButton'),
+                    onPressed: () => context.pushNamed(
+                      AppRoutes.habitPhotos,
+                      pathParameters: {'id': habit.id},
+                    ),
+                    icon: const Icon(Icons.photo_library_outlined),
+                    label: Text(l10n.photoDiary),
+                  ),
+                ),
+              ],
+            ),
             const SizedBox(height: Gaps.s),
             OutlinedButton.icon(
               key: const Key('historyButton'),

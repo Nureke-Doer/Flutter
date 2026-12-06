@@ -28,6 +28,7 @@ class HabitModel {
     this.reminderMinutes,
     this.archived = false,
     this.placeId,
+    this.autoSource = HabitAutoSource.none,
   });
 
   factory HabitModel.fromJson(Map<String, dynamic> json) =>
@@ -49,6 +50,7 @@ class HabitModel {
     reminderMinutes: h.reminderMinutes,
     archived: h.archived,
     placeId: h.placeId,
+    autoSource: h.autoSource,
     createdAt: h.createdAt.toIso8601String(),
   );
 
@@ -72,6 +74,8 @@ class HabitModel {
   final int? reminderMinutes;
   final bool archived;
   final String? placeId;
+  @JsonKey(unknownEnumValue: HabitAutoSource.none)
+  final HabitAutoSource autoSource;
   final String createdAt;
 
   Map<String, dynamic> toJson() => _$HabitModelToJson(this);
@@ -94,6 +98,7 @@ class HabitModel {
     reminderMinutes: reminderMinutes,
     archived: archived,
     placeId: placeId,
+    autoSource: autoSource,
     createdAt: DateTime.parse(createdAt),
   );
 }

@@ -7,6 +7,7 @@ import '../../domain/repositories/auth_repository.dart';
 import '../providers/settings_notifier.dart';
 import '../screens/book_details_screen.dart';
 import '../screens/categories_screen.dart';
+import '../screens/device_screen.dart';
 import '../screens/edit_loaders.dart';
 import '../screens/goal_detail_screen.dart';
 import '../screens/goal_edit_screen.dart';
@@ -14,6 +15,7 @@ import '../screens/goals_screen.dart';
 import '../screens/habit_detail_screen.dart';
 import '../screens/habit_edit_screen.dart';
 import '../screens/habit_history_screen.dart';
+import '../screens/habit_photos_screen.dart';
 import '../screens/habits_screen.dart';
 import '../screens/login_screen.dart';
 import '../screens/materials_screen.dart';
@@ -48,6 +50,8 @@ abstract final class AppRoutes {
   static const habitNew = 'habit-new';
   static const habitEdit = 'habit-edit';
   static const habitHistory = 'habit-history';
+  static const habitPhotos = 'habit-photos';
+  static const device = 'device';
   static const metrics = 'metrics';
   static const metric = 'metric';
   static const metricNew = 'metric-new';
@@ -187,6 +191,12 @@ GoRouter createRouter({
                     name: AppRoutes.settings,
                     builder: (context, state) => const SettingsScreen(),
                   ),
+                  // Неделя 11: Platform Channel, шагомер, время экрана.
+                  GoRoute(
+                    path: 'device',
+                    name: AppRoutes.device,
+                    builder: (context, state) => const DeviceScreen(),
+                  ),
                   // Неделя 9: карта мест (?focus=<id> — открыть на месте).
                   GoRoute(
                     path: 'places',
@@ -256,6 +266,12 @@ GoRouter createRouter({
             name: AppRoutes.habitEdit,
             builder: (context, state) =>
                 HabitEditLoader(habitId: state.pathParameters['id']!),
+          ),
+          GoRoute(
+            path: 'photos',
+            name: AppRoutes.habitPhotos,
+            builder: (context, state) =>
+                HabitPhotosScreen(habitId: state.pathParameters['id']!),
           ),
           GoRoute(
             path: 'history',

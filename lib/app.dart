@@ -8,7 +8,9 @@ import 'package:provider/provider.dart';
 import 'core/di/injection.dart';
 import 'core/theme/app_theme.dart';
 import 'domain/repositories/auth_repository.dart';
+import 'domain/repositories/device_repository.dart';
 import 'domain/repositories/habit_repository.dart';
+import 'domain/repositories/photo_repository.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'presentation/blocs/auth/auth_cubit.dart';
 import 'presentation/blocs/categories/categories_cubit.dart';
@@ -21,6 +23,7 @@ import 'presentation/blocs/places/places_cubit.dart';
 import 'presentation/blocs/quote/quote_cubit.dart';
 import 'presentation/providers/settings_notifier.dart';
 import 'presentation/router/app_router.dart';
+import 'presentation/services/sensors_controller.dart';
 
 class HabitStudyTrackerApp extends StatefulWidget {
   const HabitStudyTrackerApp({super.key, this.router});
@@ -54,6 +57,14 @@ class _HabitStudyTrackerAppState extends State<HabitStudyTrackerApp> {
         RepositoryProvider<HabitRepository>.value(
           value: getIt<HabitRepository>(),
         ),
+        RepositoryProvider<PhotoRepository>.value(
+          value: getIt<PhotoRepository>(),
+        ),
+        RepositoryProvider<PhotoPicker>.value(value: getIt<PhotoPicker>()),
+        RepositoryProvider<DeviceRepository>.value(
+          value: getIt<DeviceRepository>(),
+        ),
+        Provider<SensorsController>.value(value: getIt<SensorsController>()),
         BlocProvider<AuthCubit>(create: (_) => getIt<AuthCubit>()),
         BlocProvider<HabitsBloc>(
           create: (_) =>

@@ -14,9 +14,11 @@ import 'package:habit_study_tracker/domain/entities/habit_entry.dart';
 import 'package:habit_study_tracker/domain/entities/study_goal.dart';
 import 'package:habit_study_tracker/domain/repositories/auth_repository.dart';
 import 'package:habit_study_tracker/domain/repositories/habit_repository.dart';
+import 'package:habit_study_tracker/domain/repositories/device_repository.dart';
 import 'package:habit_study_tracker/domain/repositories/location_repository.dart';
 import 'package:habit_study_tracker/domain/repositories/materials_repository.dart';
 import 'package:habit_study_tracker/domain/repositories/metric_repository.dart';
+import 'package:habit_study_tracker/domain/repositories/photo_repository.dart';
 import 'package:habit_study_tracker/domain/repositories/place_repository.dart';
 import 'package:habit_study_tracker/l10n/generated/app_localizations.dart';
 import 'package:habit_study_tracker/presentation/blocs/auth/auth_cubit.dart';
@@ -31,7 +33,9 @@ import 'package:habit_study_tracker/presentation/blocs/places/places_cubit.dart'
 import 'package:habit_study_tracker/presentation/blocs/quote/quote_cubit.dart';
 import 'package:habit_study_tracker/presentation/providers/settings_notifier.dart';
 import 'package:habit_study_tracker/presentation/router/app_router.dart';
+import 'package:habit_study_tracker/presentation/services/sensors_controller.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fakes.dart';
 
@@ -66,9 +70,14 @@ extension PumpApp on WidgetTester {
     required MetricRepository metrics,
     PlaceRepository? places,
     LocationRepository? location,
+    PhotoRepository? photos,
+    PhotoPicker? photoPicker,
+    DeviceRepository? device,
+    required SharedPreferences prefs,
   }) {
     // Настоящие карты в тестах не работают — используем заглушку.
     MapsConfig.backend = MapBackend.fake;
+    final deviceRepo = device ?? FakeDeviceRepository();
     // Экран «Материалы» берёт свой BLoC из get_it.
     if (!getIt.isRegistered<MaterialsBloc>()) {
       getIt.registerFactory(() => MaterialsBloc(repository: materials));
@@ -76,6 +85,20 @@ extension PumpApp on WidgetTester {
     return MultiProvider(
       providers: [
         RepositoryProvider<HabitRepository>.value(value: repository),
+        RepositoryProvider<PhotoRepository>.value(
+          value: photos ?? FakePhotoRepository(),
+        ),
+        RepositoryProvider<PhotoPicker>.value(
+          value: photoPicker ?? FakePhotoPicker(),
+        ),
+        RepositoryProvider<DeviceRepository>.value(value: deviceRepo),
+        Provider<SensorsController>.value(
+          value: SensorsController(
+            device: deviceRepo,
+            habits: repository,
+            prefs: prefs,
+          ),
+        ),
         BlocProvider(create: (_) => AuthCubit(repository: auth)),
         BlocProvider(
           create: (_) =>
@@ -132,9 +155,14 @@ extension PumpApp on WidgetTester {
     SettingsNotifier? settings,
     MaterialsRepository? materials,
     MetricRepository? metrics,
+    PhotoRepository? photos,
+    PhotoPicker? photoPicker,
+    DeviceRepository? device,
     Size screen = TestScreens.phone,
-  }) {
+  }) async {
     _setScreen(screen);
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
     return pumpWidget(
       _withProviders(
         MaterialApp(
@@ -156,6 +184,10 @@ extension PumpApp on WidgetTester {
         materials: materials ?? FakeMaterialsRepository(),
         auth: FakeAuthRepository(),
         metrics: metrics ?? FakeMetricRepository(),
+        photos: photos,
+        photoPicker: photoPicker,
+        device: device,
+        prefs: prefs,
       ),
     );
   }
@@ -173,9 +205,14 @@ extension PumpApp on WidgetTester {
     MetricRepository? metrics,
     PlaceRepository? places,
     LocationRepository? location,
+    PhotoRepository? photos,
+    PhotoPicker? photoPicker,
+    DeviceRepository? device,
     Size screen = TestScreens.phone,
   }) async {
     _setScreen(screen);
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
     final authRepository = auth ?? FakeAuthRepository();
     final router = createRouter(
       auth: authRepository,
@@ -203,6 +240,10 @@ extension PumpApp on WidgetTester {
         metrics: metrics ?? FakeMetricRepository(),
         places: places,
         location: location,
+        photos: photos,
+        photoPicker: photoPicker,
+        device: device,
+        prefs: prefs,
       ),
     );
     await pumpAndSettle();

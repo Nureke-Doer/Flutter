@@ -20,12 +20,15 @@ import '../../data/repositories/hive_favorites_repository.dart';
 import '../../data/repositories/hive_goal_repository.dart';
 import '../../data/repositories/hive_habit_repository.dart';
 import '../../data/repositories/hive_metric_repository.dart';
+import '../../data/repositories/hive_photo_repository.dart';
 import '../../data/repositories/hive_place_repository.dart';
 import '../../data/repositories/local_auth_repository.dart';
 import '../../data/repositories/materials_repository_impl.dart';
 import '../../data/repositories/shared_prefs_settings_repository.dart';
 import '../../data/services/geolocator_location_repository.dart';
+import '../../data/services/image_picker_photo_picker.dart';
 import '../../data/services/local_notifications_scheduler.dart';
+import '../../data/services/platform_device_repository.dart';
 import '../../data/services/push_service.dart';
 import '../../data/sync/sync_service.dart';
 import '../../domain/repositories/auth_repository.dart';
@@ -33,9 +36,11 @@ import '../../domain/repositories/category_repository.dart';
 import '../../domain/repositories/favorites_repository.dart';
 import '../../domain/repositories/goal_repository.dart';
 import '../../domain/repositories/habit_repository.dart';
+import '../../domain/repositories/device_repository.dart';
 import '../../domain/repositories/location_repository.dart';
 import '../../domain/repositories/materials_repository.dart';
 import '../../domain/repositories/metric_repository.dart';
+import '../../domain/repositories/photo_repository.dart';
 import '../../domain/repositories/place_repository.dart';
 import '../../domain/repositories/reminder_scheduler.dart';
 import '../../domain/repositories/settings_repository.dart';
@@ -51,6 +56,7 @@ import '../../presentation/blocs/places/places_cubit.dart';
 import '../../presentation/blocs/quote/quote_cubit.dart';
 import '../../presentation/providers/settings_notifier.dart';
 import '../../presentation/services/reminders_controller.dart';
+import '../../presentation/services/sensors_controller.dart';
 import '../network/dio_client.dart';
 
 /// Глобальный контейнер зависимостей (Service Locator).
@@ -85,6 +91,7 @@ Future<void> configureDependencies({bool firebaseReady = false}) async {
     hiveBox(HiveBoxes.metricRules),
   );
   final places = LocalCollection('places', hiveBox(HiveBoxes.places));
+  final photos = LocalCollection('photos', hiveBox(HiveBoxes.photos));
   // Миграция старого формата и демо-данные при первом запуске.
   await LocalBootstrap(
     habits: habits,
@@ -122,6 +129,10 @@ Future<void> configureDependencies({bool firebaseReady = false}) async {
     ..registerLazySingleton<LocationRepository>(
       GeolocatorLocationRepository.new,
     )
+    // Неделя 11: фото, камера, собственный Platform Channel.
+    ..registerSingleton<PhotoRepository>(HivePhotoRepository(photos))
+    ..registerLazySingleton<PhotoPicker>(ImagePickerPhotoPicker.new)
+    ..registerLazySingleton<DeviceRepository>(PlatformDeviceRepository.new)
     ..registerSingleton<MetricRepository>(
       HiveMetricRepository(metrics: metrics, rules: metricRules),
     )
@@ -147,6 +158,13 @@ Future<void> configureDependencies({bool firebaseReady = false}) async {
         habits: getIt<HabitRepository>(),
         settings: getIt<SettingsNotifier>(),
         scheduler: getIt<ReminderScheduler>(),
+      ),
+    )
+    ..registerLazySingleton<SensorsController>(
+      () => SensorsController(
+        device: getIt<DeviceRepository>(),
+        habits: getIt<HabitRepository>(),
+        prefs: prefs,
       ),
     )
     ..registerLazySingleton<SettingsNotifier>(

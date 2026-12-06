@@ -1873,6 +1873,168 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Вся история отметок'**
   String get historyAll;
+
+  /// No description provided for @deviceTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Устройство и датчики'**
+  String get deviceTitle;
+
+  /// No description provided for @deviceAndroidOnly.
+  ///
+  /// In ru, this message translates to:
+  /// **'Доступно на Android-телефоне'**
+  String get deviceAndroidOnly;
+
+  /// No description provided for @deviceBattery.
+  ///
+  /// In ru, this message translates to:
+  /// **'Заряд батареи'**
+  String get deviceBattery;
+
+  /// No description provided for @deviceModel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Устройство'**
+  String get deviceModel;
+
+  /// No description provided for @deviceSteps.
+  ///
+  /// In ru, this message translates to:
+  /// **'Шаги сегодня'**
+  String get deviceSteps;
+
+  /// No description provided for @deviceStepsHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Числовые привычки с включённым «Шагомером» заполняются автоматически.'**
+  String get deviceStepsHint;
+
+  /// No description provided for @deviceStepsEnable.
+  ///
+  /// In ru, this message translates to:
+  /// **'Включить шагомер'**
+  String get deviceStepsEnable;
+
+  /// No description provided for @deviceStepsDenied.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет датчика шагов или разрешения «Физическая активность»'**
+  String get deviceStepsDenied;
+
+  /// No description provided for @deviceScreenTime.
+  ///
+  /// In ru, this message translates to:
+  /// **'Время экрана сегодня'**
+  String get deviceScreenTime;
+
+  /// No description provided for @deviceScreenTimeValue.
+  ///
+  /// In ru, this message translates to:
+  /// **'{hours} ч {minutes} мин'**
+  String deviceScreenTimeValue(int hours, int minutes);
+
+  /// No description provided for @deviceScreenTimeNoAccess.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нужен доступ «Статистика использования»'**
+  String get deviceScreenTimeNoAccess;
+
+  /// No description provided for @deviceChannelHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Заряд, модель, время экрана и шагомер приходят из собственного Platform Channel на Kotlin (MethodChannel и EventChannel).'**
+  String get deviceChannelHint;
+
+  /// No description provided for @editAutoSteps.
+  ///
+  /// In ru, this message translates to:
+  /// **'Шагомер'**
+  String get editAutoSteps;
+
+  /// No description provided for @editAutoStepsHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Значение за день — шаги с датчика телефона'**
+  String get editAutoStepsHint;
+
+  /// No description provided for @editAutoScreenTime.
+  ///
+  /// In ru, this message translates to:
+  /// **'По времени экрана'**
+  String get editAutoScreenTime;
+
+  /// No description provided for @editAutoScreenTimeHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Больше лимита за день — автоматически ✘'**
+  String get editAutoScreenTimeHint;
+
+  /// No description provided for @editScreenLimit.
+  ///
+  /// In ru, this message translates to:
+  /// **'Лимит времени экрана в день'**
+  String get editScreenLimit;
+
+  /// No description provided for @minutesUnit.
+  ///
+  /// In ru, this message translates to:
+  /// **'мин'**
+  String get minutesUnit;
+
+  /// No description provided for @photoAdd.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавить фото'**
+  String get photoAdd;
+
+  /// No description provided for @photoAdded.
+  ///
+  /// In ru, this message translates to:
+  /// **'Фото сохранено в фотодневник'**
+  String get photoAdded;
+
+  /// No description provided for @photoCamera.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сделать фото'**
+  String get photoCamera;
+
+  /// No description provided for @photoGallery.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выбрать из галереи'**
+  String get photoGallery;
+
+  /// No description provided for @photoDiary.
+  ///
+  /// In ru, this message translates to:
+  /// **'Фотодневник'**
+  String get photoDiary;
+
+  /// No description provided for @photoDiaryTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Фотодневник: {title}'**
+  String photoDiaryTitle(String title);
+
+  /// No description provided for @photoEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Фото пока нет'**
+  String get photoEmpty;
+
+  /// No description provided for @photoEmptyHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Подтвердите выполнение фото — оно появится здесь'**
+  String get photoEmptyHint;
+
+  /// No description provided for @photoProof.
+  ///
+  /// In ru, this message translates to:
+  /// **'Фото-подтверждение'**
+  String get photoProof;
 }
 
 class _AppLocalizationsDelegate
