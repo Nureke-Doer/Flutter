@@ -3,8 +3,6 @@
   "appTitle": "Habit & Study Tracker",
   "navToday": "Сегодня",
   "navStatistics": "Статистика",
-  "navMaterials": "Материалы",
-  "navSettings": "Настройки",
   "todayTitle": "Сегодня",
   "todayProgress": "Выполнено {done} из {total}",
   "@todayProgress": {
@@ -17,12 +15,10 @@
       }
     }
   },
-  "todayAllDone": "Все цели на сегодня выполнены! 🎉",
+  "todayAllDone": "Все привычки на сегодня выполнены! 🎉",
   "todayKeepGoing": "Продолжай — ты на верном пути!",
   "todayEmpty": "На сегодня ничего не запланировано",
-  "todayEmptyHint": "Нажми «Добавить», чтобы создать первую привычку или учебную цель",
-  "sectionHabits": "Привычки",
-  "sectionStudy": "Учёба",
+  "todayEmptyHint": "Нажми «Добавить», чтобы создать первую привычку",
   "addHabit": "Добавить",
   "streakDays": "{count, plural, =0{нет серии} one{{count} день} few{{count} дня} many{{count} дней} other{{count} дня}}",
   "@streakDays": {
@@ -32,20 +28,10 @@
       }
     }
   },
-  "minutesShort": "{count} мин",
-  "@minutesShort": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "habitTypeHabit": "Привычка",
-  "habitTypeStudy": "Учёба",
   "detailCurrentStreak": "Текущая серия",
   "detailBestStreak": "Лучшая серия",
   "detailCompletion": "За 30 дней",
-  "detailCalendar": "Календарь выполнений",
+  "detailCalendar": "Календарь отметок (нажми на день, чтобы изменить)",
   "detailSchedule": "Расписание",
   "detailReminder": "Напоминание",
   "detailNoReminder": "Без напоминания",
@@ -63,11 +49,11 @@
       }
     }
   },
-  "deleteConfirmBody": "История выполнений тоже будет удалена.",
-  "editNewTitle": "Новая цель",
+  "deleteConfirmBody": "История отметок тоже будет удалена.",
+  "editNewTitle": "Новая привычка",
   "editEditTitle": "Редактирование",
   "editFieldTitle": "Название",
-  "editFieldTitleHint": "Например: 30 минут английского",
+  "editFieldTitleHint": "Например: Английский язык",
   "editFieldTitleError": "Введите название",
   "editFieldDescription": "Описание (необязательно)",
   "editType": "Тип",
@@ -75,25 +61,17 @@
   "editColor": "Цвет",
   "editDays": "Дни недели",
   "editDaysError": "Выберите хотя бы один день",
-  "editTargetMinutes": "Минут в день: {count}",
-  "@editTargetMinutes": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "editReminder": "Напоминание",
   "editReminderOff": "Выключено",
   "save": "Сохранить",
   "savedMessage": "Сохранено",
   "statsTitle": "Статистика",
   "statsWeekRate": "Выполнение за 7 дней",
-  "statsCompletedTotal": "Всего отметок",
-  "statsActiveHabits": "Активных целей",
+  "statsCompletedTotal": "Дней выполнения",
+  "statsActiveHabits": "Активных привычек",
   "statsLast7Days": "Последние 7 дней",
   "statsTopStreaks": "Лучшие серии",
-  "statsEmpty": "Добавь цели, чтобы увидеть статистику",
+  "statsEmpty": "Добавь привычки, чтобы увидеть статистику",
   "settingsTitle": "Настройки",
   "settingsAppearance": "Оформление",
   "settingsTheme": "Тема",
@@ -112,7 +90,7 @@
   },
   "detailMarkToday": "Отметить сегодня",
   "detailDoneToday": "Выполнено сегодня",
-  "deletedMessage": "Цель удалена",
+  "deletedMessage": "Привычка удалена",
   "undo": "Отменить",
   "errorLoading": "Не удалось загрузить данные",
   "retry": "Повторить",
@@ -181,5 +159,268 @@
   "settingsClearCache": "Очистить кэш",
   "settingsClearCacheHint": "Сохранённые ответы API и история поиска",
   "cacheCleared": "Кэш очищен",
-  "settingsOfflineHint": "Цели, настройки и сохранённые книги хранятся на устройстве и работают без интернета"
+  "settingsOfflineHint": "Цели, настройки и сохранённые книги хранятся на устройстве и работают без интернета",
+  "archive": "В архив",
+  "unarchive": "Вернуть из архива",
+  "archived": "Привычка в архиве — история сохранена",
+  "unarchived": "Привычка возвращена из архива",
+  "archivedBadge": "В архиве",
+  "detailByMonth": "По месяцам",
+  "detailFailures": "Не выполнено",
+  "detailRelapses": "Срывов",
+  "detailHeatmap": "Тепловая карта (20 недель)",
+  "detailNoTarget": "Без цели — любое число > 0 засчитывается",
+  "detailSum": "Всего {unit}",
+  "@detailSum": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "detailTotalDone": "Дней выполнено",
+  "editCategory": "Категория",
+  "editSchedule": "Расписание",
+  "editTarget": "Цель на день",
+  "editTargetError": "Введите число больше 0",
+  "editUnit": "Единица",
+  "editUnitHint": "мин, стр., раз",
+  "entryAmountLabel": "Сколько сделано",
+  "entryClear": "Очистить",
+  "entryDone": "Выполнил",
+  "entryFailed": "Не выполнил",
+  "entryHeld": "Удержался",
+  "entryRelapsed": "Сорвался",
+  "entrySkipped": "Пропуск (0)",
+  "entryEmpty": "не отмечено",
+  "entryMoreValues": "Другие значения",
+  "entrySkipHint": "«Пропуск» и пустой день не прерывают серию и не увеличивают её. Серию обрывает только ✘.",
+  "entryTargetHint": "Цель: {target}",
+  "@entryTargetHint": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "kindPositive": "Действие",
+  "kindQuit": "Отказ",
+  "kindNumeric": "Число",
+  "kindPositiveHint": "Полезное действие: ✔ — выполнил, ✘ — не выполнил.",
+  "kindQuitHint": "Отказ от вредного: ✔ — удержался, ✘ — сорвался.",
+  "kindNumericHint": "Числовая: повторения, минуты, страницы. Число больше 0 — выполнено.",
+  "monthColumn": "Месяц",
+  "sumColumn": "Сумма",
+  "noCategory": "Без категории",
+  "scheduleDaily": "Каждый день",
+  "scheduleWeekdays": "Дни недели",
+  "scheduleTimesPerWeek": "N раз в неделю",
+  "timesPerWeek": "{count, plural, one{{count} раз в неделю} few{{count} раза в неделю} many{{count} раз в неделю} other{{count} раза в неделю}}",
+  "@timesPerWeek": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weekProgress": "{done} из {total} за неделю",
+  "@weekProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "authEmail": "Email",
+  "authEnterEmail": "Введите email, чтобы восстановить пароль",
+  "authErrorCancelled": "Вход отменён",
+  "authErrorEmailInUse": "Этот email уже зарегистрирован",
+  "authErrorInvalidEmail": "Некорректный email",
+  "authErrorTooManyRequests": "Слишком много попыток. Попробуйте позже",
+  "authErrorUnavailable": "Вход через аккаунт недоступен: Firebase не настроен",
+  "authErrorWeakPassword": "Пароль должен быть не короче 6 символов",
+  "authErrorWrongCredentials": "Неверный email или пароль",
+  "authFirebaseNotConfigured": "Вход по email и Google станет доступен после подключения проекта Firebase (README → неделя 8). Сейчас можно работать без аккаунта.",
+  "authForgotPassword": "Забыли пароль?",
+  "authGoogle": "Войти через Google",
+  "authGuest": "Продолжить без аккаунта",
+  "authGuestHint": "Данные хранятся только на этом устройстве",
+  "authGuestName": "Гость",
+  "authLeaveGuest": "Выйти из гостевого режима",
+  "authName": "Имя",
+  "authOr": "или",
+  "authPassword": "Пароль",
+  "authRegister": "Регистрация",
+  "authResetSent": "Письмо для сброса пароля отправлено",
+  "authSignIn": "Вход",
+  "authSignOut": "Выйти",
+  "authSignOutBody": "Привычки останутся на устройстве.",
+  "authSignOutConfirm": "Выйти из аккаунта?",
+  "authSubtitle": "Привычки и учебные цели в одном месте",
+  "categoriesEmpty": "Категорий пока нет",
+  "categoriesHint": "Перетащите категорию за ручку, чтобы изменить порядок",
+  "categoriesTitle": "Категории",
+  "categoryAdd": "Новая категория",
+  "categoryDeleteBody": "Привычки не удалятся — они попадут в «Без категории».",
+  "goalAdd": "Новая цель",
+  "goalAddProgress": "Добавить прогресс вручную",
+  "goalBook": "Книга",
+  "goalBookHint": "Сохраните книгу в «Учебных материалах», чтобы привязать её к цели",
+  "goalCompleted": "Цель достигнута! 🎉",
+  "goalDaysLeft": "{count, plural, =0{дедлайн сегодня} one{остался {count} день} few{осталось {count} дня} many{осталось {count} дней} other{осталось {count} дня}}",
+  "@goalDaysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "goalDaysLeftLabel": "Дней до дедлайна",
+  "goalDeadline": "до {date}",
+  "@goalDeadline": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "goalDeadlineLabel": "Дедлайн",
+  "goalEdit": "Редактирование цели",
+  "goalLinkedHabits": "Привязанные привычки",
+  "goalLinkedHint": "Прогресс считается автоматически: числовые привычки добавляют сумму, обычные — по 1 за каждый ✔.",
+  "goalManualProgress": "Добавлено вручную",
+  "goalNew": "Новая учебная цель",
+  "goalNoBook": "Без книги",
+  "goalNoLinkedHabits": "Нет — прогресс только вручную",
+  "goalOverdue": "Дедлайн прошёл",
+  "goalPerDay": "нужно {amount} в день",
+  "@goalPerDay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "goalRemaining": "Осталось {unit}",
+  "@goalRemaining": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "goalTarget": "Сколько нужно",
+  "goalTitleHint": "Например: Прочитать 300 страниц",
+  "goalsEmpty": "Учебных целей пока нет",
+  "goalsEmptyHint": "Создайте цель с дедлайном и привяжите к ней привычки",
+  "goalsTitle": "Учебные цели",
+  "habitsCount": "{count, plural, =0{нет привычек} one{{count} привычка} few{{count} привычки} many{{count} привычек} other{{count} привычки}}",
+  "@habitsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "habitsEmpty": "Привычек пока нет",
+  "navGoals": "Цели",
+  "navHabits": "Привычки",
+  "navProfile": "Профиль",
+  "notFound": "Страница не найдена",
+  "selectHabitHint": "Выберите привычку слева",
+  "settingsGamification": "Включить геймификацию",
+  "settingsGamificationHint": "Свои метрики (например, Power и Money), которые растут от выполненных привычек",
+  "showArchived": "Архив ({count})",
+  "@showArchived": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "habitMetricRules": "Влияние на метрики",
+  "habitMetricRulesEmpty": "Метрик пока нет. Создайте их в «Профиль → Метрики».",
+  "metricAdd": "Новая метрика",
+  "metricColContribution": "Вклад",
+  "metricColGain": "Прирост",
+  "metricColLoss": "Потеря",
+  "metricDeleteBody": "Связи с привычками тоже удалятся. Отметки привычек сохранятся.",
+  "metricHistory": "История по дням",
+  "metricHistoryEmpty": "Пока нет отметок привязанных привычек",
+  "metricLimits": "в день +{gain} / −{loss}",
+  "@metricLimits": {
+    "placeholders": {
+      "gain": {
+        "type": "String"
+      },
+      "loss": {
+        "type": "String"
+      }
+    }
+  },
+  "metricLinkedCount": "{count, plural, =0{нет связей} one{{count} привычка} few{{count} привычки} many{{count} привычек} other{{count} привычки}}",
+  "@metricLinkedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "metricLinkedHabits": "Влияющие привычки",
+  "metricLossHint": "Совет: терять должно быть легче, чем набирать. Зависимостям лучше ставить самые большие штрафы.",
+  "metricMaxGain": "Лимит прироста в день",
+  "metricMaxLoss": "Лимит потери в день",
+  "metricMode": "Режим начисления",
+  "metricModeProportional": "Пропорциональный",
+  "metricModeAbsolute": "Абсолютный",
+  "metricModeProportionalHint": "Прирост = лимит × (очки дня / максимум возможных очков). Выполнил всё — получил лимит.",
+  "metricModeAbsoluteHint": "Прирост = MIN(лимит, сумма наград). Награды и штрафы — фиксированные суммы.",
+  "metricNoLinkedHabits": "Пока ни одна привычка не влияет на метрику. Свяжите её в настройках привычки.",
+  "metricPenalty": "Штраф за ✘",
+  "metricReward": "Награда за ✔",
+  "metricPresets": "Готовые пресеты (необязательно)",
+  "metricPresetPower": "Power: +1% / −50% в день",
+  "metricPresetMoney": "Money: +300 000 / −1 000 000 тг",
+  "metricStart": "старт {value}",
+  "@metricStart": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "metricStartLabel": "Стартовое значение",
+  "metricUnit": "Единица / валюта",
+  "metricsEmpty": "Метрик пока нет",
+  "metricsEmptyHint": "Создайте свою метрику или возьмите пресет Power / Money",
+  "metricsTitle": "Метрики",
+  "habitMetricsCount": "{count, plural, =0{не влияет ни на одну метрику} one{{count} метрика} few{{count} метрики} many{{count} метрик} other{{count} метрики}}",
+  "@habitMetricsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reminderHabitBody": "Пора отметить привычку ✔",
+  "reminderSummaryTitle": "Итоги дня",
+  "reminderSummaryBody": "Отметьте привычки за сегодня, чтобы не потерять серию 🔥",
+  "reminderTestTitle": "Уведомления работают",
+  "reminderTestBody": "Так будут выглядеть напоминания о привычках",
+  "settingsDailySummary": "Ежедневная сводка",
+  "settingsDailySummaryOff": "Выключена",
+  "settingsRemindersHint": "Время напоминания для каждой привычки задаётся в её настройках. Напоминания работают без интернета.",
+  "settingsTestNotification": "Проверить уведомление",
+  "syncTitle": "Облачная синхронизация",
+  "syncSynced": "Данные синхронизированы с Firestore",
+  "syncSyncing": "Синхронизация…",
+  "syncError": "Нет связи с сервером — изменения сохранены и отправятся позже",
+  "syncLocalOnly": "Только на устройстве",
+  "pushToken": "Токен устройства (FCM)",
+  "pushTokenMissing": "Ещё не получен",
+  "copy": "Копировать",
+  "copied": "Скопировано"
 }

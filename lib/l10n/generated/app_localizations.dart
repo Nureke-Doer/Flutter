@@ -116,18 +116,6 @@ abstract class AppLocalizations {
   /// **'Статистика'**
   String get navStatistics;
 
-  /// No description provided for @navMaterials.
-  ///
-  /// In ru, this message translates to:
-  /// **'Материалы'**
-  String get navMaterials;
-
-  /// No description provided for @navSettings.
-  ///
-  /// In ru, this message translates to:
-  /// **'Настройки'**
-  String get navSettings;
-
   /// No description provided for @todayTitle.
   ///
   /// In ru, this message translates to:
@@ -143,7 +131,7 @@ abstract class AppLocalizations {
   /// No description provided for @todayAllDone.
   ///
   /// In ru, this message translates to:
-  /// **'Все цели на сегодня выполнены! 🎉'**
+  /// **'Все привычки на сегодня выполнены! 🎉'**
   String get todayAllDone;
 
   /// No description provided for @todayKeepGoing.
@@ -161,20 +149,8 @@ abstract class AppLocalizations {
   /// No description provided for @todayEmptyHint.
   ///
   /// In ru, this message translates to:
-  /// **'Нажми «Добавить», чтобы создать первую привычку или учебную цель'**
+  /// **'Нажми «Добавить», чтобы создать первую привычку'**
   String get todayEmptyHint;
-
-  /// No description provided for @sectionHabits.
-  ///
-  /// In ru, this message translates to:
-  /// **'Привычки'**
-  String get sectionHabits;
-
-  /// No description provided for @sectionStudy.
-  ///
-  /// In ru, this message translates to:
-  /// **'Учёба'**
-  String get sectionStudy;
 
   /// No description provided for @addHabit.
   ///
@@ -187,24 +163,6 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'{count, plural, =0{нет серии} one{{count} день} few{{count} дня} many{{count} дней} other{{count} дня}}'**
   String streakDays(int count);
-
-  /// No description provided for @minutesShort.
-  ///
-  /// In ru, this message translates to:
-  /// **'{count} мин'**
-  String minutesShort(int count);
-
-  /// No description provided for @habitTypeHabit.
-  ///
-  /// In ru, this message translates to:
-  /// **'Привычка'**
-  String get habitTypeHabit;
-
-  /// No description provided for @habitTypeStudy.
-  ///
-  /// In ru, this message translates to:
-  /// **'Учёба'**
-  String get habitTypeStudy;
 
   /// No description provided for @detailCurrentStreak.
   ///
@@ -227,7 +185,7 @@ abstract class AppLocalizations {
   /// No description provided for @detailCalendar.
   ///
   /// In ru, this message translates to:
-  /// **'Календарь выполнений'**
+  /// **'Календарь отметок (нажми на день, чтобы изменить)'**
   String get detailCalendar;
 
   /// No description provided for @detailSchedule.
@@ -293,13 +251,13 @@ abstract class AppLocalizations {
   /// No description provided for @deleteConfirmBody.
   ///
   /// In ru, this message translates to:
-  /// **'История выполнений тоже будет удалена.'**
+  /// **'История отметок тоже будет удалена.'**
   String get deleteConfirmBody;
 
   /// No description provided for @editNewTitle.
   ///
   /// In ru, this message translates to:
-  /// **'Новая цель'**
+  /// **'Новая привычка'**
   String get editNewTitle;
 
   /// No description provided for @editEditTitle.
@@ -317,7 +275,7 @@ abstract class AppLocalizations {
   /// No description provided for @editFieldTitleHint.
   ///
   /// In ru, this message translates to:
-  /// **'Например: 30 минут английского'**
+  /// **'Например: Английский язык'**
   String get editFieldTitleHint;
 
   /// No description provided for @editFieldTitleError.
@@ -362,12 +320,6 @@ abstract class AppLocalizations {
   /// **'Выберите хотя бы один день'**
   String get editDaysError;
 
-  /// No description provided for @editTargetMinutes.
-  ///
-  /// In ru, this message translates to:
-  /// **'Минут в день: {count}'**
-  String editTargetMinutes(int count);
-
   /// No description provided for @editReminder.
   ///
   /// In ru, this message translates to:
@@ -407,13 +359,13 @@ abstract class AppLocalizations {
   /// No description provided for @statsCompletedTotal.
   ///
   /// In ru, this message translates to:
-  /// **'Всего отметок'**
+  /// **'Дней выполнения'**
   String get statsCompletedTotal;
 
   /// No description provided for @statsActiveHabits.
   ///
   /// In ru, this message translates to:
-  /// **'Активных целей'**
+  /// **'Активных привычек'**
   String get statsActiveHabits;
 
   /// No description provided for @statsLast7Days.
@@ -431,7 +383,7 @@ abstract class AppLocalizations {
   /// No description provided for @statsEmpty.
   ///
   /// In ru, this message translates to:
-  /// **'Добавь цели, чтобы увидеть статистику'**
+  /// **'Добавь привычки, чтобы увидеть статистику'**
   String get statsEmpty;
 
   /// No description provided for @settingsTitle.
@@ -503,7 +455,7 @@ abstract class AppLocalizations {
   /// No description provided for @deletedMessage.
   ///
   /// In ru, this message translates to:
-  /// **'Цель удалена'**
+  /// **'Привычка удалена'**
   String get deletedMessage;
 
   /// No description provided for @undo.
@@ -751,6 +703,960 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Цели, настройки и сохранённые книги хранятся на устройстве и работают без интернета'**
   String get settingsOfflineHint;
+
+  /// No description provided for @archive.
+  ///
+  /// In ru, this message translates to:
+  /// **'В архив'**
+  String get archive;
+
+  /// No description provided for @unarchive.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вернуть из архива'**
+  String get unarchive;
+
+  /// No description provided for @archived.
+  ///
+  /// In ru, this message translates to:
+  /// **'Привычка в архиве — история сохранена'**
+  String get archived;
+
+  /// No description provided for @unarchived.
+  ///
+  /// In ru, this message translates to:
+  /// **'Привычка возвращена из архива'**
+  String get unarchived;
+
+  /// No description provided for @archivedBadge.
+  ///
+  /// In ru, this message translates to:
+  /// **'В архиве'**
+  String get archivedBadge;
+
+  /// No description provided for @detailByMonth.
+  ///
+  /// In ru, this message translates to:
+  /// **'По месяцам'**
+  String get detailByMonth;
+
+  /// No description provided for @detailFailures.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не выполнено'**
+  String get detailFailures;
+
+  /// No description provided for @detailRelapses.
+  ///
+  /// In ru, this message translates to:
+  /// **'Срывов'**
+  String get detailRelapses;
+
+  /// No description provided for @detailHeatmap.
+  ///
+  /// In ru, this message translates to:
+  /// **'Тепловая карта (20 недель)'**
+  String get detailHeatmap;
+
+  /// No description provided for @detailNoTarget.
+  ///
+  /// In ru, this message translates to:
+  /// **'Без цели — любое число > 0 засчитывается'**
+  String get detailNoTarget;
+
+  /// No description provided for @detailSum.
+  ///
+  /// In ru, this message translates to:
+  /// **'Всего {unit}'**
+  String detailSum(String unit);
+
+  /// No description provided for @detailTotalDone.
+  ///
+  /// In ru, this message translates to:
+  /// **'Дней выполнено'**
+  String get detailTotalDone;
+
+  /// No description provided for @editCategory.
+  ///
+  /// In ru, this message translates to:
+  /// **'Категория'**
+  String get editCategory;
+
+  /// No description provided for @editSchedule.
+  ///
+  /// In ru, this message translates to:
+  /// **'Расписание'**
+  String get editSchedule;
+
+  /// No description provided for @editTarget.
+  ///
+  /// In ru, this message translates to:
+  /// **'Цель на день'**
+  String get editTarget;
+
+  /// No description provided for @editTargetError.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите число больше 0'**
+  String get editTargetError;
+
+  /// No description provided for @editUnit.
+  ///
+  /// In ru, this message translates to:
+  /// **'Единица'**
+  String get editUnit;
+
+  /// No description provided for @editUnitHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'мин, стр., раз'**
+  String get editUnitHint;
+
+  /// No description provided for @entryAmountLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сколько сделано'**
+  String get entryAmountLabel;
+
+  /// No description provided for @entryClear.
+  ///
+  /// In ru, this message translates to:
+  /// **'Очистить'**
+  String get entryClear;
+
+  /// No description provided for @entryDone.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выполнил'**
+  String get entryDone;
+
+  /// No description provided for @entryFailed.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не выполнил'**
+  String get entryFailed;
+
+  /// No description provided for @entryHeld.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удержался'**
+  String get entryHeld;
+
+  /// No description provided for @entryRelapsed.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сорвался'**
+  String get entryRelapsed;
+
+  /// No description provided for @entrySkipped.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пропуск (0)'**
+  String get entrySkipped;
+
+  /// No description provided for @entryEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'не отмечено'**
+  String get entryEmpty;
+
+  /// No description provided for @entryMoreValues.
+  ///
+  /// In ru, this message translates to:
+  /// **'Другие значения'**
+  String get entryMoreValues;
+
+  /// No description provided for @entrySkipHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'«Пропуск» и пустой день не прерывают серию и не увеличивают её. Серию обрывает только ✘.'**
+  String get entrySkipHint;
+
+  /// No description provided for @entryTargetHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Цель: {target}'**
+  String entryTargetHint(String target);
+
+  /// No description provided for @kindPositive.
+  ///
+  /// In ru, this message translates to:
+  /// **'Действие'**
+  String get kindPositive;
+
+  /// No description provided for @kindQuit.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отказ'**
+  String get kindQuit;
+
+  /// No description provided for @kindNumeric.
+  ///
+  /// In ru, this message translates to:
+  /// **'Число'**
+  String get kindNumeric;
+
+  /// No description provided for @kindPositiveHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Полезное действие: ✔ — выполнил, ✘ — не выполнил.'**
+  String get kindPositiveHint;
+
+  /// No description provided for @kindQuitHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отказ от вредного: ✔ — удержался, ✘ — сорвался.'**
+  String get kindQuitHint;
+
+  /// No description provided for @kindNumericHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Числовая: повторения, минуты, страницы. Число больше 0 — выполнено.'**
+  String get kindNumericHint;
+
+  /// No description provided for @monthColumn.
+  ///
+  /// In ru, this message translates to:
+  /// **'Месяц'**
+  String get monthColumn;
+
+  /// No description provided for @sumColumn.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сумма'**
+  String get sumColumn;
+
+  /// No description provided for @noCategory.
+  ///
+  /// In ru, this message translates to:
+  /// **'Без категории'**
+  String get noCategory;
+
+  /// No description provided for @scheduleDaily.
+  ///
+  /// In ru, this message translates to:
+  /// **'Каждый день'**
+  String get scheduleDaily;
+
+  /// No description provided for @scheduleWeekdays.
+  ///
+  /// In ru, this message translates to:
+  /// **'Дни недели'**
+  String get scheduleWeekdays;
+
+  /// No description provided for @scheduleTimesPerWeek.
+  ///
+  /// In ru, this message translates to:
+  /// **'N раз в неделю'**
+  String get scheduleTimesPerWeek;
+
+  /// No description provided for @timesPerWeek.
+  ///
+  /// In ru, this message translates to:
+  /// **'{count, plural, one{{count} раз в неделю} few{{count} раза в неделю} many{{count} раз в неделю} other{{count} раза в неделю}}'**
+  String timesPerWeek(int count);
+
+  /// No description provided for @weekProgress.
+  ///
+  /// In ru, this message translates to:
+  /// **'{done} из {total} за неделю'**
+  String weekProgress(int done, int total);
+
+  /// No description provided for @authEmail.
+  ///
+  /// In ru, this message translates to:
+  /// **'Email'**
+  String get authEmail;
+
+  /// No description provided for @authEnterEmail.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите email, чтобы восстановить пароль'**
+  String get authEnterEmail;
+
+  /// No description provided for @authErrorCancelled.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вход отменён'**
+  String get authErrorCancelled;
+
+  /// No description provided for @authErrorEmailInUse.
+  ///
+  /// In ru, this message translates to:
+  /// **'Этот email уже зарегистрирован'**
+  String get authErrorEmailInUse;
+
+  /// No description provided for @authErrorInvalidEmail.
+  ///
+  /// In ru, this message translates to:
+  /// **'Некорректный email'**
+  String get authErrorInvalidEmail;
+
+  /// No description provided for @authErrorTooManyRequests.
+  ///
+  /// In ru, this message translates to:
+  /// **'Слишком много попыток. Попробуйте позже'**
+  String get authErrorTooManyRequests;
+
+  /// No description provided for @authErrorUnavailable.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вход через аккаунт недоступен: Firebase не настроен'**
+  String get authErrorUnavailable;
+
+  /// No description provided for @authErrorWeakPassword.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пароль должен быть не короче 6 символов'**
+  String get authErrorWeakPassword;
+
+  /// No description provided for @authErrorWrongCredentials.
+  ///
+  /// In ru, this message translates to:
+  /// **'Неверный email или пароль'**
+  String get authErrorWrongCredentials;
+
+  /// No description provided for @authFirebaseNotConfigured.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вход по email и Google станет доступен после подключения проекта Firebase (README → неделя 8). Сейчас можно работать без аккаунта.'**
+  String get authFirebaseNotConfigured;
+
+  /// No description provided for @authForgotPassword.
+  ///
+  /// In ru, this message translates to:
+  /// **'Забыли пароль?'**
+  String get authForgotPassword;
+
+  /// No description provided for @authGoogle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Войти через Google'**
+  String get authGoogle;
+
+  /// No description provided for @authGuest.
+  ///
+  /// In ru, this message translates to:
+  /// **'Продолжить без аккаунта'**
+  String get authGuest;
+
+  /// No description provided for @authGuestHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Данные хранятся только на этом устройстве'**
+  String get authGuestHint;
+
+  /// No description provided for @authGuestName.
+  ///
+  /// In ru, this message translates to:
+  /// **'Гость'**
+  String get authGuestName;
+
+  /// No description provided for @authLeaveGuest.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выйти из гостевого режима'**
+  String get authLeaveGuest;
+
+  /// No description provided for @authName.
+  ///
+  /// In ru, this message translates to:
+  /// **'Имя'**
+  String get authName;
+
+  /// No description provided for @authOr.
+  ///
+  /// In ru, this message translates to:
+  /// **'или'**
+  String get authOr;
+
+  /// No description provided for @authPassword.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пароль'**
+  String get authPassword;
+
+  /// No description provided for @authRegister.
+  ///
+  /// In ru, this message translates to:
+  /// **'Регистрация'**
+  String get authRegister;
+
+  /// No description provided for @authResetSent.
+  ///
+  /// In ru, this message translates to:
+  /// **'Письмо для сброса пароля отправлено'**
+  String get authResetSent;
+
+  /// No description provided for @authSignIn.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вход'**
+  String get authSignIn;
+
+  /// No description provided for @authSignOut.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выйти'**
+  String get authSignOut;
+
+  /// No description provided for @authSignOutBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'Привычки останутся на устройстве.'**
+  String get authSignOutBody;
+
+  /// No description provided for @authSignOutConfirm.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выйти из аккаунта?'**
+  String get authSignOutConfirm;
+
+  /// No description provided for @authSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Привычки и учебные цели в одном месте'**
+  String get authSubtitle;
+
+  /// No description provided for @categoriesEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Категорий пока нет'**
+  String get categoriesEmpty;
+
+  /// No description provided for @categoriesHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Перетащите категорию за ручку, чтобы изменить порядок'**
+  String get categoriesHint;
+
+  /// No description provided for @categoriesTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Категории'**
+  String get categoriesTitle;
+
+  /// No description provided for @categoryAdd.
+  ///
+  /// In ru, this message translates to:
+  /// **'Новая категория'**
+  String get categoryAdd;
+
+  /// No description provided for @categoryDeleteBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'Привычки не удалятся — они попадут в «Без категории».'**
+  String get categoryDeleteBody;
+
+  /// No description provided for @goalAdd.
+  ///
+  /// In ru, this message translates to:
+  /// **'Новая цель'**
+  String get goalAdd;
+
+  /// No description provided for @goalAddProgress.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавить прогресс вручную'**
+  String get goalAddProgress;
+
+  /// No description provided for @goalBook.
+  ///
+  /// In ru, this message translates to:
+  /// **'Книга'**
+  String get goalBook;
+
+  /// No description provided for @goalBookHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сохраните книгу в «Учебных материалах», чтобы привязать её к цели'**
+  String get goalBookHint;
+
+  /// No description provided for @goalCompleted.
+  ///
+  /// In ru, this message translates to:
+  /// **'Цель достигнута! 🎉'**
+  String get goalCompleted;
+
+  /// No description provided for @goalDaysLeft.
+  ///
+  /// In ru, this message translates to:
+  /// **'{count, plural, =0{дедлайн сегодня} one{остался {count} день} few{осталось {count} дня} many{осталось {count} дней} other{осталось {count} дня}}'**
+  String goalDaysLeft(int count);
+
+  /// No description provided for @goalDaysLeftLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Дней до дедлайна'**
+  String get goalDaysLeftLabel;
+
+  /// No description provided for @goalDeadline.
+  ///
+  /// In ru, this message translates to:
+  /// **'до {date}'**
+  String goalDeadline(String date);
+
+  /// No description provided for @goalDeadlineLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Дедлайн'**
+  String get goalDeadlineLabel;
+
+  /// No description provided for @goalEdit.
+  ///
+  /// In ru, this message translates to:
+  /// **'Редактирование цели'**
+  String get goalEdit;
+
+  /// No description provided for @goalLinkedHabits.
+  ///
+  /// In ru, this message translates to:
+  /// **'Привязанные привычки'**
+  String get goalLinkedHabits;
+
+  /// No description provided for @goalLinkedHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Прогресс считается автоматически: числовые привычки добавляют сумму, обычные — по 1 за каждый ✔.'**
+  String get goalLinkedHint;
+
+  /// No description provided for @goalManualProgress.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавлено вручную'**
+  String get goalManualProgress;
+
+  /// No description provided for @goalNew.
+  ///
+  /// In ru, this message translates to:
+  /// **'Новая учебная цель'**
+  String get goalNew;
+
+  /// No description provided for @goalNoBook.
+  ///
+  /// In ru, this message translates to:
+  /// **'Без книги'**
+  String get goalNoBook;
+
+  /// No description provided for @goalNoLinkedHabits.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет — прогресс только вручную'**
+  String get goalNoLinkedHabits;
+
+  /// No description provided for @goalOverdue.
+  ///
+  /// In ru, this message translates to:
+  /// **'Дедлайн прошёл'**
+  String get goalOverdue;
+
+  /// No description provided for @goalPerDay.
+  ///
+  /// In ru, this message translates to:
+  /// **'нужно {amount} в день'**
+  String goalPerDay(String amount);
+
+  /// No description provided for @goalRemaining.
+  ///
+  /// In ru, this message translates to:
+  /// **'Осталось {unit}'**
+  String goalRemaining(String unit);
+
+  /// No description provided for @goalTarget.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сколько нужно'**
+  String get goalTarget;
+
+  /// No description provided for @goalTitleHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Например: Прочитать 300 страниц'**
+  String get goalTitleHint;
+
+  /// No description provided for @goalsEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Учебных целей пока нет'**
+  String get goalsEmpty;
+
+  /// No description provided for @goalsEmptyHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Создайте цель с дедлайном и привяжите к ней привычки'**
+  String get goalsEmptyHint;
+
+  /// No description provided for @goalsTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Учебные цели'**
+  String get goalsTitle;
+
+  /// No description provided for @habitsCount.
+  ///
+  /// In ru, this message translates to:
+  /// **'{count, plural, =0{нет привычек} one{{count} привычка} few{{count} привычки} many{{count} привычек} other{{count} привычки}}'**
+  String habitsCount(int count);
+
+  /// No description provided for @habitsEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Привычек пока нет'**
+  String get habitsEmpty;
+
+  /// No description provided for @navGoals.
+  ///
+  /// In ru, this message translates to:
+  /// **'Цели'**
+  String get navGoals;
+
+  /// No description provided for @navHabits.
+  ///
+  /// In ru, this message translates to:
+  /// **'Привычки'**
+  String get navHabits;
+
+  /// No description provided for @navProfile.
+  ///
+  /// In ru, this message translates to:
+  /// **'Профиль'**
+  String get navProfile;
+
+  /// No description provided for @notFound.
+  ///
+  /// In ru, this message translates to:
+  /// **'Страница не найдена'**
+  String get notFound;
+
+  /// No description provided for @selectHabitHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выберите привычку слева'**
+  String get selectHabitHint;
+
+  /// No description provided for @settingsGamification.
+  ///
+  /// In ru, this message translates to:
+  /// **'Включить геймификацию'**
+  String get settingsGamification;
+
+  /// No description provided for @settingsGamificationHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Свои метрики (например, Power и Money), которые растут от выполненных привычек'**
+  String get settingsGamificationHint;
+
+  /// No description provided for @showArchived.
+  ///
+  /// In ru, this message translates to:
+  /// **'Архив ({count})'**
+  String showArchived(int count);
+
+  /// No description provided for @habitMetricRules.
+  ///
+  /// In ru, this message translates to:
+  /// **'Влияние на метрики'**
+  String get habitMetricRules;
+
+  /// No description provided for @habitMetricRulesEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Метрик пока нет. Создайте их в «Профиль → Метрики».'**
+  String get habitMetricRulesEmpty;
+
+  /// No description provided for @metricAdd.
+  ///
+  /// In ru, this message translates to:
+  /// **'Новая метрика'**
+  String get metricAdd;
+
+  /// No description provided for @metricColContribution.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вклад'**
+  String get metricColContribution;
+
+  /// No description provided for @metricColGain.
+  ///
+  /// In ru, this message translates to:
+  /// **'Прирост'**
+  String get metricColGain;
+
+  /// No description provided for @metricColLoss.
+  ///
+  /// In ru, this message translates to:
+  /// **'Потеря'**
+  String get metricColLoss;
+
+  /// No description provided for @metricDeleteBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'Связи с привычками тоже удалятся. Отметки привычек сохранятся.'**
+  String get metricDeleteBody;
+
+  /// No description provided for @metricHistory.
+  ///
+  /// In ru, this message translates to:
+  /// **'История по дням'**
+  String get metricHistory;
+
+  /// No description provided for @metricHistoryEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пока нет отметок привязанных привычек'**
+  String get metricHistoryEmpty;
+
+  /// No description provided for @metricLimits.
+  ///
+  /// In ru, this message translates to:
+  /// **'в день +{gain} / −{loss}'**
+  String metricLimits(String gain, String loss);
+
+  /// No description provided for @metricLinkedCount.
+  ///
+  /// In ru, this message translates to:
+  /// **'{count, plural, =0{нет связей} one{{count} привычка} few{{count} привычки} many{{count} привычек} other{{count} привычки}}'**
+  String metricLinkedCount(int count);
+
+  /// No description provided for @metricLinkedHabits.
+  ///
+  /// In ru, this message translates to:
+  /// **'Влияющие привычки'**
+  String get metricLinkedHabits;
+
+  /// No description provided for @metricLossHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Совет: терять должно быть легче, чем набирать. Зависимостям лучше ставить самые большие штрафы.'**
+  String get metricLossHint;
+
+  /// No description provided for @metricMaxGain.
+  ///
+  /// In ru, this message translates to:
+  /// **'Лимит прироста в день'**
+  String get metricMaxGain;
+
+  /// No description provided for @metricMaxLoss.
+  ///
+  /// In ru, this message translates to:
+  /// **'Лимит потери в день'**
+  String get metricMaxLoss;
+
+  /// No description provided for @metricMode.
+  ///
+  /// In ru, this message translates to:
+  /// **'Режим начисления'**
+  String get metricMode;
+
+  /// No description provided for @metricModeProportional.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пропорциональный'**
+  String get metricModeProportional;
+
+  /// No description provided for @metricModeAbsolute.
+  ///
+  /// In ru, this message translates to:
+  /// **'Абсолютный'**
+  String get metricModeAbsolute;
+
+  /// No description provided for @metricModeProportionalHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Прирост = лимит × (очки дня / максимум возможных очков). Выполнил всё — получил лимит.'**
+  String get metricModeProportionalHint;
+
+  /// No description provided for @metricModeAbsoluteHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Прирост = MIN(лимит, сумма наград). Награды и штрафы — фиксированные суммы.'**
+  String get metricModeAbsoluteHint;
+
+  /// No description provided for @metricNoLinkedHabits.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пока ни одна привычка не влияет на метрику. Свяжите её в настройках привычки.'**
+  String get metricNoLinkedHabits;
+
+  /// No description provided for @metricPenalty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Штраф за ✘'**
+  String get metricPenalty;
+
+  /// No description provided for @metricReward.
+  ///
+  /// In ru, this message translates to:
+  /// **'Награда за ✔'**
+  String get metricReward;
+
+  /// No description provided for @metricPresets.
+  ///
+  /// In ru, this message translates to:
+  /// **'Готовые пресеты (необязательно)'**
+  String get metricPresets;
+
+  /// No description provided for @metricPresetPower.
+  ///
+  /// In ru, this message translates to:
+  /// **'Power: +1% / −50% в день'**
+  String get metricPresetPower;
+
+  /// No description provided for @metricPresetMoney.
+  ///
+  /// In ru, this message translates to:
+  /// **'Money: +300 000 / −1 000 000 тг'**
+  String get metricPresetMoney;
+
+  /// No description provided for @metricStart.
+  ///
+  /// In ru, this message translates to:
+  /// **'старт {value}'**
+  String metricStart(String value);
+
+  /// No description provided for @metricStartLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Стартовое значение'**
+  String get metricStartLabel;
+
+  /// No description provided for @metricUnit.
+  ///
+  /// In ru, this message translates to:
+  /// **'Единица / валюта'**
+  String get metricUnit;
+
+  /// No description provided for @metricsEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Метрик пока нет'**
+  String get metricsEmpty;
+
+  /// No description provided for @metricsEmptyHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Создайте свою метрику или возьмите пресет Power / Money'**
+  String get metricsEmptyHint;
+
+  /// No description provided for @metricsTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Метрики'**
+  String get metricsTitle;
+
+  /// No description provided for @habitMetricsCount.
+  ///
+  /// In ru, this message translates to:
+  /// **'{count, plural, =0{не влияет ни на одну метрику} one{{count} метрика} few{{count} метрики} many{{count} метрик} other{{count} метрики}}'**
+  String habitMetricsCount(int count);
+
+  /// No description provided for @reminderHabitBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пора отметить привычку ✔'**
+  String get reminderHabitBody;
+
+  /// No description provided for @reminderSummaryTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Итоги дня'**
+  String get reminderSummaryTitle;
+
+  /// No description provided for @reminderSummaryBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отметьте привычки за сегодня, чтобы не потерять серию 🔥'**
+  String get reminderSummaryBody;
+
+  /// No description provided for @reminderTestTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Уведомления работают'**
+  String get reminderTestTitle;
+
+  /// No description provided for @reminderTestBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'Так будут выглядеть напоминания о привычках'**
+  String get reminderTestBody;
+
+  /// No description provided for @settingsDailySummary.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ежедневная сводка'**
+  String get settingsDailySummary;
+
+  /// No description provided for @settingsDailySummaryOff.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выключена'**
+  String get settingsDailySummaryOff;
+
+  /// No description provided for @settingsRemindersHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Время напоминания для каждой привычки задаётся в её настройках. Напоминания работают без интернета.'**
+  String get settingsRemindersHint;
+
+  /// No description provided for @settingsTestNotification.
+  ///
+  /// In ru, this message translates to:
+  /// **'Проверить уведомление'**
+  String get settingsTestNotification;
+
+  /// No description provided for @syncTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Облачная синхронизация'**
+  String get syncTitle;
+
+  /// No description provided for @syncSynced.
+  ///
+  /// In ru, this message translates to:
+  /// **'Данные синхронизированы с Firestore'**
+  String get syncSynced;
+
+  /// No description provided for @syncSyncing.
+  ///
+  /// In ru, this message translates to:
+  /// **'Синхронизация…'**
+  String get syncSyncing;
+
+  /// No description provided for @syncError.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет связи с сервером — изменения сохранены и отправятся позже'**
+  String get syncError;
+
+  /// No description provided for @syncLocalOnly.
+  ///
+  /// In ru, this message translates to:
+  /// **'Только на устройстве'**
+  String get syncLocalOnly;
+
+  /// No description provided for @pushToken.
+  ///
+  /// In ru, this message translates to:
+  /// **'Токен устройства (FCM)'**
+  String get pushToken;
+
+  /// No description provided for @pushTokenMissing.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ещё не получен'**
+  String get pushTokenMissing;
+
+  /// No description provided for @copy.
+  ///
+  /// In ru, this message translates to:
+  /// **'Копировать'**
+  String get copy;
+
+  /// No description provided for @copied.
+  ///
+  /// In ru, this message translates to:
+  /// **'Скопировано'**
+  String get copied;
 }
 
 class _AppLocalizationsDelegate

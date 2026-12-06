@@ -371,7 +371,244 @@ ListView.builder ◀──── BlocBuilder ───────┘           
   и повторное открытие коробок), SharedPreferences, offline-сценарии
   репозитория материалов, история поиска, избранное.
 
-## 9. План по неделям
+## 9. Доменная модель (расширение по ТЗ)
+
+До недели 6 модель была упрощённой: у цели был список выполненных дней.
+Перед неделей 7 модель доведена до ТЗ — без неё не сделать вкладки
+«Привычки» и «Цели» и модуль геймификации.
+
+```mermaid
+classDiagram
+    class Category { id, name, sortOrder, colorValue }
+    class Habit {
+      id, title, categoryId?
+      kind: positive | quit | numeric
+      unit?, target?
+      schedule: HabitSchedule
+      reminderMinutes?, archived, placeId?
+    }
+    class HabitSchedule { daily | weekdays(set) | timesPerWeek(n) }
+    class HabitEntry { habitId, date, value: EntryValue }
+    class EntryValue { <<sealed>> Done ✔ | Failed ✘ | Skipped 0 | Amount(число) }
+    class HabitHistory { currentStreak, bestStreak, successCount, totalAmount, monthly, completionRate() }
+    class StudyGoal { id, title, target, unit, deadline, linkedHabitIds, manualProgress }
+    class GoalProgress { current, fraction, daysLeft, neededPerDay }
+    Category "1" --> "*" Habit
+    Habit --> HabitSchedule
+    Habit "1" --> "*" HabitEntry
+    HabitEntry --> EntryValue
+    HabitHistory ..> HabitEntry : считает по
+    StudyGoal "*" --> "*" Habit : linkedHabitIds
+    GoalProgress ..> StudyGoal
+```
+
+### Правила отметок и серий
+
+| Значение | Обычная привычка | Отказ от вредного | Серия |
+|---|---|---|---|
+| ✔ | выполнил | удержался | +1 |
+| ✘ | не выполнил | сорвался | **обрывает** |
+| 0 | пропуск | пропуск | не влияет |
+| пусто (нет записи) | — | — | не влияет |
+| число > 0 (числовая) | выполнено | — | +1 |
+
+- Записи создаются **только** для отмеченных дней — пустые дни не хранятся.
+- `HabitHistory` (domain) считает текущую и лучшую серию, дни выполнения,
+  сумму для числовых привычек, итоги по месяцам и процент выполнения.
+- Прогресс учебной цели (`GoalProgress`): ручная поправка + сумма значений
+  привязанных числовых привычек (или число ✔ для обычных) с даты создания цели.
+
+### Хранение
+
+- Привычки, отметки, категории и цели — отдельные коллекции Hive
+  (`LocalCollection`). Отметка за день — маленький отдельный документ
+  `habitId|yyyy-MM-dd`, поэтому нажатие ✔ не перезаписывает всю привычку.
+- У каждой записи есть `updatedAt` и флаг удаления — это понадобится для
+  синхронизации с Firestore (неделя 8).
+- **Миграция:** данные старого формата (недели 4–6) при первом запуске
+  переносятся в новый (`LocalBootstrap.migrateLegacy`, покрыто тестом).
+
+### Интерфейс
+
+- «Сегодня» группирует привычки по категориям; нажатие на кружок — ✔,
+  долгое нажатие — выбор ✔ / ✘ / 0 / число; числовая привычка — ввод числа.
+- Детали привычки: текущая/лучшая серия, дни выполнения, срывы, сумма,
+  календарь (можно отметить прошедший день), тепловая карта за 20 недель,
+  таблица и полоски по месяцам, архивирование.
+
+## 10. Модуль «Геймификация» (скрыт по умолчанию)
+
+В настройках есть флаг «Включить геймификацию» (SharedPreferences,
+по умолчанию **выключен**). Пока он выключен, в интерфейсе нет ни одного
+упоминания метрик.
+
+**Доменная логика** — `lib/domain/services/metric_calculator.dart`
+(чистая функция, 14 unit-тестов в `test/domain/metric_calculator_test.dart`):
+
+| | Пропорциональный (пресет Power, %) | Абсолютный (пресет Money, тг) |
+|---|---|---|
+| Прирост за день | `лимит × очки / максимум возможных очков` | `MIN(лимит, сумма наград)` |
+| Потеря за день | `MIN(лимит потери, сумма штрафов за ✘)` | то же |
+| Пресет | +1% / −50% в день, старт 0% | +300 000 / −1 000 000 в день, старт 0 |
+
+- **Очки дня** — сумма наград привязанных привычек, отмеченных ✔ (или числом > 0).
+- **Максимум возможных очков** — сумма наград привычек, которые в этот день
+  отмечены ✔/✘/числом или запланированы, но не отмечены. Пропуск (0)
+  в максимум не входит — он ни на что не влияет.
+- **Значение** = старт + Σ(прирост − потеря) по всем дням; может быть отрицательным.
+- Связь привычка → метрика (`HabitMetricRule`: награда за ✔, штраф за ✘)
+  **необязательна**; одна привычка может влиять на несколько метрик.
+- Значения не хранятся, а считаются из отметок (`MetricsCubit` пересчитывает
+  при любом изменении метрик, связей, привычек или отметок) — поэтому
+  **при изменении весов история пересчитывается автоматически**.
+
+### Интерфейс модуля (после недели 7)
+
+- **Настройки** → переключатель «Включить геймификацию».
+- **Профиль → Метрики** (`/profile/metrics`): список метрик с текущим значением
+  и изменением за сегодня; создание своей метрики или по пресету Power / Money;
+  маршрут защищён redirect-ом — при выключенном модуле недоступен даже по ссылке.
+- **Экран метрики**: значение, график (`CustomPainter`), влияющие привычки,
+  история по дням — вклад, прирост, потеря, итог и значение на конец дня.
+- **Настройки привычки** → свёрнутый блок «Влияние на метрики»: для каждой
+  метрики переключатель, награда за ✔ и штраф за ✘ + подсказка
+  «терять должно быть легче, чем набирать».
+- **Плашка** с текущими значениями — на «Сегодня» и в окне отметки дня.
+
+| Сегодня с плашкой | Метрики | Метрика: график и история | Новая метрика (пресеты) | Влияние на метрики |
+|---|---|---|---|---|
+| ![](docs/screenshots/gamification/today.png) | ![](docs/screenshots/gamification/metrics.png) | ![](docs/screenshots/gamification/metric_detail.png) | ![](docs/screenshots/gamification/metric_edit.png) | ![](docs/screenshots/gamification/habit_rules.png) |
+
+## 11. Неделя 7 — навигация (GoRouter) и адаптивный интерфейс
+
+### Карта маршрутов
+
+```
+/login                         вход / регистрация / гость           (публичный)
+StatefulShellRoute (5 вкладок, у каждой свой стек):
+  /today                       Сегодня
+  /habits                      Привычки
+    /habits/categories         Категории (внутри вкладки)
+  /stats                       Статистика
+  /goals                       Цели
+    /goals/new                 новая цель          (поверх навигации)
+    /goals/:goalId             детали цели         (внутри вкладки)
+      /goals/:goalId/edit      редактирование      (поверх навигации)
+  /profile                     Профиль
+    /profile/settings          Настройки (внутри вкладки)
+/habit/new?category=…          новая привычка (query-параметр)
+/habit/:id                     детали привычки (path-параметр)
+  /habit/:id/edit              редактирование
+/materials?q=…                 поиск учебных материалов
+  /materials/book              карточка книги (объект через extra)
+```
+
+- **Именованные маршруты**: `context.pushNamed(AppRoutes.habit, pathParameters: {'id': id})`
+  — путь меняется в одном месте (`lib/presentation/router/app_router.dart`).
+- **Параметры**: path (`:id`, `:goalId`), query (`?q=`, `?category=`), объект (`extra: book`).
+- **Вложенная навигация**: `StatefulShellRoute.indexedStack` — у каждой вкладки
+  свой `Navigator`; при переключении вкладок стек сохраняется, повторное
+  нажатие на вкладку возвращает к её началу.
+- **Защита маршрутов (redirect)**: функция `authRedirect` — не вошёл →
+  `/login?from=<куда шёл>`, после входа — обратно. `refreshListenable`
+  слушает поток авторизации, поэтому вход/выход сразу меняют экран.
+- **Авторизация** — интерфейс `AuthRepository`; на неделе 7 реализация
+  `LocalAuthRepository` (гостевой режим, флаг в SharedPreferences),
+  на неделе 8 — Firebase. Роутер и экраны при замене не меняются.
+- `errorBuilder` — экран «Страница не найдена» для неизвестного адреса.
+
+### Адаптивная вёрстка
+
+| Класс ширины (Material 3) | Пример | Навигация | Раскладка |
+|---|---|---|---|
+| compact < 600 | телефон, портрет | `NavigationBar` снизу | одна колонка |
+| medium 600–839 | телефон, альбом | `NavigationRail` | «Сегодня»: прогресс слева, список справа |
+| expanded ≥ 840 | планшет | `NavigationRail` (с подписями ≥ 1200) | «Привычки»: список + детали (master-detail); детали — 2 колонки; цели — 2–3 колонки |
+
+- `context.windowSize` (`lib/core/layout/breakpoints.dart`) использует
+  `MediaQuery.sizeOf` — виджет перестраивается только при смене размера.
+- Формы и экран входа ограничены по ширине (`ConstrainedBox`), календарь
+  не растягивается на широком экране.
+- Виджет-тесты проверяют три размера экрана: телефон, альбомная ориентация,
+  планшет (`test/presentation/navigation_test.dart`).
+
+### Новые экраны
+
+Вход, Привычки (с архивом), Категории (создать / переименовать / перетащить /
+удалить), Учебные цели, Детали цели, Создание цели (дедлайн, привязка
+привычек, книга из «Сохранённых»), Профиль.
+
+### Скриншоты
+
+| Вход (без Firebase) | Сегодня | Привычки | Детали привычки | Цели | Детали цели |
+|---|---|---|---|---|---|
+| ![](docs/screenshots/week7/login.png) | ![](docs/screenshots/week7/today.png) | ![](docs/screenshots/week7/habits.png) | ![](docs/screenshots/week7/detail.png) | ![](docs/screenshots/week7/goals.png) | ![](docs/screenshots/week7/goal_detail.png) |
+
+| Альбомная ориентация | Планшет: список + детали | Планшет, тёмная тема |
+|---|---|---|
+| ![](docs/screenshots/week7/landscape.png) | ![](docs/screenshots/week7/tablet.png) | ![](docs/screenshots/week7/tablet_dark.png) |
+
+## 12. Неделя 8 — Firebase: Auth, Firestore, Security Rules, FCM
+
+### Что сделано
+
+| Задача | Реализация |
+|---|---|
+| **Authentication** (email + Google) | `FirebaseAuthRepository` — реализация того же интерфейса `AuthRepository`, что и гостевой режим недели 7. Google — через `signInWithProvider` / `signInWithPopup` (отдельный пакет google_sign_in не нужен). Ошибки Firebase → `AuthErrorCode` → понятный текст. |
+| **Cloud Firestore** | `SyncService` + `FirestoreSyncDataSource`: данные пользователя в `users/{uid}/{habits, entries, categories, goals, metrics, metric_rules}`. |
+| **Offline-first** | Источник правды — Hive. При входе: скачиваем новые записи, выгружаем локальные, дальше слушаем изменения в обе стороны. Конфликт — побеждает более новая запись (`updatedAt`), удаление — «надгробие». Офлайн-кэш Firestore ставит записи в очередь. |
+| **Security Rules** | `firestore.rules`: читать и писать можно только свои `users/{uid}/…`; проверяется формат документа (`u`, `d`, `v`) и размер; всё остальное закрыто. |
+| **FCM (push)** | `PushService`: разрешение, токен устройства → `users/{uid}/devices/{token}`, подписка на тему `daily_summary`, показ сообщения на переднем плане, переход по `data.route` при нажатии. |
+| **Локальные напоминания** | `planReminders` (чистая функция) + `LocalNotificationsScheduler` (flutter_local_notifications): время на каждую привычку (по дням недели — отдельно), ежедневная сводка из настроек. Работают без интернета. |
+
+Если Firebase не подключён (шаблонный `lib/firebase_options.dart`),
+приложение работает как раньше: гостевой режим, данные только на устройстве.
+Так собираются CI и web-версия без секретов.
+
+```
+Вход → AuthRepository.authStateChanges()
+        ├─ GoRouter.redirect (неделя 7)
+        ├─ SyncService.bindTo(): аккаунт → start(uid), гость/выход → stop()
+        └─ PushService.registerDevice(uid)
+Hive (LocalCollection) ──localChanges──▶ Firestore users/{uid}/…
+Hive ◀──applyRemote (если новее)── Firestore snapshots (другие устройства)
+```
+
+### Как подключить свой проект Firebase
+
+1. Создать проект в [Firebase Console](https://console.firebase.google.com),
+   включить **Authentication → Email/Password** и **Google**, создать **Firestore**.
+2. Установить CLI и сгенерировать настройки (перезапишет шаблон `lib/firebase_options.dart`):
+   ```bash
+   npm i -g firebase-tools && firebase login
+   dart pub global activate flutterfire_cli
+   flutterfire configure            # выбрать проект и платформы Android/iOS/Web
+   ```
+3. Для входа через Google на Android добавить SHA-1 ключа в настройки
+   Android-приложения в консоли (`cd android && ./gradlew signingReport`).
+4. Опубликовать правила: `firebase deploy --only firestore:rules`.
+5. Проверить push: Профиль → скопировать «Токен устройства (FCM)» →
+   Firebase Console → Messaging → «Send test message». Можно добавить
+   в данные `route = /habit/water` — нажатие откроет эту привычку.
+
+### Тесты
+
+- `test/data/sync_service_test.dart` — выгрузка данных гостя, загрузка на новое
+  устройство, отправка изменений и удалений, изменения с другого устройства,
+  конфликт по времени, смена аккаунта, работа без сети (облако — реализация
+  `SyncRemoteDataSource` в памяти).
+- `test/data/firebase_auth_repository_test.dart` — `FirebaseAuth` замокан через mocktail.
+- `test/domain/reminder_planner_test.dart` — расписание напоминаний и ближайшее срабатывание.
+
+Пакеты `fake_cloud_firestore` / `firebase_auth_mocks` не подошли (требуют
+`equatable ^2`), поэтому Firestore спрятан за собственным интерфейсом —
+это заодно и пример паттерна Repository/DataSource.
+
+**Не проверено автоматически:** Security Rules на эмуляторе Firestore и
+реальная доставка push — нужен настоящий проект Firebase и устройство
+(шаги выше).
+
+## 13. План по неделям
 
 | Неделя | Тема | Статус |
 |---|---|---|
@@ -381,8 +618,8 @@ ListView.builder ◀──── BlocBuilder ───────┘           
 | 4 | BLoC, слои, Repository, DI | ✅ |
 | 5 | REST API и JSON | ✅ |
 | 6 | Локальное хранение данных | ✅ |
-| 7 | GoRouter, адаптивный интерфейс | ⏳ |
-| 8 | Firebase: Auth, Firestore, FCM | ⏳ |
+| 7 | GoRouter, адаптивный интерфейс | ✅ |
+| 8 | Firebase: Auth, Firestore, FCM | ✅ |
 | 9 | Google Maps, геолокация (места для учёбы рядом) | ⏳ |
 | 10 | Производительность, DevTools | ⏳ |
 | 11 | Камера/датчики, Platform Channel (Kotlin) | ⏳ |

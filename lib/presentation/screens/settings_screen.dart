@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../core/config/app_info.dart';
 import '../../core/di/injection.dart';
 import '../../domain/repositories/materials_repository.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../providers/settings_notifier.dart';
+import '../services/reminders_controller.dart';
+import '../widgets/habit_visuals.dart';
 
-/// Настройки приложения: тема и язык (Provider).
+/// Настройки приложения: тема, язык, геймификация (Provider).
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
 
@@ -90,6 +93,19 @@ class SettingsScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: Gaps.l),
+          const _NotificationsCard(),
+          const SizedBox(height: Gaps.l),
+          Card(
+            child: SwitchListTile(
+              key: const Key('gamificationSwitch'),
+              secondary: const Icon(Icons.sports_esports_outlined),
+              title: Text(l10n.settingsGamification),
+              subtitle: Text(l10n.settingsGamificationHint),
+              value: settings.gamificationEnabled,
+              onChanged: settings.setGamificationEnabled,
+            ),
+          ),
+          const SizedBox(height: Gaps.l),
           Text(
             l10n.settingsData,
             style: theme.textTheme.titleSmall?.copyWith(
@@ -125,7 +141,7 @@ class SettingsScreen extends StatelessWidget {
             child: ListTile(
               leading: const Icon(Icons.info_outline),
               title: Text(l10n.settingsAbout),
-              subtitle: Text(l10n.settingsVersion('0.6.0')),
+              subtitle: Text(l10n.settingsVersion(AppInfo.version)),
             ),
           ),
         ],
@@ -148,6 +164,64 @@ class _SettingLabel extends StatelessWidget {
         const SizedBox(width: Gaps.s),
         Text(text, style: Theme.of(context).textTheme.titleSmall),
       ],
+    );
+  }
+}
+
+/// Уведомления: ежедневная сводка и проверка уведомлений.
+/// Время напоминания для каждой привычки задаётся в её настройках.
+class _NotificationsCard extends StatelessWidget {
+  const _NotificationsCard();
+
+  Future<void> _pickTime(
+    BuildContext context,
+    SettingsNotifier settings,
+  ) async {
+    final current = settings.dailySummaryMinutes ?? 21 * 60;
+    final picked = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay(hour: current ~/ 60, minute: current % 60),
+    );
+    if (picked != null) {
+      await settings.setDailySummaryMinutes(picked.hour * 60 + picked.minute);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final settings = context.watch<SettingsNotifier>();
+    final summary = settings.dailySummaryMinutes;
+    return Card(
+      child: Column(
+        children: [
+          SwitchListTile(
+            key: const Key('summarySwitch'),
+            secondary: const Icon(Icons.notifications_active_outlined),
+            title: Text(l10n.settingsDailySummary),
+            subtitle: Text(
+              summary == null
+                  ? l10n.settingsDailySummaryOff
+                  : formatMinutes(context, summary),
+            ),
+            value: summary != null,
+            onChanged: (on) => on
+                ? _pickTime(context, settings)
+                : settings.setDailySummaryMinutes(null),
+          ),
+          ListTile(
+            leading: const Icon(Icons.info_outline),
+            subtitle: Text(l10n.settingsRemindersHint),
+          ),
+          if (getIt.isRegistered<RemindersController>())
+            ListTile(
+              key: const Key('testNotification'),
+              leading: const Icon(Icons.notification_add_outlined),
+              title: Text(l10n.settingsTestNotification),
+              onTap: () => getIt<RemindersController>().showTest(),
+            ),
+        ],
+      ),
     );
   }
 }

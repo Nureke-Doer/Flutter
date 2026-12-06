@@ -1,30 +1,33 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../core/layout/breakpoints.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/date_utils.dart';
 import '../../domain/entities/habit.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../blocs/categories/categories_cubit.dart';
 import '../blocs/habits/habits_bloc.dart';
+import '../router/app_router.dart';
+import '../widgets/category_grouping.dart';
 import '../widgets/day_progress_header.dart';
 import '../widgets/empty_state.dart';
+import '../widgets/entry_actions.dart';
 import '../widgets/habit_tile.dart';
-import '../widgets/habit_visuals.dart';
+import '../widgets/metrics_strip.dart';
 import '../widgets/quote_card.dart';
 import '../widgets/section_header.dart';
-import 'habit_detail_screen.dart';
-import 'habit_edit_screen.dart';
 
-/// Экран «Сегодня»: цели, запланированные на текущий день.
+/// Экран «Сегодня»: привычки, запланированные на текущий день,
+/// сгруппированные по категориям.
 class TodayScreen extends StatelessWidget {
   const TodayScreen({super.key});
 
   Future<void> _openEditor(BuildContext context) async {
     final bloc = context.read<HabitsBloc>();
-    final created = await Navigator.of(
-      context,
-    ).push<Habit>(MaterialPageRoute(builder: (_) => const HabitEditScreen()));
+    final created = await context.pushNamed<Habit>(AppRoutes.habitNew);
     if (created != null) bloc.add(HabitSaved(created));
   }
 
@@ -48,6 +51,7 @@ class TodayScreen extends StatelessWidget {
         ),
       ),
       floatingActionButton: FloatingActionButton.extended(
+        heroTag: 'todayFab',
         onPressed: () => _openEditor(context),
         icon: const Icon(Icons.add),
         label: Text(l10n.addHabit),
@@ -71,7 +75,7 @@ class TodayScreen extends StatelessWidget {
                 ),
               );
             case HabitsStatus.success:
-              return _TodayList(habits: state.habits, today: today);
+              return _TodayList(state: state, today: today);
           }
         },
       ),
@@ -80,15 +84,18 @@ class TodayScreen extends StatelessWidget {
 }
 
 class _TodayList extends StatelessWidget {
-  const _TodayList({required this.habits, required this.today});
+  const _TodayList({required this.state, required this.today});
 
-  final List<Habit> habits;
+  final HabitsState state;
   final DateTime today;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final planned = habits.where((h) => h.isScheduledOn(today)).toList();
+    final categories = context.watch<CategoriesCubit>().state;
+    final planned = state.activeHabits
+        .where((h) => h.isScheduledOn(today))
+        .toList();
     if (planned.isEmpty) {
       return EmptyState(
         icon: Icons.event_available_outlined,
@@ -97,23 +104,52 @@ class _TodayList extends StatelessWidget {
       );
     }
 
-    final habitItems = planned.where((h) => h.type == HabitType.habit).toList();
-    final studyItems = planned.where((h) => h.type == HabitType.study).toList();
-    final done = planned.where((h) => h.isCompletedOn(today)).length;
+    final done = planned
+        .where((h) => state.historyOf(h.id).isSuccessOn(today))
+        .length;
 
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(Gaps.m, Gaps.s, Gaps.m, 96),
+    final header = [
+      DayProgressHeader(done: done, total: planned.length),
+      const MetricsStrip(),
+      const QuoteCard(),
+    ];
+    final items = [
+      for (final group in groupByCategory(planned, categories)) ...[
+        SectionHeader(
+          group.category?.name ?? l10n.noCategory,
+          icon: Icons.label_outline,
+          color: group.category == null
+              ? null
+              : Color(group.category!.colorValue),
+        ),
+        ...group.habits.map((h) => _tile(context, h)),
+      ],
+    ];
+
+    // Телефон в портрете — одна колонка. Альбомная ориентация и планшет —
+    // прогресс дня слева, список справа: так больше привычек на экране.
+    if (context.windowSize == WindowSize.compact) {
+      return ListView(
+        padding: const EdgeInsets.fromLTRB(Gaps.m, Gaps.s, Gaps.m, 96),
+        children: [...header, ...items],
+      );
+    }
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        DayProgressHeader(done: done, total: planned.length),
-        const QuoteCard(),
-        if (habitItems.isNotEmpty) ...[
-          SectionHeader(l10n.sectionHabits, icon: HabitType.habit.iconData),
-          ...habitItems.map((h) => _tile(context, h)),
-        ],
-        if (studyItems.isNotEmpty) ...[
-          SectionHeader(l10n.sectionStudy, icon: HabitType.study.iconData),
-          ...studyItems.map((h) => _tile(context, h)),
-        ],
+        SizedBox(
+          width: 340,
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(Gaps.m, Gaps.s, 0, Gaps.m),
+            children: header,
+          ),
+        ),
+        Expanded(
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(Gaps.m, 0, Gaps.m, 96),
+            children: items,
+          ),
+        ),
       ],
     );
   }
@@ -123,13 +159,13 @@ class _TodayList extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: Gaps.s),
       child: HabitTile(
         habit: habit,
+        history: state.historyOf(habit.id),
         today: today,
-        onToggle: () =>
-            context.read<HabitsBloc>().add(HabitToggled(habit.id, today)),
-        onTap: () => Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => HabitDetailScreen(habitId: habit.id),
-          ),
+        onToggle: () => quickMark(context, habit, today),
+        onLongPress: () => editEntry(context, habit, today),
+        onTap: () => context.pushNamed(
+          AppRoutes.habit,
+          pathParameters: {'id': habit.id},
         ),
       ),
     );

@@ -18,12 +18,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get navStatistics => 'Статистика';
 
   @override
-  String get navMaterials => 'Материалы';
-
-  @override
-  String get navSettings => 'Настройки';
-
-  @override
   String get todayTitle => 'Сегодня';
 
   @override
@@ -32,7 +26,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get todayAllDone => 'Все цели на сегодня выполнены! 🎉';
+  String get todayAllDone => 'Все привычки на сегодня выполнены! 🎉';
 
   @override
   String get todayKeepGoing => 'Продолжай — ты на верном пути!';
@@ -42,13 +36,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get todayEmptyHint =>
-      'Нажми «Добавить», чтобы создать первую привычку или учебную цель';
-
-  @override
-  String get sectionHabits => 'Привычки';
-
-  @override
-  String get sectionStudy => 'Учёба';
+      'Нажми «Добавить», чтобы создать первую привычку';
 
   @override
   String get addHabit => 'Добавить';
@@ -68,17 +56,6 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String minutesShort(int count) {
-    return '$count мин';
-  }
-
-  @override
-  String get habitTypeHabit => 'Привычка';
-
-  @override
-  String get habitTypeStudy => 'Учёба';
-
-  @override
   String get detailCurrentStreak => 'Текущая серия';
 
   @override
@@ -88,7 +65,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get detailCompletion => 'За 30 дней';
 
   @override
-  String get detailCalendar => 'Календарь выполнений';
+  String get detailCalendar =>
+      'Календарь отметок (нажми на день, чтобы изменить)';
 
   @override
   String get detailSchedule => 'Расписание';
@@ -123,10 +101,10 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get deleteConfirmBody => 'История выполнений тоже будет удалена.';
+  String get deleteConfirmBody => 'История отметок тоже будет удалена.';
 
   @override
-  String get editNewTitle => 'Новая цель';
+  String get editNewTitle => 'Новая привычка';
 
   @override
   String get editEditTitle => 'Редактирование';
@@ -135,7 +113,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get editFieldTitle => 'Название';
 
   @override
-  String get editFieldTitleHint => 'Например: 30 минут английского';
+  String get editFieldTitleHint => 'Например: Английский язык';
 
   @override
   String get editFieldTitleError => 'Введите название';
@@ -159,11 +137,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get editDaysError => 'Выберите хотя бы один день';
 
   @override
-  String editTargetMinutes(int count) {
-    return 'Минут в день: $count';
-  }
-
-  @override
   String get editReminder => 'Напоминание';
 
   @override
@@ -182,10 +155,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get statsWeekRate => 'Выполнение за 7 дней';
 
   @override
-  String get statsCompletedTotal => 'Всего отметок';
+  String get statsCompletedTotal => 'Дней выполнения';
 
   @override
-  String get statsActiveHabits => 'Активных целей';
+  String get statsActiveHabits => 'Активных привычек';
 
   @override
   String get statsLast7Days => 'Последние 7 дней';
@@ -194,7 +167,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get statsTopStreaks => 'Лучшие серии';
 
   @override
-  String get statsEmpty => 'Добавь цели, чтобы увидеть статистику';
+  String get statsEmpty => 'Добавь привычки, чтобы увидеть статистику';
 
   @override
   String get settingsTitle => 'Настройки';
@@ -232,7 +205,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get detailDoneToday => 'Выполнено сегодня';
 
   @override
-  String get deletedMessage => 'Цель удалена';
+  String get deletedMessage => 'Привычка удалена';
 
   @override
   String get undo => 'Отменить';
@@ -368,4 +341,575 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get settingsOfflineHint =>
       'Цели, настройки и сохранённые книги хранятся на устройстве и работают без интернета';
+
+  @override
+  String get archive => 'В архив';
+
+  @override
+  String get unarchive => 'Вернуть из архива';
+
+  @override
+  String get archived => 'Привычка в архиве — история сохранена';
+
+  @override
+  String get unarchived => 'Привычка возвращена из архива';
+
+  @override
+  String get archivedBadge => 'В архиве';
+
+  @override
+  String get detailByMonth => 'По месяцам';
+
+  @override
+  String get detailFailures => 'Не выполнено';
+
+  @override
+  String get detailRelapses => 'Срывов';
+
+  @override
+  String get detailHeatmap => 'Тепловая карта (20 недель)';
+
+  @override
+  String get detailNoTarget => 'Без цели — любое число > 0 засчитывается';
+
+  @override
+  String detailSum(String unit) {
+    return 'Всего $unit';
+  }
+
+  @override
+  String get detailTotalDone => 'Дней выполнено';
+
+  @override
+  String get editCategory => 'Категория';
+
+  @override
+  String get editSchedule => 'Расписание';
+
+  @override
+  String get editTarget => 'Цель на день';
+
+  @override
+  String get editTargetError => 'Введите число больше 0';
+
+  @override
+  String get editUnit => 'Единица';
+
+  @override
+  String get editUnitHint => 'мин, стр., раз';
+
+  @override
+  String get entryAmountLabel => 'Сколько сделано';
+
+  @override
+  String get entryClear => 'Очистить';
+
+  @override
+  String get entryDone => 'Выполнил';
+
+  @override
+  String get entryFailed => 'Не выполнил';
+
+  @override
+  String get entryHeld => 'Удержался';
+
+  @override
+  String get entryRelapsed => 'Сорвался';
+
+  @override
+  String get entrySkipped => 'Пропуск (0)';
+
+  @override
+  String get entryEmpty => 'не отмечено';
+
+  @override
+  String get entryMoreValues => 'Другие значения';
+
+  @override
+  String get entrySkipHint =>
+      '«Пропуск» и пустой день не прерывают серию и не увеличивают её. Серию обрывает только ✘.';
+
+  @override
+  String entryTargetHint(String target) {
+    return 'Цель: $target';
+  }
+
+  @override
+  String get kindPositive => 'Действие';
+
+  @override
+  String get kindQuit => 'Отказ';
+
+  @override
+  String get kindNumeric => 'Число';
+
+  @override
+  String get kindPositiveHint =>
+      'Полезное действие: ✔ — выполнил, ✘ — не выполнил.';
+
+  @override
+  String get kindQuitHint => 'Отказ от вредного: ✔ — удержался, ✘ — сорвался.';
+
+  @override
+  String get kindNumericHint =>
+      'Числовая: повторения, минуты, страницы. Число больше 0 — выполнено.';
+
+  @override
+  String get monthColumn => 'Месяц';
+
+  @override
+  String get sumColumn => 'Сумма';
+
+  @override
+  String get noCategory => 'Без категории';
+
+  @override
+  String get scheduleDaily => 'Каждый день';
+
+  @override
+  String get scheduleWeekdays => 'Дни недели';
+
+  @override
+  String get scheduleTimesPerWeek => 'N раз в неделю';
+
+  @override
+  String timesPerWeek(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count раза в неделю',
+      many: '$count раз в неделю',
+      few: '$count раза в неделю',
+      one: '$count раз в неделю',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String weekProgress(int done, int total) {
+    return '$done из $total за неделю';
+  }
+
+  @override
+  String get authEmail => 'Email';
+
+  @override
+  String get authEnterEmail => 'Введите email, чтобы восстановить пароль';
+
+  @override
+  String get authErrorCancelled => 'Вход отменён';
+
+  @override
+  String get authErrorEmailInUse => 'Этот email уже зарегистрирован';
+
+  @override
+  String get authErrorInvalidEmail => 'Некорректный email';
+
+  @override
+  String get authErrorTooManyRequests =>
+      'Слишком много попыток. Попробуйте позже';
+
+  @override
+  String get authErrorUnavailable =>
+      'Вход через аккаунт недоступен: Firebase не настроен';
+
+  @override
+  String get authErrorWeakPassword => 'Пароль должен быть не короче 6 символов';
+
+  @override
+  String get authErrorWrongCredentials => 'Неверный email или пароль';
+
+  @override
+  String get authFirebaseNotConfigured =>
+      'Вход по email и Google станет доступен после подключения проекта Firebase (README → неделя 8). Сейчас можно работать без аккаунта.';
+
+  @override
+  String get authForgotPassword => 'Забыли пароль?';
+
+  @override
+  String get authGoogle => 'Войти через Google';
+
+  @override
+  String get authGuest => 'Продолжить без аккаунта';
+
+  @override
+  String get authGuestHint => 'Данные хранятся только на этом устройстве';
+
+  @override
+  String get authGuestName => 'Гость';
+
+  @override
+  String get authLeaveGuest => 'Выйти из гостевого режима';
+
+  @override
+  String get authName => 'Имя';
+
+  @override
+  String get authOr => 'или';
+
+  @override
+  String get authPassword => 'Пароль';
+
+  @override
+  String get authRegister => 'Регистрация';
+
+  @override
+  String get authResetSent => 'Письмо для сброса пароля отправлено';
+
+  @override
+  String get authSignIn => 'Вход';
+
+  @override
+  String get authSignOut => 'Выйти';
+
+  @override
+  String get authSignOutBody => 'Привычки останутся на устройстве.';
+
+  @override
+  String get authSignOutConfirm => 'Выйти из аккаунта?';
+
+  @override
+  String get authSubtitle => 'Привычки и учебные цели в одном месте';
+
+  @override
+  String get categoriesEmpty => 'Категорий пока нет';
+
+  @override
+  String get categoriesHint =>
+      'Перетащите категорию за ручку, чтобы изменить порядок';
+
+  @override
+  String get categoriesTitle => 'Категории';
+
+  @override
+  String get categoryAdd => 'Новая категория';
+
+  @override
+  String get categoryDeleteBody =>
+      'Привычки не удалятся — они попадут в «Без категории».';
+
+  @override
+  String get goalAdd => 'Новая цель';
+
+  @override
+  String get goalAddProgress => 'Добавить прогресс вручную';
+
+  @override
+  String get goalBook => 'Книга';
+
+  @override
+  String get goalBookHint =>
+      'Сохраните книгу в «Учебных материалах», чтобы привязать её к цели';
+
+  @override
+  String get goalCompleted => 'Цель достигнута! 🎉';
+
+  @override
+  String goalDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'осталось $count дня',
+      many: 'осталось $count дней',
+      few: 'осталось $count дня',
+      one: 'остался $count день',
+      zero: 'дедлайн сегодня',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get goalDaysLeftLabel => 'Дней до дедлайна';
+
+  @override
+  String goalDeadline(String date) {
+    return 'до $date';
+  }
+
+  @override
+  String get goalDeadlineLabel => 'Дедлайн';
+
+  @override
+  String get goalEdit => 'Редактирование цели';
+
+  @override
+  String get goalLinkedHabits => 'Привязанные привычки';
+
+  @override
+  String get goalLinkedHint =>
+      'Прогресс считается автоматически: числовые привычки добавляют сумму, обычные — по 1 за каждый ✔.';
+
+  @override
+  String get goalManualProgress => 'Добавлено вручную';
+
+  @override
+  String get goalNew => 'Новая учебная цель';
+
+  @override
+  String get goalNoBook => 'Без книги';
+
+  @override
+  String get goalNoLinkedHabits => 'Нет — прогресс только вручную';
+
+  @override
+  String get goalOverdue => 'Дедлайн прошёл';
+
+  @override
+  String goalPerDay(String amount) {
+    return 'нужно $amount в день';
+  }
+
+  @override
+  String goalRemaining(String unit) {
+    return 'Осталось $unit';
+  }
+
+  @override
+  String get goalTarget => 'Сколько нужно';
+
+  @override
+  String get goalTitleHint => 'Например: Прочитать 300 страниц';
+
+  @override
+  String get goalsEmpty => 'Учебных целей пока нет';
+
+  @override
+  String get goalsEmptyHint =>
+      'Создайте цель с дедлайном и привяжите к ней привычки';
+
+  @override
+  String get goalsTitle => 'Учебные цели';
+
+  @override
+  String habitsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count привычки',
+      many: '$count привычек',
+      few: '$count привычки',
+      one: '$count привычка',
+      zero: 'нет привычек',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get habitsEmpty => 'Привычек пока нет';
+
+  @override
+  String get navGoals => 'Цели';
+
+  @override
+  String get navHabits => 'Привычки';
+
+  @override
+  String get navProfile => 'Профиль';
+
+  @override
+  String get notFound => 'Страница не найдена';
+
+  @override
+  String get selectHabitHint => 'Выберите привычку слева';
+
+  @override
+  String get settingsGamification => 'Включить геймификацию';
+
+  @override
+  String get settingsGamificationHint =>
+      'Свои метрики (например, Power и Money), которые растут от выполненных привычек';
+
+  @override
+  String showArchived(int count) {
+    return 'Архив ($count)';
+  }
+
+  @override
+  String get habitMetricRules => 'Влияние на метрики';
+
+  @override
+  String get habitMetricRulesEmpty =>
+      'Метрик пока нет. Создайте их в «Профиль → Метрики».';
+
+  @override
+  String get metricAdd => 'Новая метрика';
+
+  @override
+  String get metricColContribution => 'Вклад';
+
+  @override
+  String get metricColGain => 'Прирост';
+
+  @override
+  String get metricColLoss => 'Потеря';
+
+  @override
+  String get metricDeleteBody =>
+      'Связи с привычками тоже удалятся. Отметки привычек сохранятся.';
+
+  @override
+  String get metricHistory => 'История по дням';
+
+  @override
+  String get metricHistoryEmpty => 'Пока нет отметок привязанных привычек';
+
+  @override
+  String metricLimits(String gain, String loss) {
+    return 'в день +$gain / −$loss';
+  }
+
+  @override
+  String metricLinkedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count привычки',
+      many: '$count привычек',
+      few: '$count привычки',
+      one: '$count привычка',
+      zero: 'нет связей',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get metricLinkedHabits => 'Влияющие привычки';
+
+  @override
+  String get metricLossHint =>
+      'Совет: терять должно быть легче, чем набирать. Зависимостям лучше ставить самые большие штрафы.';
+
+  @override
+  String get metricMaxGain => 'Лимит прироста в день';
+
+  @override
+  String get metricMaxLoss => 'Лимит потери в день';
+
+  @override
+  String get metricMode => 'Режим начисления';
+
+  @override
+  String get metricModeProportional => 'Пропорциональный';
+
+  @override
+  String get metricModeAbsolute => 'Абсолютный';
+
+  @override
+  String get metricModeProportionalHint =>
+      'Прирост = лимит × (очки дня / максимум возможных очков). Выполнил всё — получил лимит.';
+
+  @override
+  String get metricModeAbsoluteHint =>
+      'Прирост = MIN(лимит, сумма наград). Награды и штрафы — фиксированные суммы.';
+
+  @override
+  String get metricNoLinkedHabits =>
+      'Пока ни одна привычка не влияет на метрику. Свяжите её в настройках привычки.';
+
+  @override
+  String get metricPenalty => 'Штраф за ✘';
+
+  @override
+  String get metricReward => 'Награда за ✔';
+
+  @override
+  String get metricPresets => 'Готовые пресеты (необязательно)';
+
+  @override
+  String get metricPresetPower => 'Power: +1% / −50% в день';
+
+  @override
+  String get metricPresetMoney => 'Money: +300 000 / −1 000 000 тг';
+
+  @override
+  String metricStart(String value) {
+    return 'старт $value';
+  }
+
+  @override
+  String get metricStartLabel => 'Стартовое значение';
+
+  @override
+  String get metricUnit => 'Единица / валюта';
+
+  @override
+  String get metricsEmpty => 'Метрик пока нет';
+
+  @override
+  String get metricsEmptyHint =>
+      'Создайте свою метрику или возьмите пресет Power / Money';
+
+  @override
+  String get metricsTitle => 'Метрики';
+
+  @override
+  String habitMetricsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count метрики',
+      many: '$count метрик',
+      few: '$count метрики',
+      one: '$count метрика',
+      zero: 'не влияет ни на одну метрику',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reminderHabitBody => 'Пора отметить привычку ✔';
+
+  @override
+  String get reminderSummaryTitle => 'Итоги дня';
+
+  @override
+  String get reminderSummaryBody =>
+      'Отметьте привычки за сегодня, чтобы не потерять серию 🔥';
+
+  @override
+  String get reminderTestTitle => 'Уведомления работают';
+
+  @override
+  String get reminderTestBody => 'Так будут выглядеть напоминания о привычках';
+
+  @override
+  String get settingsDailySummary => 'Ежедневная сводка';
+
+  @override
+  String get settingsDailySummaryOff => 'Выключена';
+
+  @override
+  String get settingsRemindersHint =>
+      'Время напоминания для каждой привычки задаётся в её настройках. Напоминания работают без интернета.';
+
+  @override
+  String get settingsTestNotification => 'Проверить уведомление';
+
+  @override
+  String get syncTitle => 'Облачная синхронизация';
+
+  @override
+  String get syncSynced => 'Данные синхронизированы с Firestore';
+
+  @override
+  String get syncSyncing => 'Синхронизация…';
+
+  @override
+  String get syncError =>
+      'Нет связи с сервером — изменения сохранены и отправятся позже';
+
+  @override
+  String get syncLocalOnly => 'Только на устройстве';
+
+  @override
+  String get pushToken => 'Токен устройства (FCM)';
+
+  @override
+  String get pushTokenMissing => 'Ещё не получен';
+
+  @override
+  String get copy => 'Копировать';
+
+  @override
+  String get copied => 'Скопировано';
 }
