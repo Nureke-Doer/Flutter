@@ -551,5 +551,10 @@
   },
   "photoEmpty": "Фото пока нет",
   "photoEmptyHint": "Подтвердите выполнение фото — оно появится здесь",
-  "photoProof": "Фото-подтверждение"
+  "photoProof": "Фото-подтверждение",
+  "crashTestReport": "Отправить тестовый отчёт Crashlytics",
+  "crashTestReportHint": "Нефатальная ошибка — приложение продолжит работу",
+  "crashSent": "Отчёт отправлен — проверьте консоль Firebase",
+  "crashTestCrash": "Тестовый сбой",
+  "crashTestCrashHint": "Приложение закроется. Отчёт появится в Crashlytics после следующего запуска."
 }

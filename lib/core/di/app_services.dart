@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import '../../data/services/local_notifications_scheduler.dart';
+import '../firebase/crash_reporting.dart';
 import '../../data/services/push_service.dart';
 import '../../data/sync/sync_service.dart';
 import '../../domain/repositories/auth_repository.dart';
@@ -18,6 +19,8 @@ Future<void> startAppServices({
   required void Function(String route) openRoute,
 }) async {
   final auth = getIt<AuthRepository>();
+  // Отчёты Crashlytics привязываются к id пользователя (без email).
+  auth.authStateChanges().listen((user) => CrashReporting.setUser(user?.uid));
 
   final scheduler = getIt<ReminderScheduler>();
   if (scheduler is LocalNotificationsScheduler) {

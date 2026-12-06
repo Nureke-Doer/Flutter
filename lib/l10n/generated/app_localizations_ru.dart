@@ -1128,4 +1128,21 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get photoProof => 'Фото-подтверждение';
+
+  @override
+  String get crashTestReport => 'Отправить тестовый отчёт Crashlytics';
+
+  @override
+  String get crashTestReportHint =>
+      'Нефатальная ошибка — приложение продолжит работу';
+
+  @override
+  String get crashSent => 'Отчёт отправлен — проверьте консоль Firebase';
+
+  @override
+  String get crashTestCrash => 'Тестовый сбой';
+
+  @override
+  String get crashTestCrashHint =>
+      'Приложение закроется. Отчёт появится в Crashlytics после следующего запуска.';
 }

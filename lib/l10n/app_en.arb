@@ -322,5 +322,10 @@
   "photoDiaryTitle": "Photo diary: {title}",
   "photoEmpty": "No photos yet",
   "photoEmptyHint": "Confirm a day with a photo and it will appear here",
-  "photoProof": "Photo proof"
+  "photoProof": "Photo proof",
+  "crashTestReport": "Send a test Crashlytics report",
+  "crashTestReportHint": "A non-fatal error — the app keeps running",
+  "crashSent": "Report sent — check the Firebase console",
+  "crashTestCrash": "Test crash",
+  "crashTestCrashHint": "The app will close. The report appears in Crashlytics after the next launch."
 }

@@ -789,7 +789,32 @@ flutter test integration_test/app_flow_test.dart                       # на т
 (`integration_test/support/`) — тот же интерфейс `AuthRepository`, что и у
 Firebase, поэтому сценарий проходит без сети и настоящего проекта Firebase.
 
-## 18. План по неделям
+## 18. Неделя 14 — release-сборка и подготовка к публикации
+
+Пошаговая инструкция (ключ, сборка, Crashlytics, Google Play, App
+Distribution, App Store): [`docs/release_guide.md`](docs/release_guide.md).
+
+| Требование | Что сделано |
+|---|---|
+| Подпись (keystore) | `android/app/build.gradle.kts` читает `android/key.properties`; без него — отладочный ключ, сборка не ломается. В CI ключ берётся из GitHub Secrets |
+| Иконка | `assets/icon/` → `flutter_launcher_icons` (Android, адаптивная иконка, iOS, web) |
+| Splash | `flutter_native_splash` (Android, Android 12+, iOS, web) |
+| Версия | `1.0.0+14` в `pubspec.yaml` |
+| Обфускация | `--obfuscate --split-debug-info=build/symbols` + R8 (`isMinifyEnabled`, `isShrinkResources`); символы — артефакт CI |
+| Crashlytics | `lib/core/firebase/crash_reporting.dart`: ошибки Flutter и асинхронные ошибки → Crashlytics; «Настройки → Отправить тестовый отчёт / Тестовый сбой» (видно, когда Firebase подключён) |
+| AAB | `flutter build appbundle` в CI → артефакт и Releases |
+| Материалы для магазина | [`docs/store/`](docs/store): описание ru/en, анкета Data safety, иконка 512, баннер 1024×500, скриншоты, [политика конфиденциальности](docs/store/privacy_policy.md) (страница `web/privacy.html` публикуется вместе с web-версией) |
+| App Store | краткие шаги в `docs/release_guide.md` |
+
+| Иконка | Баннер для Google Play |
+|---|---|
+| ![](docs/store/icon_512.png) | ![](docs/store/feature_graphic.png) |
+
+**Сделать самому (нужны ваши аккаунты):** создать keystore, подключить
+Firebase и сделать тестовый сбой (скриншот Crashlytics), загрузить AAB
+в Play Console или раздать APK через App Distribution.
+
+## 19. План по неделям
 
 | Неделя | Тема | Статус |
 |---|---|---|
@@ -806,6 +831,6 @@ Firebase, поэтому сценарий проходит без сети и н
 | 11 | Камера/датчики, Platform Channel (Kotlin) | ✅ |
 | 12 | CI/CD (GitHub Actions) | ✅ |
 | 13 | Тестирование, покрытие > 40% | ✅ (~83%) |
-| 14 | Release-сборка, Crashlytics | ⏳ |
+| 14 | Release-сборка, Crashlytics | ✅ |
 
 Шпаргалка по коду для защиты: [`docs/defense_guide.md`](docs/defense_guide.md).

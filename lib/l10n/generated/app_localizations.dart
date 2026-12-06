@@ -2035,6 +2035,36 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Фото-подтверждение'**
   String get photoProof;
+
+  /// No description provided for @crashTestReport.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отправить тестовый отчёт Crashlytics'**
+  String get crashTestReport;
+
+  /// No description provided for @crashTestReportHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нефатальная ошибка — приложение продолжит работу'**
+  String get crashTestReportHint;
+
+  /// No description provided for @crashSent.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отчёт отправлен — проверьте консоль Firebase'**
+  String get crashSent;
+
+  /// No description provided for @crashTestCrash.
+  ///
+  /// In ru, this message translates to:
+  /// **'Тестовый сбой'**
+  String get crashTestCrash;
+
+  /// No description provided for @crashTestCrashHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Приложение закроется. Отчёт появится в Crashlytics после следующего запуска.'**
+  String get crashTestCrashHint;
 }
 
 class _AppLocalizationsDelegate

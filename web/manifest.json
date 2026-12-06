@@ -1,11 +1,11 @@
 {
-    "name": "habit_study_tracker",
-    "short_name": "habit_study_tracker",
+    "name": "Habit & Study Tracker",
+    "short_name": "Habit & Study",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#00897B",
+    "theme_color": "#00897B",
+    "description": "Трекер привычек и учебных целей: серии, статистика, напоминания.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

@@ -1109,4 +1109,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get photoProof => 'Photo proof';
+
+  @override
+  String get crashTestReport => 'Send a test Crashlytics report';
+
+  @override
+  String get crashTestReportHint => 'A non-fatal error — the app keeps running';
+
+  @override
+  String get crashSent => 'Report sent — check the Firebase console';
+
+  @override
+  String get crashTestCrash => 'Test crash';
+
+  @override
+  String get crashTestCrashHint =>
+      'The app will close. The report appears in Crashlytics after the next launch.';
 }

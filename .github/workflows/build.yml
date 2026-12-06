@@ -79,6 +79,12 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write # для публикации APK в Releases
+    # Неделя 14: ключ подписи из Settings → Secrets → Actions (необязательно).
+    env:
+      KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
 
@@ -94,6 +100,18 @@ jobs:
           cache: true
 
       - run: flutter pub get
+
+      # Если секреты заданы — подписываем своим ключом, иначе отладочным.
+      - name: Ключ подписи из секретов
+        if: env.KEYSTORE_BASE64 != ''
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 --decode > android/app/upload-keystore.jks
+          {
+            echo "storeFile=upload-keystore.jks"
+            echo "storePassword=$KEYSTORE_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "keyPassword=$KEY_PASSWORD"
+          } > android/key.properties
 
       - name: Сборка APK (release, обфускация)
         run: |
