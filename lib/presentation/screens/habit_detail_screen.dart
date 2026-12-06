@@ -10,6 +10,7 @@ import '../../domain/entities/habit_history.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../blocs/categories/categories_cubit.dart';
 import '../blocs/habits/habits_bloc.dart';
+import '../blocs/places/places_cubit.dart';
 import '../router/app_router.dart';
 import '../widgets/entry_actions.dart';
 import '../widgets/habit_visuals.dart';
@@ -36,14 +37,8 @@ class HabitDetailScreen extends StatelessWidget {
   /// удаления закрывать нечего.
   final bool embedded;
 
-  Future<void> _edit(BuildContext context, Habit habit) async {
-    final bloc = context.read<HabitsBloc>();
-    final updated = await context.pushNamed<Habit>(
-      AppRoutes.habitEdit,
-      pathParameters: {'id': habit.id},
-    );
-    if (updated != null) bloc.add(HabitSaved(updated));
-  }
+  void _edit(BuildContext context, Habit habit) =>
+      context.pushNamed(AppRoutes.habitEdit, pathParameters: {'id': habit.id});
 
   Future<void> _delete(BuildContext context, Habit habit) async {
     final l10n = AppLocalizations.of(context);
@@ -429,6 +424,7 @@ class _Info extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final place = context.select((PlacesCubit c) => c.byId(habit.placeId));
     final l10n = AppLocalizations.of(context);
     return Card(
       child: Column(
@@ -452,6 +448,18 @@ class _Info extends StatelessWidget {
                 habit.target == null
                     ? l10n.detailNoTarget
                     : formatAmount(habit.target!, habit.unit),
+              ),
+            ),
+          if (place != null)
+            ListTile(
+              key: const Key('habitPlace'),
+              leading: const Icon(Icons.place_outlined),
+              title: Text(l10n.editPlace),
+              subtitle: Text(place.name),
+              trailing: const Icon(Icons.map_outlined),
+              onTap: () => context.goNamed(
+                AppRoutes.places,
+                queryParameters: {'focus': place.id},
               ),
             ),
           ListTile(

@@ -912,4 +912,118 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get copied => 'Скопировано';
+
+  @override
+  String distanceMeters(int count) {
+    return '$count м';
+  }
+
+  @override
+  String distanceKm(String km) {
+    return '$km км';
+  }
+
+  @override
+  String get editPlace => 'Место';
+
+  @override
+  String get locationAllow => 'Разрешить';
+
+  @override
+  String get locationDenied =>
+      'Нет доступа к геопозиции. Карта работает, но без вашего местоположения.';
+
+  @override
+  String get locationDeniedForever =>
+      'Доступ к геопозиции запрещён. Включите его в настройках приложения.';
+
+  @override
+  String get locationEnable => 'Включить';
+
+  @override
+  String get locationFailed => 'Не удалось определить местоположение';
+
+  @override
+  String get locationOpenSettings => 'Настройки';
+
+  @override
+  String get locationServiceDisabled => 'Геолокация на телефоне выключена';
+
+  @override
+  String get myLocation => 'Моё местоположение';
+
+  @override
+  String nearbyTitle(String place) {
+    return 'Вы рядом: $place';
+  }
+
+  @override
+  String nearbyHabits(String habits) {
+    return 'Не забудьте: $habits';
+  }
+
+  @override
+  String get placeDeleteBody => 'Привычки останутся, но без привязки к месту.';
+
+  @override
+  String placeDistanceFromYou(String distance) {
+    return '$distance от вас';
+  }
+
+  @override
+  String get placeEdit => 'Изменить место';
+
+  @override
+  String get placeHabits => 'Привычки в этом месте';
+
+  @override
+  String get placeKindGym => 'Спортзал';
+
+  @override
+  String get placeKindLibrary => 'Библиотека';
+
+  @override
+  String get placeKindStudy => 'Учёба';
+
+  @override
+  String get placeKindPark => 'Парк';
+
+  @override
+  String get placeKindHome => 'Дом';
+
+  @override
+  String get placeKindOther => 'Другое';
+
+  @override
+  String get placeNameHint => 'Например: Спортзал у дома';
+
+  @override
+  String get placeNew => 'Новое место';
+
+  @override
+  String get placeNoHabits =>
+      'Пока ни одна привычка не привязана. Выберите это место в настройках привычки.';
+
+  @override
+  String get placeNone => 'Без места';
+
+  @override
+  String get placeNotSelected => 'Не выбрано';
+
+  @override
+  String get placePickTitle => 'Выберите место';
+
+  @override
+  String placeRadius(int meters) {
+    return 'Радиус $meters м';
+  }
+
+  @override
+  String get placesEmpty => 'Мест пока нет';
+
+  @override
+  String get placesHint => 'Долгое нажатие на карте — добавить место';
+
+  @override
+  String get placesTitle => 'Места на карте';
 }

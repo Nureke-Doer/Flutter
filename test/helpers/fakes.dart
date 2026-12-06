@@ -5,15 +5,19 @@ import 'package:habit_study_tracker/domain/entities/app_settings.dart';
 import 'package:habit_study_tracker/domain/entities/app_user.dart';
 import 'package:habit_study_tracker/domain/entities/book.dart';
 import 'package:habit_study_tracker/domain/entities/category.dart';
+import 'package:habit_study_tracker/domain/entities/location_result.dart';
 import 'package:habit_study_tracker/domain/entities/metric.dart';
+import 'package:habit_study_tracker/domain/entities/place.dart';
 import 'package:habit_study_tracker/domain/entities/quote.dart';
 import 'package:habit_study_tracker/domain/entities/study_goal.dart';
 import 'package:habit_study_tracker/domain/repositories/auth_repository.dart';
 import 'package:habit_study_tracker/domain/repositories/category_repository.dart';
 import 'package:habit_study_tracker/domain/repositories/favorites_repository.dart';
 import 'package:habit_study_tracker/domain/repositories/goal_repository.dart';
+import 'package:habit_study_tracker/domain/repositories/location_repository.dart';
 import 'package:habit_study_tracker/domain/repositories/materials_repository.dart';
 import 'package:habit_study_tracker/domain/repositories/metric_repository.dart';
+import 'package:habit_study_tracker/domain/repositories/place_repository.dart';
 import 'package:habit_study_tracker/domain/repositories/settings_repository.dart';
 
 /// Создаёт тестовую книгу.
@@ -298,4 +302,53 @@ class FakeMetricRepository implements MetricRepository {
     _rules = [..._rules.where((r) => r.habitId != habitId), ...rules];
     _rulesController.add(List.of(_rules));
   }
+}
+
+/// Места в памяти.
+class FakePlaceRepository implements PlaceRepository {
+  FakePlaceRepository([List<Place> initial = const []])
+    : _items = List.of(initial);
+
+  List<Place> _items;
+  final _controller = StreamController<List<Place>>.broadcast();
+
+  @override
+  Stream<List<Place>> watchPlaces() async* {
+    yield List.of(_items);
+    yield* _controller.stream;
+  }
+
+  @override
+  Future<void> savePlace(Place place) async {
+    _items = [..._items.where((p) => p.id != place.id), place];
+    _controller.add(List.of(_items));
+  }
+
+  @override
+  Future<void> deletePlace(String id) async {
+    _items = _items.where((p) => p.id != id).toList();
+    _controller.add(List.of(_items));
+  }
+}
+
+/// Геопозиция для тестов: возвращает заданный результат.
+class FakeLocationRepository implements LocationRepository {
+  FakeLocationRepository([this.result = const LocationPermissionDenied()]);
+
+  LocationResult result;
+  final requests = <bool>[];
+  int settingsOpened = 0;
+  int locationSettingsOpened = 0;
+
+  @override
+  Future<LocationResult> currentPosition({bool request = true}) async {
+    requests.add(request);
+    return result;
+  }
+
+  @override
+  Future<void> openAppSettings() async => settingsOpened++;
+
+  @override
+  Future<void> openLocationSettings() async => locationSettingsOpened++;
 }

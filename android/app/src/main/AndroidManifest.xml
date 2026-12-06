@@ -6,6 +6,9 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Неделя 9: геопозиция для карты мест (спрашивается во время работы). -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
     <application
         android:label="Habit &amp; Study"
@@ -48,6 +51,13 @@
                 <action android:name="com.htc.intent.action.QUICKBOOT_POWERON"/>
             </intent-filter>
         </receiver>
+        <!-- Неделя 9: ключ Google Maps. Берётся из android/local.properties
+             (строка MAPS_API_KEY=...) или переменной окружения MAPS_API_KEY.
+             Пустой ключ не ломает сборку: без него приложение показывает
+             карту OpenStreetMap. -->
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="${MAPS_API_KEY}" />
         <!-- FCM: канал по умолчанию для push-уведомлений. -->
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_channel_id"

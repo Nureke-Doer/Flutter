@@ -31,11 +31,7 @@ class _HabitsScreenState extends State<HabitsScreen> {
   bool _showArchived = false;
   String? _selectedId;
 
-  Future<void> _create(BuildContext context) async {
-    final bloc = context.read<HabitsBloc>();
-    final habit = await context.pushNamed<Habit>(AppRoutes.habitNew);
-    if (habit != null) bloc.add(HabitSaved(habit));
-  }
+  void _create(BuildContext context) => context.pushNamed(AppRoutes.habitNew);
 
   void _open(BuildContext context, Habit habit, bool twoPane) {
     if (twoPane) {

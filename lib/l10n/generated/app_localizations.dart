@@ -1657,6 +1657,204 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Скопировано'**
   String get copied;
+
+  /// No description provided for @distanceMeters.
+  ///
+  /// In ru, this message translates to:
+  /// **'{count} м'**
+  String distanceMeters(int count);
+
+  /// No description provided for @distanceKm.
+  ///
+  /// In ru, this message translates to:
+  /// **'{km} км'**
+  String distanceKm(String km);
+
+  /// No description provided for @editPlace.
+  ///
+  /// In ru, this message translates to:
+  /// **'Место'**
+  String get editPlace;
+
+  /// No description provided for @locationAllow.
+  ///
+  /// In ru, this message translates to:
+  /// **'Разрешить'**
+  String get locationAllow;
+
+  /// No description provided for @locationDenied.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет доступа к геопозиции. Карта работает, но без вашего местоположения.'**
+  String get locationDenied;
+
+  /// No description provided for @locationDeniedForever.
+  ///
+  /// In ru, this message translates to:
+  /// **'Доступ к геопозиции запрещён. Включите его в настройках приложения.'**
+  String get locationDeniedForever;
+
+  /// No description provided for @locationEnable.
+  ///
+  /// In ru, this message translates to:
+  /// **'Включить'**
+  String get locationEnable;
+
+  /// No description provided for @locationFailed.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось определить местоположение'**
+  String get locationFailed;
+
+  /// No description provided for @locationOpenSettings.
+  ///
+  /// In ru, this message translates to:
+  /// **'Настройки'**
+  String get locationOpenSettings;
+
+  /// No description provided for @locationServiceDisabled.
+  ///
+  /// In ru, this message translates to:
+  /// **'Геолокация на телефоне выключена'**
+  String get locationServiceDisabled;
+
+  /// No description provided for @myLocation.
+  ///
+  /// In ru, this message translates to:
+  /// **'Моё местоположение'**
+  String get myLocation;
+
+  /// No description provided for @nearbyTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вы рядом: {place}'**
+  String nearbyTitle(String place);
+
+  /// No description provided for @nearbyHabits.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не забудьте: {habits}'**
+  String nearbyHabits(String habits);
+
+  /// No description provided for @placeDeleteBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'Привычки останутся, но без привязки к месту.'**
+  String get placeDeleteBody;
+
+  /// No description provided for @placeDistanceFromYou.
+  ///
+  /// In ru, this message translates to:
+  /// **'{distance} от вас'**
+  String placeDistanceFromYou(String distance);
+
+  /// No description provided for @placeEdit.
+  ///
+  /// In ru, this message translates to:
+  /// **'Изменить место'**
+  String get placeEdit;
+
+  /// No description provided for @placeHabits.
+  ///
+  /// In ru, this message translates to:
+  /// **'Привычки в этом месте'**
+  String get placeHabits;
+
+  /// No description provided for @placeKindGym.
+  ///
+  /// In ru, this message translates to:
+  /// **'Спортзал'**
+  String get placeKindGym;
+
+  /// No description provided for @placeKindLibrary.
+  ///
+  /// In ru, this message translates to:
+  /// **'Библиотека'**
+  String get placeKindLibrary;
+
+  /// No description provided for @placeKindStudy.
+  ///
+  /// In ru, this message translates to:
+  /// **'Учёба'**
+  String get placeKindStudy;
+
+  /// No description provided for @placeKindPark.
+  ///
+  /// In ru, this message translates to:
+  /// **'Парк'**
+  String get placeKindPark;
+
+  /// No description provided for @placeKindHome.
+  ///
+  /// In ru, this message translates to:
+  /// **'Дом'**
+  String get placeKindHome;
+
+  /// No description provided for @placeKindOther.
+  ///
+  /// In ru, this message translates to:
+  /// **'Другое'**
+  String get placeKindOther;
+
+  /// No description provided for @placeNameHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Например: Спортзал у дома'**
+  String get placeNameHint;
+
+  /// No description provided for @placeNew.
+  ///
+  /// In ru, this message translates to:
+  /// **'Новое место'**
+  String get placeNew;
+
+  /// No description provided for @placeNoHabits.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пока ни одна привычка не привязана. Выберите это место в настройках привычки.'**
+  String get placeNoHabits;
+
+  /// No description provided for @placeNone.
+  ///
+  /// In ru, this message translates to:
+  /// **'Без места'**
+  String get placeNone;
+
+  /// No description provided for @placeNotSelected.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не выбрано'**
+  String get placeNotSelected;
+
+  /// No description provided for @placePickTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выберите место'**
+  String get placePickTitle;
+
+  /// No description provided for @placeRadius.
+  ///
+  /// In ru, this message translates to:
+  /// **'Радиус {meters} м'**
+  String placeRadius(int meters);
+
+  /// No description provided for @placesEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Мест пока нет'**
+  String get placesEmpty;
+
+  /// No description provided for @placesHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Долгое нажатие на карте — добавить место'**
+  String get placesHint;
+
+  /// No description provided for @placesTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Места на карте'**
+  String get placesTitle;
 }
 
 class _AppLocalizationsDelegate

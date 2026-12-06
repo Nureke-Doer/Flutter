@@ -422,5 +422,80 @@
   "pushToken": "Токен устройства (FCM)",
   "pushTokenMissing": "Ещё не получен",
   "copy": "Копировать",
-  "copied": "Скопировано"
+  "copied": "Скопировано",
+  "distanceMeters": "{count} м",
+  "@distanceMeters": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "distanceKm": "{km} км",
+  "@distanceKm": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "editPlace": "Место",
+  "locationAllow": "Разрешить",
+  "locationDenied": "Нет доступа к геопозиции. Карта работает, но без вашего местоположения.",
+  "locationDeniedForever": "Доступ к геопозиции запрещён. Включите его в настройках приложения.",
+  "locationEnable": "Включить",
+  "locationFailed": "Не удалось определить местоположение",
+  "locationOpenSettings": "Настройки",
+  "locationServiceDisabled": "Геолокация на телефоне выключена",
+  "myLocation": "Моё местоположение",
+  "nearbyTitle": "Вы рядом: {place}",
+  "@nearbyTitle": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "nearbyHabits": "Не забудьте: {habits}",
+  "@nearbyHabits": {
+    "placeholders": {
+      "habits": {
+        "type": "String"
+      }
+    }
+  },
+  "placeDeleteBody": "Привычки останутся, но без привязки к месту.",
+  "placeDistanceFromYou": "{distance} от вас",
+  "@placeDistanceFromYou": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "placeEdit": "Изменить место",
+  "placeHabits": "Привычки в этом месте",
+  "placeKindGym": "Спортзал",
+  "placeKindLibrary": "Библиотека",
+  "placeKindStudy": "Учёба",
+  "placeKindPark": "Парк",
+  "placeKindHome": "Дом",
+  "placeKindOther": "Другое",
+  "placeNameHint": "Например: Спортзал у дома",
+  "placeNew": "Новое место",
+  "placeNoHabits": "Пока ни одна привычка не привязана. Выберите это место в настройках привычки.",
+  "placeNone": "Без места",
+  "placeNotSelected": "Не выбрано",
+  "placePickTitle": "Выберите место",
+  "placeRadius": "Радиус {meters} м",
+  "@placeRadius": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "placesEmpty": "Мест пока нет",
+  "placesHint": "Долгое нажатие на карте — добавить место",
+  "placesTitle": "Места на карте"
 }

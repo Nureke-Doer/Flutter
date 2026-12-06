@@ -893,4 +893,118 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get copied => 'Copied';
+
+  @override
+  String distanceMeters(int count) {
+    return '$count m';
+  }
+
+  @override
+  String distanceKm(String km) {
+    return '$km km';
+  }
+
+  @override
+  String get editPlace => 'Place';
+
+  @override
+  String get locationAllow => 'Allow';
+
+  @override
+  String get locationDenied =>
+      'No location access. The map works, but without your position.';
+
+  @override
+  String get locationDeniedForever =>
+      'Location access is blocked. Enable it in the app settings.';
+
+  @override
+  String get locationEnable => 'Turn on';
+
+  @override
+  String get locationFailed => 'Couldn\'t get your location';
+
+  @override
+  String get locationOpenSettings => 'Settings';
+
+  @override
+  String get locationServiceDisabled => 'Location services are off';
+
+  @override
+  String get myLocation => 'My location';
+
+  @override
+  String nearbyTitle(String place) {
+    return 'You\'re near $place';
+  }
+
+  @override
+  String nearbyHabits(String habits) {
+    return 'Don\'t forget: $habits';
+  }
+
+  @override
+  String get placeDeleteBody => 'Habits stay, but without a place.';
+
+  @override
+  String placeDistanceFromYou(String distance) {
+    return '$distance from you';
+  }
+
+  @override
+  String get placeEdit => 'Edit place';
+
+  @override
+  String get placeHabits => 'Habits at this place';
+
+  @override
+  String get placeKindGym => 'Gym';
+
+  @override
+  String get placeKindLibrary => 'Library';
+
+  @override
+  String get placeKindStudy => 'Study';
+
+  @override
+  String get placeKindPark => 'Park';
+
+  @override
+  String get placeKindHome => 'Home';
+
+  @override
+  String get placeKindOther => 'Other';
+
+  @override
+  String get placeNameHint => 'E.g. Gym near home';
+
+  @override
+  String get placeNew => 'New place';
+
+  @override
+  String get placeNoHabits =>
+      'No habits yet. Choose this place in a habit\'s settings.';
+
+  @override
+  String get placeNone => 'No place';
+
+  @override
+  String get placeNotSelected => 'Not selected';
+
+  @override
+  String get placePickTitle => 'Choose a place';
+
+  @override
+  String placeRadius(int meters) {
+    return 'Radius $meters m';
+  }
+
+  @override
+  String get placesEmpty => 'No places yet';
+
+  @override
+  String get placesHint => 'Long-press the map to add a place';
+
+  @override
+  String get placesTitle => 'Places on the map';
 }

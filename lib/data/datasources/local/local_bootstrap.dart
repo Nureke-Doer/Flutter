@@ -9,6 +9,7 @@ import '../../../domain/entities/habit_entry.dart';
 import '../../models/category_model.dart';
 import '../../models/habit_entry_model.dart';
 import '../../models/habit_model.dart';
+import '../../models/place_model.dart';
 import '../../models/study_goal_model.dart';
 import '../demo_habits.dart';
 import 'local_collection.dart';
@@ -16,7 +17,8 @@ import 'hive_storage.dart';
 
 /// Подготовка локальных данных при запуске:
 /// 1. миграция данных старого формата (недели 4–6);
-/// 2. демо-данные при самом первом запуске (только один раз).
+/// 2. демо-данные при самом первом запуске (только один раз);
+/// 3. демо-места недели 9 — только если у пользователя есть демо-привычки.
 class LocalBootstrap {
   LocalBootstrap({
     required this.habits,
@@ -24,20 +26,47 @@ class LocalBootstrap {
     required this.categories,
     required this.goals,
     required Box<String> meta,
+    this.places,
   }) : _meta = meta;
 
   static const seededKey = 'demo_seeded';
+  static const placesSeededKey = 'demo_places_seeded';
   static const migratedKey = 'migrated_v2';
 
   final LocalCollection habits;
   final LocalCollection entries;
   final LocalCollection categories;
   final LocalCollection goals;
+  final LocalCollection? places;
   final Box<String> _meta;
 
   Future<void> run({DateTime? now}) async {
     await migrateLegacy();
     await seedIfNeeded(now: now);
+    await seedPlacesIfNeeded();
+  }
+
+  /// Неделя 9: добавляет два демо-места и привязывает к ним демо-привычки
+  /// «Утренняя зарядка» и «Чтение» (если они ещё есть и без места).
+  /// Своих привычек пользователя не трогает. Выполняется один раз.
+  Future<void> seedPlacesIfNeeded() async {
+    final places = this.places;
+    if (places == null || _meta.get(placesSeededKey) != null) return;
+    final demoPlaces = buildDemoPlaces();
+    final links = {'workout': 'place_gym', 'reading': 'place_library'};
+    var linked = false;
+    for (final MapEntry(key: habitId, value: placeId) in links.entries) {
+      final json = habits.read(habitId);
+      if (json == null || json['placeId'] != null) continue;
+      await habits.put(habitId, {...json, 'placeId': placeId});
+      linked = true;
+    }
+    if (linked && places.readAll().isEmpty) {
+      await places.putAll({
+        for (final p in demoPlaces) p.id: PlaceModel.fromEntity(p).toJson(),
+      });
+    }
+    await _meta.put(placesSeededKey, DateTime.now().toIso8601String());
   }
 
   /// При первом запуске добавляет демо-данные, чтобы приложение не было

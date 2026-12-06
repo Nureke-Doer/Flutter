@@ -14,7 +14,9 @@ import 'presentation/blocs/categories/categories_cubit.dart';
 import 'presentation/blocs/favorites/favorites_cubit.dart';
 import 'presentation/blocs/goals/goals_cubit.dart';
 import 'presentation/blocs/habits/habits_bloc.dart';
+import 'presentation/blocs/location/location_cubit.dart';
 import 'presentation/blocs/metrics/metrics_cubit.dart';
+import 'presentation/blocs/places/places_cubit.dart';
 import 'presentation/blocs/quote/quote_cubit.dart';
 import 'presentation/providers/settings_notifier.dart';
 import 'presentation/router/app_router.dart';
@@ -56,6 +58,11 @@ class _HabitStudyTrackerAppState extends State<HabitStudyTrackerApp> {
         BlocProvider<CategoriesCubit>(create: (_) => getIt<CategoriesCubit>()),
         BlocProvider<GoalsCubit>(create: (_) => getIt<GoalsCubit>()),
         BlocProvider<MetricsCubit>(create: (_) => getIt<MetricsCubit>()),
+        BlocProvider<PlacesCubit>(create: (_) => getIt<PlacesCubit>()),
+        // Тихо (без диалога) узнаём позицию для подсказки «вы рядом».
+        BlocProvider<LocationCubit>(
+          create: (_) => getIt<LocationCubit>()..locateSilently(),
+        ),
         BlocProvider<QuoteCubit>(create: (_) => getIt<QuoteCubit>()..load()),
         BlocProvider<FavoritesCubit>(create: (_) => getIt<FavoritesCubit>()),
         ChangeNotifierProvider<SettingsNotifier>.value(

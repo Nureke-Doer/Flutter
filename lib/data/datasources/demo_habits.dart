@@ -2,6 +2,7 @@ import '../../core/utils/date_utils.dart';
 import '../../domain/entities/category.dart';
 import '../../domain/entities/habit.dart';
 import '../../domain/entities/habit_entry.dart';
+import '../../domain/entities/place.dart';
 import '../../domain/entities/study_goal.dart';
 
 /// Демонстрационные данные для первого запуска.
@@ -182,3 +183,24 @@ List<Habit> buildDemoHabits([DateTime? now]) {
     ),
   ];
 }
+
+/// Демо-места (центр Алматы) для недели 9.
+List<Place> buildDemoPlaces() => const [
+  Place(
+    id: 'place_gym',
+    name: 'Спортзал',
+    latitude: 43.2389,
+    longitude: 76.9455,
+    kind: PlaceKind.gym,
+    note: 'Утренняя зарядка и тренировки',
+  ),
+  Place(
+    id: 'place_library',
+    name: 'Библиотека',
+    latitude: 43.2420,
+    longitude: 76.9530,
+    kind: PlaceKind.library,
+    radiusMeters: 200,
+    note: 'Тихое место для чтения',
+  ),
+];

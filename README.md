@@ -608,7 +608,62 @@ Hive ◀──applyRemote (если новее)── Firestore snapshots (др�
 реальная доставка push — нужен настоящий проект Firebase и устройство
 (шаги выше).
 
-## 13. План по неделям
+## 13. Неделя 9 — карты и геолокация
+
+**Идея по теме:** привычку можно привязать к месту (спортзал, библиотека,
+место для учёбы). На карте видно места, их радиус и привычки, а на
+«Сегодня» появляется подсказка «Вы рядом: Спортзал — не забудьте
+Тренировку».
+
+| Что | Где |
+|---|---|
+| Сущности `Place`, `GeoPoint` (расстояние по формуле гаверсинусов), `LocationResult` (sealed: найдено / отказ / отказ навсегда / геолокация выключена / ошибка) | `lib/domain/entities/` |
+| `findNearbyPlaces` — места в радиусе с невыполненными привычками | `lib/domain/services/nearby_places.dart` |
+| `GeolocatorLocationRepository` — служба → разрешение → координаты (таймаут 15 с) | `lib/data/services/` |
+| `HivePlaceRepository` (+ синхронизация `places` с Firestore) | `lib/data/repositories/` |
+| `PlacesCubit`, `LocationCubit` (тихая проверка при запуске без диалога) | `lib/presentation/blocs/` |
+| Экран карты: маркеры, информационные окна, круги радиуса, долгое нажатие — новое место, «Моё местоположение», режим выбора места для привычки | `lib/presentation/screens/places_map_screen.dart` |
+| `HabitMap` — один виджет, внутри Google Maps или OpenStreetMap | `lib/presentation/widgets/map/` |
+
+**Маршруты:** `/profile/places?focus=<id>` (вкладка «Профиль → Места на карте»)
+и `/places/pick?selected=<id>` — выбор места из настроек привычки (экран
+возвращает id через `pop`).
+
+### Отказ в разрешении (обязательный пункт)
+
+| Ситуация | Что видит пользователь |
+|---|---|
+| Отказ | Плашка «Нет доступа к геопозиции» + кнопка **Разрешить** (диалог ещё раз) |
+| Отказ навсегда | Плашка + кнопка **Настройки** (`Geolocator.openAppSettings`) |
+| Геолокация выключена | Плашка + кнопка **Включить** (`openLocationSettings`) |
+| Таймаут / нет сигнала | Плашка + **Повторить** |
+
+Карта и места работают в любом случае, просто без синего маркера «я».
+Все варианты покрыты тестами (`test/presentation/location_cubit_test.dart`,
+`test/presentation/places_test.dart`).
+
+### Google Maps и ключ
+
+- **С ключом** — Google Maps (`google_maps_flutter`):
+  ```bash
+  # android/local.properties (файл не попадает в git):
+  MAPS_API_KEY=ваш_ключ
+  # запуск:
+  flutter run --dart-define=MAPS_API_KEY=ваш_ключ
+  ```
+  Ключ создаётся в Google Cloud Console → APIs & Services → Credentials;
+  включить «Maps SDK for Android» (и «Maps JavaScript API» для браузера).
+  В браузере скрипт Google Maps подключается из кода
+  (`lib/core/maps/google_maps_loader_web.dart`), поэтому ключ не лежит
+  в `web/index.html`.
+- **Без ключа** — карта OpenStreetMap (`flutter_map`) с теми же маркерами,
+  окнами и радиусами. Поэтому приложение запускается и показывается
+  в браузере без настройки.
+
+Выбор — в `MapsConfig.backend` (`lib/core/maps/maps_config.dart`); экраны
+об этом не знают (тот же приём, что Repository, только для UI).
+
+## 14. План по неделям
 
 | Неделя | Тема | Статус |
 |---|---|---|
@@ -620,7 +675,7 @@ Hive ◀──applyRemote (если новее)── Firestore snapshots (др�
 | 6 | Локальное хранение данных | ✅ |
 | 7 | GoRouter, адаптивный интерфейс | ✅ |
 | 8 | Firebase: Auth, Firestore, FCM | ✅ |
-| 9 | Google Maps, геолокация (места для учёбы рядом) | ⏳ |
+| 9 | Google Maps, геолокация (места для привычек) | ✅ |
 | 10 | Производительность, DevTools | ⏳ |
 | 11 | Камера/датчики, Platform Channel (Kotlin) | ⏳ |
 | 12 | CI/CD (GitHub Actions) | ⏳ |

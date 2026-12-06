@@ -20,9 +20,11 @@ import '../../data/repositories/hive_favorites_repository.dart';
 import '../../data/repositories/hive_goal_repository.dart';
 import '../../data/repositories/hive_habit_repository.dart';
 import '../../data/repositories/hive_metric_repository.dart';
+import '../../data/repositories/hive_place_repository.dart';
 import '../../data/repositories/local_auth_repository.dart';
 import '../../data/repositories/materials_repository_impl.dart';
 import '../../data/repositories/shared_prefs_settings_repository.dart';
+import '../../data/services/geolocator_location_repository.dart';
 import '../../data/services/local_notifications_scheduler.dart';
 import '../../data/services/push_service.dart';
 import '../../data/sync/sync_service.dart';
@@ -31,8 +33,10 @@ import '../../domain/repositories/category_repository.dart';
 import '../../domain/repositories/favorites_repository.dart';
 import '../../domain/repositories/goal_repository.dart';
 import '../../domain/repositories/habit_repository.dart';
+import '../../domain/repositories/location_repository.dart';
 import '../../domain/repositories/materials_repository.dart';
 import '../../domain/repositories/metric_repository.dart';
+import '../../domain/repositories/place_repository.dart';
 import '../../domain/repositories/reminder_scheduler.dart';
 import '../../domain/repositories/settings_repository.dart';
 import '../../presentation/blocs/auth/auth_cubit.dart';
@@ -40,8 +44,10 @@ import '../../presentation/blocs/categories/categories_cubit.dart';
 import '../../presentation/blocs/favorites/favorites_cubit.dart';
 import '../../presentation/blocs/goals/goals_cubit.dart';
 import '../../presentation/blocs/habits/habits_bloc.dart';
+import '../../presentation/blocs/location/location_cubit.dart';
 import '../../presentation/blocs/materials/materials_bloc.dart';
 import '../../presentation/blocs/metrics/metrics_cubit.dart';
+import '../../presentation/blocs/places/places_cubit.dart';
 import '../../presentation/blocs/quote/quote_cubit.dart';
 import '../../presentation/providers/settings_notifier.dart';
 import '../../presentation/services/reminders_controller.dart';
@@ -78,12 +84,14 @@ Future<void> configureDependencies({bool firebaseReady = false}) async {
     'metric_rules',
     hiveBox(HiveBoxes.metricRules),
   );
+  final places = LocalCollection('places', hiveBox(HiveBoxes.places));
   // Миграция старого формата и демо-данные при первом запуске.
   await LocalBootstrap(
     habits: habits,
     entries: entries,
     categories: categories,
     goals: goals,
+    places: places,
     meta: hiveBox(HiveBoxes.meta),
   ).run();
 
@@ -109,6 +117,11 @@ Future<void> configureDependencies({bool firebaseReady = false}) async {
     )
     ..registerSingleton<CategoryRepository>(HiveCategoryRepository(categories))
     ..registerSingleton<GoalRepository>(HiveGoalRepository(goals))
+    // Неделя 9: места и геопозиция.
+    ..registerSingleton<PlaceRepository>(HivePlaceRepository(places))
+    ..registerLazySingleton<LocationRepository>(
+      GeolocatorLocationRepository.new,
+    )
     ..registerSingleton<MetricRepository>(
       HiveMetricRepository(metrics: metrics, rules: metricRules),
     )
@@ -157,6 +170,12 @@ Future<void> configureDependencies({bool firebaseReady = false}) async {
         habitRepository: getIt<HabitRepository>(),
       ),
     )
+    ..registerFactory<PlacesCubit>(
+      () => PlacesCubit(repository: getIt<PlaceRepository>()),
+    )
+    ..registerFactory<LocationCubit>(
+      () => LocationCubit(repository: getIt<LocationRepository>()),
+    )
     ..registerFactory<MaterialsBloc>(
       () => MaterialsBloc(repository: getIt<MaterialsRepository>()),
     )
@@ -186,6 +205,7 @@ Future<void> configureDependencies({bool firebaseReady = false}) async {
             goals,
             metrics,
             metricRules,
+            places,
           ],
           remote: FirestoreSyncDataSource(firestore),
           meta: hiveBox(HiveBoxes.meta),

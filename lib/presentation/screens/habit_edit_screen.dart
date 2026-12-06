@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/number_utils.dart';
@@ -7,8 +8,11 @@ import '../../domain/entities/habit.dart';
 import '../../domain/entities/metric.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../blocs/categories/categories_cubit.dart';
+import '../blocs/habits/habits_bloc.dart';
 import '../blocs/metrics/metrics_cubit.dart';
+import '../blocs/places/places_cubit.dart';
 import '../providers/settings_notifier.dart';
+import '../router/app_router.dart';
 import '../widgets/habit_visuals.dart';
 import '../widgets/metric_visuals.dart';
 
@@ -16,7 +20,8 @@ import '../widgets/metric_visuals.dart';
 ///
 /// Это `StatefulWidget`: экран хранит состояние формы
 /// (тип, категорию, иконку, цвет, расписание) и перерисовывается через
-/// `setState`. При сохранении экран закрывается и возвращает готовую [Habit].
+/// `setState`. При сохранении отправляет `HabitSaved` в [HabitsBloc],
+/// закрывается и возвращает готовую [Habit].
 class HabitEditScreen extends StatefulWidget {
   const HabitEditScreen({super.key, this.initial, this.initialCategoryId});
 
@@ -45,6 +50,9 @@ class _HabitEditScreenState extends State<HabitEditScreen> {
   late Set<int> _weekdays;
   late int _timesPerWeek;
   int? _reminderMinutes;
+
+  /// Место привычки (неделя 9).
+  String? _placeId;
   bool _daysError = false;
 
   /// Черновики связей «привычка → метрика» (только если геймификация включена).
@@ -76,6 +84,7 @@ class _HabitEditScreenState extends State<HabitEditScreen> {
         ? schedule.timesPerWeek
         : 3;
     _reminderMinutes = h?.reminderMinutes;
+    _placeId = h?.placeId;
 
     _gamification = context.read<SettingsNotifier>().gamificationEnabled;
     if (_gamification) {
@@ -118,6 +127,15 @@ class _HabitEditScreenState extends State<HabitEditScreen> {
     }
   }
 
+  /// Выбор места на карте: экран возвращает id места ('' — без места).
+  Future<void> _pickPlace() async {
+    final id = await context.pushNamed<String>(
+      AppRoutes.placePick,
+      queryParameters: {'selected': ?_placeId},
+    );
+    if (id != null) setState(() => _placeId = id.isEmpty ? null : id);
+  }
+
   double? _parseTarget() => parseNumber(_targetController.text);
 
   HabitSchedule get _schedule => switch (_scheduleType) {
@@ -154,6 +172,7 @@ class _HabitEditScreenState extends State<HabitEditScreen> {
       target: () => numeric ? _parseTarget() : null,
       schedule: _schedule,
       reminderMinutes: () => _reminderMinutes,
+      placeId: () => _placeId,
     );
     if (_gamification) {
       // Связь необязательна: пустой список — привычка не влияет на метрики.
@@ -168,6 +187,9 @@ class _HabitEditScreenState extends State<HabitEditScreen> {
             ),
       ]);
     }
+    // Форма сохраняет сама: так сохранение работает и при открытии
+    // по прямой ссылке (/habit/:id/edit), когда ждать результат некому.
+    context.read<HabitsBloc>().add(HabitSaved(habit));
     Navigator.of(context).pop(habit);
   }
 
@@ -414,6 +436,22 @@ class _HabitEditScreenState extends State<HabitEditScreen> {
                             : setState(() => _reminderMinutes = null),
                       ),
                       onTap: _pickReminder,
+                    ),
+                  ),
+                  const SizedBox(height: Gaps.s),
+                  Card(
+                    child: ListTile(
+                      key: const Key('placeField'),
+                      leading: const Icon(Icons.place_outlined),
+                      title: Text(l10n.editPlace),
+                      subtitle: Text(
+                        context.select(
+                              (PlacesCubit c) => c.byId(_placeId)?.name,
+                            ) ??
+                            l10n.placeNotSelected,
+                      ),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: _pickPlace,
                     ),
                   ),
                   if (_gamification) ...[
