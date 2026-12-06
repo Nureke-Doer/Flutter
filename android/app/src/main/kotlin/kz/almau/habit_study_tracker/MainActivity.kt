@@ -1,9 +1,11 @@
 package kz.almau.habit_study_tracker
 
+import android.Manifest
 import android.app.AppOpsManager
 import android.app.usage.UsageStatsManager
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
@@ -27,7 +29,10 @@ import java.util.Calendar
  *  - hasUsageAccess        — выдан ли доступ к статистике использования;
  *  - getScreenTimeMinutes  — время экрана за сегодня (UsageStatsManager);
  *  - openUsageAccessSettings — открыть экран, где этот доступ выдаётся;
- *  - hasStepSensor         — есть ли в телефоне датчик шагов.
+ *  - hasStepSensor         — есть ли в телефоне датчик шагов;
+ *  - requestActivityPermission — разрешение «Физическая активность»
+ *                            (нужно шагомеру на Android 10+); ответ приходит
+ *                            после выбора пользователя в системном диалоге.
  *
  * EventChannel "kz.almau.habit_study_tracker/steps" — поток показаний
  * шагомера (TYPE_STEP_COUNTER: шаги с момента включения телефона).
@@ -35,6 +40,9 @@ import java.util.Calendar
  * Dart-сторона: lib/data/services/platform_device_repository.dart.
  */
 class MainActivity : FlutterActivity() {
+
+    /** Ответ Dart-стороне, который ждёт результата системного диалога. */
+    private var pendingPermissionResult: MethodChannel.Result? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -71,11 +79,42 @@ class MainActivity : FlutterActivity() {
                     result.success(null)
                 }
                 "hasStepSensor" -> result.success(stepSensor() != null)
+                "requestActivityPermission" -> requestActivityPermission(result)
                 else -> result.notImplemented()
             }
         }
 
         EventChannel(messenger, STEPS_CHANNEL).setStreamHandler(StepsStreamHandler())
+    }
+
+    private fun requestActivityPermission(result: MethodChannel.Result) {
+        // До Android 10 разрешение не нужно.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            result.success(true)
+            return
+        }
+        val permission = Manifest.permission.ACTIVITY_RECOGNITION
+        if (checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED) {
+            result.success(true)
+            return
+        }
+        pendingPermissionResult?.success(false)
+        pendingPermissionResult = result
+        requestPermissions(arrayOf(permission), ACTIVITY_PERMISSION_REQUEST)
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray,
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == ACTIVITY_PERMISSION_REQUEST) {
+            val granted = grantResults.isNotEmpty() &&
+                grantResults[0] == PackageManager.PERMISSION_GRANTED
+            pendingPermissionResult?.success(granted)
+            pendingPermissionResult = null
+        }
     }
 
     private fun batteryLevel(): Int {
@@ -150,5 +189,6 @@ class MainActivity : FlutterActivity() {
     companion object {
         private const val DEVICE_CHANNEL = "kz.almau.habit_study_tracker/device"
         private const val STEPS_CHANNEL = "kz.almau.habit_study_tracker/steps"
+        private const val ACTIVITY_PERMISSION_REQUEST = 4207
     }
 }

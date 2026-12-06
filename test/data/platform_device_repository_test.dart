@@ -37,6 +37,8 @@ void main() {
           return 95;
         case 'hasStepSensor':
           return true;
+        case 'requestActivityPermission':
+          return true;
         case 'openUsageAccessSettings':
           return null;
       }
@@ -94,6 +96,12 @@ void main() {
 
   test('разрешение шагомера: есть датчик и разрешение', () async {
     expect(await repo().requestStepsPermission(), isTrue);
+  });
+
+  test('разрешение запрашивается через свой канал', () async {
+    final r = PlatformDeviceRepository(supported: true);
+    expect(await r.requestStepsPermission(), isTrue);
+    expect(calls, ['hasStepSensor', 'requestActivityPermission']);
   });
 
   test('шагомер: поток показаний из EventChannel', () async {

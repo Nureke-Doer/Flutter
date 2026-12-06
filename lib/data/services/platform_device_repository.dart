@@ -1,6 +1,5 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:permission_handler/permission_handler.dart';
 
 import '../../domain/entities/device_info.dart';
 import '../../domain/repositories/device_repository.dart';
@@ -23,8 +22,7 @@ class PlatformDeviceRepository implements DeviceRepository {
        _supported =
            supported ??
            (!kIsWeb && defaultTargetPlatform == TargetPlatform.android),
-       _requestActivityPermission =
-           requestActivityPermission ?? _defaultActivityPermission;
+       _requestActivityPermission = requestActivityPermission;
 
   static const methodChannelName = 'kz.almau.habit_study_tracker/device';
   static const stepsChannelName = 'kz.almau.habit_study_tracker/steps';
@@ -32,10 +30,9 @@ class PlatformDeviceRepository implements DeviceRepository {
   final MethodChannel _methods;
   final EventChannel _steps;
   final bool _supported;
-  final Future<bool> Function() _requestActivityPermission;
 
-  static Future<bool> _defaultActivityPermission() async =>
-      (await Permission.activityRecognition.request()).isGranted;
+  /// Для тестов; по умолчанию — метод `requestActivityPermission` канала.
+  final Future<bool> Function()? _requestActivityPermission;
 
   @override
   bool get isSupported => _supported;
@@ -92,7 +89,11 @@ class PlatformDeviceRepository implements DeviceRepository {
   Future<bool> requestStepsPermission() async {
     final hasSensor = await _call<bool>('hasStepSensor') ?? false;
     if (!hasSensor) return false;
-    return _requestActivityPermission();
+    // Разрешение «Физическая активность» запрашивает Kotlin-код
+    // (requestPermissions), ответ приходит после выбора пользователя.
+    final request = _requestActivityPermission;
+    if (request != null) return request();
+    return await _call<bool>('requestActivityPermission') ?? false;
   }
 
   @override
