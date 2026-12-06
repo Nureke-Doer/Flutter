@@ -1855,6 +1855,24 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Места на карте'**
   String get placesTitle;
+
+  /// No description provided for @historyTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'История: {title}'**
+  String historyTitle(String title);
+
+  /// No description provided for @historyEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отметок пока нет'**
+  String get historyEmpty;
+
+  /// No description provided for @historyAll.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вся история отметок'**
+  String get historyAll;
 }
 
 class _AppLocalizationsDelegate

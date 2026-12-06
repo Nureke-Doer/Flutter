@@ -8,6 +8,7 @@ import 'package:provider/provider.dart';
 import 'core/di/injection.dart';
 import 'core/theme/app_theme.dart';
 import 'domain/repositories/auth_repository.dart';
+import 'domain/repositories/habit_repository.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'presentation/blocs/auth/auth_cubit.dart';
 import 'presentation/blocs/categories/categories_cubit.dart';
@@ -50,6 +51,9 @@ class _HabitStudyTrackerAppState extends State<HabitStudyTrackerApp> {
     // BLoC — через BlocProvider, настройки — через ChangeNotifierProvider.
     return MultiProvider(
       providers: [
+        RepositoryProvider<HabitRepository>.value(
+          value: getIt<HabitRepository>(),
+        ),
         BlocProvider<AuthCubit>(create: (_) => getIt<AuthCubit>()),
         BlocProvider<HabitsBloc>(
           create: (_) =>

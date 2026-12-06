@@ -25,4 +25,12 @@ abstract interface class HabitRepository {
 
   /// Восстанавливает несколько отметок разом (отмена удаления привычки).
   Future<void> restoreEntries(List<HabitEntry> entries);
+
+  /// Страница истории привычки (неделя 10, пагинация): до [limit] отметок
+  /// от новых к старым, строго раньше даты [before] (`null` — с начала).
+  Future<List<HabitEntry>> entriesPage(
+    String habitId, {
+    DateTime? before,
+    int limit = 20,
+  });
 }

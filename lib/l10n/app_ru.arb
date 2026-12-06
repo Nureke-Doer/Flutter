@@ -497,5 +497,15 @@
   },
   "placesEmpty": "Мест пока нет",
   "placesHint": "Долгое нажатие на карте — добавить место",
-  "placesTitle": "Места на карте"
+  "placesTitle": "Места на карте",
+  "historyTitle": "История: {title}",
+  "@historyTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "historyEmpty": "Отметок пока нет",
+  "historyAll": "Вся история отметок"
 }

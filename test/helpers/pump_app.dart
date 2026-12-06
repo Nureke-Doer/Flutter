@@ -75,6 +75,7 @@ extension PumpApp on WidgetTester {
     }
     return MultiProvider(
       providers: [
+        RepositoryProvider<HabitRepository>.value(value: repository),
         BlocProvider(create: (_) => AuthCubit(repository: auth)),
         BlocProvider(
           create: (_) =>

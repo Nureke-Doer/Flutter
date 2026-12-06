@@ -1007,4 +1007,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get placesTitle => 'Places on the map';
+
+  @override
+  String historyTitle(String title) {
+    return 'History: $title';
+  }
+
+  @override
+  String get historyEmpty => 'No marks yet';
+
+  @override
+  String get historyAll => 'Full history';
 }

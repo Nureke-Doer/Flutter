@@ -1026,4 +1026,15 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get placesTitle => 'Места на карте';
+
+  @override
+  String historyTitle(String title) {
+    return 'История: $title';
+  }
+
+  @override
+  String get historyEmpty => 'Отметок пока нет';
+
+  @override
+  String get historyAll => 'Вся история отметок';
 }

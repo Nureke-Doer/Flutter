@@ -199,6 +199,16 @@ class HabitDetailScreen extends StatelessWidget {
                 child: MonthlyTable(habit: habit, months: history.monthly),
               ),
             ],
+            const SizedBox(height: Gaps.s),
+            OutlinedButton.icon(
+              key: const Key('historyButton'),
+              onPressed: () => context.pushNamed(
+                AppRoutes.habitHistory,
+                pathParameters: {'id': habit.id},
+              ),
+              icon: const Icon(Icons.history),
+              label: Text(l10n.historyAll),
+            ),
             const SizedBox(height: Gaps.m),
             _Info(habit: habit),
             const SizedBox(height: Gaps.m),

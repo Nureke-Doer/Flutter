@@ -29,8 +29,16 @@ class HabitTile extends StatelessWidget {
   final VoidCallback? onToggle;
   final VoidCallback? onLongPress;
 
+  /// Счётчик перестроений карточек (неделя 10, профилирование).
+  /// Увеличивается только в debug-сборке — внутри `assert`.
+  static int debugBuildCount = 0;
+
   @override
   Widget build(BuildContext context) {
+    assert(() {
+      debugBuildCount++;
+      return true;
+    }());
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final value = history.valueOn(today);

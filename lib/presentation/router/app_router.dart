@@ -13,6 +13,7 @@ import '../screens/goal_edit_screen.dart';
 import '../screens/goals_screen.dart';
 import '../screens/habit_detail_screen.dart';
 import '../screens/habit_edit_screen.dart';
+import '../screens/habit_history_screen.dart';
 import '../screens/habits_screen.dart';
 import '../screens/login_screen.dart';
 import '../screens/materials_screen.dart';
@@ -46,6 +47,7 @@ abstract final class AppRoutes {
   static const habit = 'habit';
   static const habitNew = 'habit-new';
   static const habitEdit = 'habit-edit';
+  static const habitHistory = 'habit-history';
   static const metrics = 'metrics';
   static const metric = 'metric';
   static const metricNew = 'metric-new';
@@ -254,6 +256,12 @@ GoRouter createRouter({
             name: AppRoutes.habitEdit,
             builder: (context, state) =>
                 HabitEditLoader(habitId: state.pathParameters['id']!),
+          ),
+          GoRoute(
+            path: 'history',
+            name: AppRoutes.habitHistory,
+            builder: (context, state) =>
+                HabitHistoryScreen(habitId: state.pathParameters['id']!),
           ),
         ],
       ),

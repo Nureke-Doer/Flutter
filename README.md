@@ -663,7 +663,29 @@ Hive ◀──applyRemote (если новее)── Firestore snapshots (др�
 Выбор — в `MapsConfig.backend` (`lib/core/maps/maps_config.dart`); экраны
 об этом не знают (тот же приём, что Repository, только для UI).
 
-## 14. План по неделям
+## 14. Неделя 10 — оптимизация производительности
+
+Подробно, с замерами и инструкцией для DevTools: [`docs/week10_performance.md`](docs/week10_performance.md).
+
+| Замер | До | После |
+|---|---|---|
+| Чтение 5000 отметок из Hive | ~12 мс | **~2 мс** |
+| Отметка ✔ → новый список у подписчика | ~10 мс | **~2 мс** |
+| Перестроенных карточек при отметке одной привычки из 20 | 13 | **1** |
+
+- **Кэш разобранного JSON** в `LocalCollection` и склейка событий `putAll`;
+  попутно исправлена гонка в `watch()`.
+- **Точечные подписки**: каждая карточка «Сегодня» слушает только свою
+  привычку (`context.select`), экран — только статус (`BlocSelector`).
+- **`ListView.builder`** на всех длинных списках.
+- **Пагинация**: «Детали привычки → Вся история отметок» — бесконечная
+  прокрутка по 20 записей (`HistoryCubit`, курсор — дата).
+- **`cached_network_image`** для обложек книг + `memCacheWidth`.
+- **`RepaintBoundary`** для графиков, **`const`** — правило линтера.
+- Замер кадров на устройстве: `integration_test/scroll_performance_test.dart`
+  + `test_driver/perf_driver.dart` (`flutter drive --profile …`).
+
+## 15. План по неделям
 
 | Неделя | Тема | Статус |
 |---|---|---|
@@ -676,7 +698,7 @@ Hive ◀──applyRemote (если новее)── Firestore snapshots (др�
 | 7 | GoRouter, адаптивный интерфейс | ✅ |
 | 8 | Firebase: Auth, Firestore, FCM | ✅ |
 | 9 | Google Maps, геолокация (места для привычек) | ✅ |
-| 10 | Производительность, DevTools | ⏳ |
+| 10 | Производительность, DevTools | ✅ |
 | 11 | Камера/датчики, Platform Channel (Kotlin) | ⏳ |
 | 12 | CI/CD (GitHub Actions) | ⏳ |
 | 13 | Тестирование, покрытие > 40% | ⏳ (уже ~87%) |

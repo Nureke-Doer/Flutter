@@ -292,5 +292,8 @@
   "placeRadius": "Radius {meters} m",
   "placesEmpty": "No places yet",
   "placesHint": "Long-press the map to add a place",
-  "placesTitle": "Places on the map"
+  "placesTitle": "Places on the map",
+  "historyTitle": "History: {title}",
+  "historyEmpty": "No marks yet",
+  "historyAll": "Full history"
 }

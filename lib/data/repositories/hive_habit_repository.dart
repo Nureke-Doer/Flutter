@@ -73,6 +73,22 @@ class HiveHabitRepository implements HabitRepository {
   }
 
   @override
+  Future<List<HabitEntry>> entriesPage(
+    String habitId, {
+    DateTime? before,
+    int limit = 20,
+  }) async {
+    // Разбор JSON закэширован в LocalCollection, поэтому фильтр по
+    // привычке и сортировка дешёвые даже на тысячах отметок.
+    final page =
+        _toEntries(
+            _entries.readAll().where((j) => j['habitId'] == habitId).toList(),
+          ).where((e) => before == null || e.date.isBefore(before)).toList()
+          ..sort((a, b) => b.date.compareTo(a.date));
+    return page.take(limit).toList();
+  }
+
+  @override
   Future<void> restoreEntries(List<HabitEntry> entries) => _entries.putAll({
     for (final e in entries) e.key: HabitEntryModel.fromEntity(e).toJson(),
   });
