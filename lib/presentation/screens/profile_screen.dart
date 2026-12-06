@@ -118,6 +118,20 @@ class ProfileScreen extends StatelessWidget {
                     onTap: () => context.goNamed(AppRoutes.metrics),
                   ),
                 ListTile(
+                  key: const Key('deviceTile'),
+                  leading: const Icon(Icons.sensors),
+                  title: Text(l10n.deviceTitle),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.goNamed(AppRoutes.device),
+                ),
+                ListTile(
+                  key: const Key('placesTile'),
+                  leading: const Icon(Icons.map_outlined),
+                  title: Text(l10n.placesTitle),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.goNamed(AppRoutes.places),
+                ),
+                ListTile(
                   leading: const Icon(Icons.auto_stories_outlined),
                   title: Text(l10n.materialsTitle),
                   trailing: const Icon(Icons.chevron_right),

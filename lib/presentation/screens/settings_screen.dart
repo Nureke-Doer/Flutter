@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../core/config/app_info.dart';
 import '../../core/di/injection.dart';
+import '../../core/firebase/crash_reporting.dart';
 import '../../domain/repositories/materials_repository.dart';
 
 import '../../core/theme/app_theme.dart';
@@ -136,6 +137,10 @@ class SettingsScreen extends StatelessWidget {
               ],
             ),
           ),
+          if (CrashReporting.isEnabled) ...[
+            const SizedBox(height: Gaps.l),
+            const _CrashlyticsCard(),
+          ],
           const SizedBox(height: Gaps.l),
           Card(
             child: ListTile(
@@ -220,6 +225,60 @@ class _NotificationsCard extends StatelessWidget {
               title: Text(l10n.settingsTestNotification),
               onTap: () => getIt<RemindersController>().showTest(),
             ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Проверка Crashlytics (неделя 14): видна, только если Firebase подключён.
+class _CrashlyticsCard extends StatelessWidget {
+  const _CrashlyticsCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Card(
+      child: Column(
+        children: [
+          ListTile(
+            leading: const Icon(Icons.bug_report_outlined),
+            title: Text(l10n.crashTestReport),
+            subtitle: Text(l10n.crashTestReportHint),
+            onTap: () async {
+              final messenger = ScaffoldMessenger.of(context);
+              await CrashReporting.sendTestReport();
+              messenger.showSnackBar(SnackBar(content: Text(l10n.crashSent)));
+            },
+          ),
+          ListTile(
+            leading: Icon(
+              Icons.dangerous_outlined,
+              color: Theme.of(context).colorScheme.error,
+            ),
+            title: Text(l10n.crashTestCrash),
+            subtitle: Text(l10n.crashTestCrashHint),
+            onTap: () async {
+              final confirmed = await showDialog<bool>(
+                context: context,
+                builder: (context) => AlertDialog(
+                  title: Text(l10n.crashTestCrash),
+                  content: Text(l10n.crashTestCrashHint),
+                  actions: [
+                    TextButton(
+                      onPressed: () => Navigator.pop(context, false),
+                      child: Text(l10n.cancel),
+                    ),
+                    FilledButton(
+                      onPressed: () => Navigator.pop(context, true),
+                      child: Text(l10n.crashTestCrash),
+                    ),
+                  ],
+                ),
+              );
+              if (confirmed == true) CrashReporting.testCrash();
+            },
+          ),
         ],
       ),
     );

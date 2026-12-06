@@ -893,4 +893,236 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get copied => 'Copied';
+
+  @override
+  String distanceMeters(int count) {
+    return '$count m';
+  }
+
+  @override
+  String distanceKm(String km) {
+    return '$km km';
+  }
+
+  @override
+  String get editPlace => 'Place';
+
+  @override
+  String get locationAllow => 'Allow';
+
+  @override
+  String get locationDenied =>
+      'No location access. The map works, but without your position.';
+
+  @override
+  String get locationDeniedForever =>
+      'Location access is blocked. Enable it in the app settings.';
+
+  @override
+  String get locationEnable => 'Turn on';
+
+  @override
+  String get locationFailed => 'Couldn\'t get your location';
+
+  @override
+  String get locationOpenSettings => 'Settings';
+
+  @override
+  String get locationServiceDisabled => 'Location services are off';
+
+  @override
+  String get myLocation => 'My location';
+
+  @override
+  String nearbyTitle(String place) {
+    return 'You\'re near $place';
+  }
+
+  @override
+  String nearbyHabits(String habits) {
+    return 'Don\'t forget: $habits';
+  }
+
+  @override
+  String get placeDeleteBody => 'Habits stay, but without a place.';
+
+  @override
+  String placeDistanceFromYou(String distance) {
+    return '$distance from you';
+  }
+
+  @override
+  String get placeEdit => 'Edit place';
+
+  @override
+  String get placeHabits => 'Habits at this place';
+
+  @override
+  String get placeKindGym => 'Gym';
+
+  @override
+  String get placeKindLibrary => 'Library';
+
+  @override
+  String get placeKindStudy => 'Study';
+
+  @override
+  String get placeKindPark => 'Park';
+
+  @override
+  String get placeKindHome => 'Home';
+
+  @override
+  String get placeKindOther => 'Other';
+
+  @override
+  String get placeNameHint => 'E.g. Gym near home';
+
+  @override
+  String get placeNew => 'New place';
+
+  @override
+  String get placeNoHabits =>
+      'No habits yet. Choose this place in a habit\'s settings.';
+
+  @override
+  String get placeNone => 'No place';
+
+  @override
+  String get placeNotSelected => 'Not selected';
+
+  @override
+  String get placePickTitle => 'Choose a place';
+
+  @override
+  String placeRadius(int meters) {
+    return 'Radius $meters m';
+  }
+
+  @override
+  String get placesEmpty => 'No places yet';
+
+  @override
+  String get placesHint => 'Long-press the map to add a place';
+
+  @override
+  String get placesTitle => 'Places on the map';
+
+  @override
+  String historyTitle(String title) {
+    return 'History: $title';
+  }
+
+  @override
+  String get historyEmpty => 'No marks yet';
+
+  @override
+  String get historyAll => 'Full history';
+
+  @override
+  String get deviceTitle => 'Device & sensors';
+
+  @override
+  String get deviceAndroidOnly => 'Available on an Android phone';
+
+  @override
+  String get deviceBattery => 'Battery level';
+
+  @override
+  String get deviceModel => 'Device';
+
+  @override
+  String get deviceSteps => 'Steps today';
+
+  @override
+  String get deviceStepsHint =>
+      'Numeric habits with “Step counter” enabled are filled in automatically.';
+
+  @override
+  String get deviceStepsEnable => 'Turn on step counter';
+
+  @override
+  String get deviceStepsDenied =>
+      'No step sensor or no “Physical activity” permission';
+
+  @override
+  String get deviceScreenTime => 'Screen time today';
+
+  @override
+  String deviceScreenTimeValue(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String get deviceScreenTimeNoAccess =>
+      '“Usage access” permission is required';
+
+  @override
+  String get deviceChannelHint =>
+      'Battery, model, screen time and steps come from a custom Kotlin Platform Channel (MethodChannel and EventChannel).';
+
+  @override
+  String get editAutoSteps => 'Step counter';
+
+  @override
+  String get editAutoStepsHint =>
+      'The daily value is taken from the phone\'s step sensor';
+
+  @override
+  String get editAutoScreenTime => 'By screen time';
+
+  @override
+  String get editAutoScreenTimeHint => 'Over the daily limit — automatically ✘';
+
+  @override
+  String get editScreenLimit => 'Daily screen time limit';
+
+  @override
+  String get minutesUnit => 'min';
+
+  @override
+  String get photoAdd => 'Add photo';
+
+  @override
+  String get photoAdded => 'Photo saved to the diary';
+
+  @override
+  String get photoCamera => 'Take a photo';
+
+  @override
+  String get photoGallery => 'Choose from gallery';
+
+  @override
+  String get photoDiary => 'Photo diary';
+
+  @override
+  String photoDiaryTitle(String title) {
+    return 'Photo diary: $title';
+  }
+
+  @override
+  String get photoEmpty => 'No photos yet';
+
+  @override
+  String get photoEmptyHint =>
+      'Confirm a day with a photo and it will appear here';
+
+  @override
+  String get photoProof => 'Photo proof';
+
+  @override
+  String get crashTestReport => 'Send a test Crashlytics report';
+
+  @override
+  String get crashTestReportHint => 'A non-fatal error — the app keeps running';
+
+  @override
+  String get crashSent => 'Report sent — check the Firebase console';
+
+  @override
+  String get crashTestCrash => 'Test crash';
+
+  @override
+  String get crashTestCrashHint =>
+      'The app will close. The report appears in Crashlytics after the next launch.';
 }

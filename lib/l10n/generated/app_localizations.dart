@@ -1657,6 +1657,414 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Скопировано'**
   String get copied;
+
+  /// No description provided for @distanceMeters.
+  ///
+  /// In ru, this message translates to:
+  /// **'{count} м'**
+  String distanceMeters(int count);
+
+  /// No description provided for @distanceKm.
+  ///
+  /// In ru, this message translates to:
+  /// **'{km} км'**
+  String distanceKm(String km);
+
+  /// No description provided for @editPlace.
+  ///
+  /// In ru, this message translates to:
+  /// **'Место'**
+  String get editPlace;
+
+  /// No description provided for @locationAllow.
+  ///
+  /// In ru, this message translates to:
+  /// **'Разрешить'**
+  String get locationAllow;
+
+  /// No description provided for @locationDenied.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет доступа к геопозиции. Карта работает, но без вашего местоположения.'**
+  String get locationDenied;
+
+  /// No description provided for @locationDeniedForever.
+  ///
+  /// In ru, this message translates to:
+  /// **'Доступ к геопозиции запрещён. Включите его в настройках приложения.'**
+  String get locationDeniedForever;
+
+  /// No description provided for @locationEnable.
+  ///
+  /// In ru, this message translates to:
+  /// **'Включить'**
+  String get locationEnable;
+
+  /// No description provided for @locationFailed.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось определить местоположение'**
+  String get locationFailed;
+
+  /// No description provided for @locationOpenSettings.
+  ///
+  /// In ru, this message translates to:
+  /// **'Настройки'**
+  String get locationOpenSettings;
+
+  /// No description provided for @locationServiceDisabled.
+  ///
+  /// In ru, this message translates to:
+  /// **'Геолокация на телефоне выключена'**
+  String get locationServiceDisabled;
+
+  /// No description provided for @myLocation.
+  ///
+  /// In ru, this message translates to:
+  /// **'Моё местоположение'**
+  String get myLocation;
+
+  /// No description provided for @nearbyTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вы рядом: {place}'**
+  String nearbyTitle(String place);
+
+  /// No description provided for @nearbyHabits.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не забудьте: {habits}'**
+  String nearbyHabits(String habits);
+
+  /// No description provided for @placeDeleteBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'Привычки останутся, но без привязки к месту.'**
+  String get placeDeleteBody;
+
+  /// No description provided for @placeDistanceFromYou.
+  ///
+  /// In ru, this message translates to:
+  /// **'{distance} от вас'**
+  String placeDistanceFromYou(String distance);
+
+  /// No description provided for @placeEdit.
+  ///
+  /// In ru, this message translates to:
+  /// **'Изменить место'**
+  String get placeEdit;
+
+  /// No description provided for @placeHabits.
+  ///
+  /// In ru, this message translates to:
+  /// **'Привычки в этом месте'**
+  String get placeHabits;
+
+  /// No description provided for @placeKindGym.
+  ///
+  /// In ru, this message translates to:
+  /// **'Спортзал'**
+  String get placeKindGym;
+
+  /// No description provided for @placeKindLibrary.
+  ///
+  /// In ru, this message translates to:
+  /// **'Библиотека'**
+  String get placeKindLibrary;
+
+  /// No description provided for @placeKindStudy.
+  ///
+  /// In ru, this message translates to:
+  /// **'Учёба'**
+  String get placeKindStudy;
+
+  /// No description provided for @placeKindPark.
+  ///
+  /// In ru, this message translates to:
+  /// **'Парк'**
+  String get placeKindPark;
+
+  /// No description provided for @placeKindHome.
+  ///
+  /// In ru, this message translates to:
+  /// **'Дом'**
+  String get placeKindHome;
+
+  /// No description provided for @placeKindOther.
+  ///
+  /// In ru, this message translates to:
+  /// **'Другое'**
+  String get placeKindOther;
+
+  /// No description provided for @placeNameHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Например: Спортзал у дома'**
+  String get placeNameHint;
+
+  /// No description provided for @placeNew.
+  ///
+  /// In ru, this message translates to:
+  /// **'Новое место'**
+  String get placeNew;
+
+  /// No description provided for @placeNoHabits.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пока ни одна привычка не привязана. Выберите это место в настройках привычки.'**
+  String get placeNoHabits;
+
+  /// No description provided for @placeNone.
+  ///
+  /// In ru, this message translates to:
+  /// **'Без места'**
+  String get placeNone;
+
+  /// No description provided for @placeNotSelected.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не выбрано'**
+  String get placeNotSelected;
+
+  /// No description provided for @placePickTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выберите место'**
+  String get placePickTitle;
+
+  /// No description provided for @placeRadius.
+  ///
+  /// In ru, this message translates to:
+  /// **'Радиус {meters} м'**
+  String placeRadius(int meters);
+
+  /// No description provided for @placesEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Мест пока нет'**
+  String get placesEmpty;
+
+  /// No description provided for @placesHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Долгое нажатие на карте — добавить место'**
+  String get placesHint;
+
+  /// No description provided for @placesTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Места на карте'**
+  String get placesTitle;
+
+  /// No description provided for @historyTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'История: {title}'**
+  String historyTitle(String title);
+
+  /// No description provided for @historyEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отметок пока нет'**
+  String get historyEmpty;
+
+  /// No description provided for @historyAll.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вся история отметок'**
+  String get historyAll;
+
+  /// No description provided for @deviceTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Устройство и датчики'**
+  String get deviceTitle;
+
+  /// No description provided for @deviceAndroidOnly.
+  ///
+  /// In ru, this message translates to:
+  /// **'Доступно на Android-телефоне'**
+  String get deviceAndroidOnly;
+
+  /// No description provided for @deviceBattery.
+  ///
+  /// In ru, this message translates to:
+  /// **'Заряд батареи'**
+  String get deviceBattery;
+
+  /// No description provided for @deviceModel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Устройство'**
+  String get deviceModel;
+
+  /// No description provided for @deviceSteps.
+  ///
+  /// In ru, this message translates to:
+  /// **'Шаги сегодня'**
+  String get deviceSteps;
+
+  /// No description provided for @deviceStepsHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Числовые привычки с включённым «Шагомером» заполняются автоматически.'**
+  String get deviceStepsHint;
+
+  /// No description provided for @deviceStepsEnable.
+  ///
+  /// In ru, this message translates to:
+  /// **'Включить шагомер'**
+  String get deviceStepsEnable;
+
+  /// No description provided for @deviceStepsDenied.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет датчика шагов или разрешения «Физическая активность»'**
+  String get deviceStepsDenied;
+
+  /// No description provided for @deviceScreenTime.
+  ///
+  /// In ru, this message translates to:
+  /// **'Время экрана сегодня'**
+  String get deviceScreenTime;
+
+  /// No description provided for @deviceScreenTimeValue.
+  ///
+  /// In ru, this message translates to:
+  /// **'{hours} ч {minutes} мин'**
+  String deviceScreenTimeValue(int hours, int minutes);
+
+  /// No description provided for @deviceScreenTimeNoAccess.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нужен доступ «Статистика использования»'**
+  String get deviceScreenTimeNoAccess;
+
+  /// No description provided for @deviceChannelHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Заряд, модель, время экрана и шагомер приходят из собственного Platform Channel на Kotlin (MethodChannel и EventChannel).'**
+  String get deviceChannelHint;
+
+  /// No description provided for @editAutoSteps.
+  ///
+  /// In ru, this message translates to:
+  /// **'Шагомер'**
+  String get editAutoSteps;
+
+  /// No description provided for @editAutoStepsHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Значение за день — шаги с датчика телефона'**
+  String get editAutoStepsHint;
+
+  /// No description provided for @editAutoScreenTime.
+  ///
+  /// In ru, this message translates to:
+  /// **'По времени экрана'**
+  String get editAutoScreenTime;
+
+  /// No description provided for @editAutoScreenTimeHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Больше лимита за день — автоматически ✘'**
+  String get editAutoScreenTimeHint;
+
+  /// No description provided for @editScreenLimit.
+  ///
+  /// In ru, this message translates to:
+  /// **'Лимит времени экрана в день'**
+  String get editScreenLimit;
+
+  /// No description provided for @minutesUnit.
+  ///
+  /// In ru, this message translates to:
+  /// **'мин'**
+  String get minutesUnit;
+
+  /// No description provided for @photoAdd.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавить фото'**
+  String get photoAdd;
+
+  /// No description provided for @photoAdded.
+  ///
+  /// In ru, this message translates to:
+  /// **'Фото сохранено в фотодневник'**
+  String get photoAdded;
+
+  /// No description provided for @photoCamera.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сделать фото'**
+  String get photoCamera;
+
+  /// No description provided for @photoGallery.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выбрать из галереи'**
+  String get photoGallery;
+
+  /// No description provided for @photoDiary.
+  ///
+  /// In ru, this message translates to:
+  /// **'Фотодневник'**
+  String get photoDiary;
+
+  /// No description provided for @photoDiaryTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Фотодневник: {title}'**
+  String photoDiaryTitle(String title);
+
+  /// No description provided for @photoEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Фото пока нет'**
+  String get photoEmpty;
+
+  /// No description provided for @photoEmptyHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Подтвердите выполнение фото — оно появится здесь'**
+  String get photoEmptyHint;
+
+  /// No description provided for @photoProof.
+  ///
+  /// In ru, this message translates to:
+  /// **'Фото-подтверждение'**
+  String get photoProof;
+
+  /// No description provided for @crashTestReport.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отправить тестовый отчёт Crashlytics'**
+  String get crashTestReport;
+
+  /// No description provided for @crashTestReportHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нефатальная ошибка — приложение продолжит работу'**
+  String get crashTestReportHint;
+
+  /// No description provided for @crashSent.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отчёт отправлен — проверьте консоль Firebase'**
+  String get crashSent;
+
+  /// No description provided for @crashTestCrash.
+  ///
+  /// In ru, this message translates to:
+  /// **'Тестовый сбой'**
+  String get crashTestCrash;
+
+  /// No description provided for @crashTestCrashHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Приложение закроется. Отчёт появится в Crashlytics после следующего запуска.'**
+  String get crashTestCrashHint;
 }
 
 class _AppLocalizationsDelegate

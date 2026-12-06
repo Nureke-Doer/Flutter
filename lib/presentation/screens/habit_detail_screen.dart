@@ -10,8 +10,10 @@ import '../../domain/entities/habit_history.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../blocs/categories/categories_cubit.dart';
 import '../blocs/habits/habits_bloc.dart';
+import '../blocs/places/places_cubit.dart';
 import '../router/app_router.dart';
 import '../widgets/entry_actions.dart';
+import 'habit_photos_screen.dart';
 import '../widgets/habit_visuals.dart';
 import '../widgets/month_calendar.dart';
 import '../widgets/monthly_table.dart';
@@ -36,14 +38,8 @@ class HabitDetailScreen extends StatelessWidget {
   /// удаления закрывать нечего.
   final bool embedded;
 
-  Future<void> _edit(BuildContext context, Habit habit) async {
-    final bloc = context.read<HabitsBloc>();
-    final updated = await context.pushNamed<Habit>(
-      AppRoutes.habitEdit,
-      pathParameters: {'id': habit.id},
-    );
-    if (updated != null) bloc.add(HabitSaved(updated));
-  }
+  void _edit(BuildContext context, Habit habit) =>
+      context.pushNamed(AppRoutes.habitEdit, pathParameters: {'id': habit.id});
 
   Future<void> _delete(BuildContext context, Habit habit) async {
     final l10n = AppLocalizations.of(context);
@@ -204,6 +200,41 @@ class HabitDetailScreen extends StatelessWidget {
                 child: MonthlyTable(habit: habit, months: history.monthly),
               ),
             ],
+            const SizedBox(height: Gaps.s),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton.icon(
+                    key: const Key('photoProofButton'),
+                    onPressed: () => addPhotoProof(context, habit),
+                    icon: const Icon(Icons.add_a_photo_outlined),
+                    label: Text(l10n.photoProof),
+                  ),
+                ),
+                const SizedBox(width: Gaps.s),
+                Expanded(
+                  child: OutlinedButton.icon(
+                    key: const Key('photoDiaryButton'),
+                    onPressed: () => context.pushNamed(
+                      AppRoutes.habitPhotos,
+                      pathParameters: {'id': habit.id},
+                    ),
+                    icon: const Icon(Icons.photo_library_outlined),
+                    label: Text(l10n.photoDiary),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: Gaps.s),
+            OutlinedButton.icon(
+              key: const Key('historyButton'),
+              onPressed: () => context.pushNamed(
+                AppRoutes.habitHistory,
+                pathParameters: {'id': habit.id},
+              ),
+              icon: const Icon(Icons.history),
+              label: Text(l10n.historyAll),
+            ),
             const SizedBox(height: Gaps.m),
             _Info(habit: habit),
             const SizedBox(height: Gaps.m),
@@ -429,6 +460,7 @@ class _Info extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final place = context.select((PlacesCubit c) => c.byId(habit.placeId));
     final l10n = AppLocalizations.of(context);
     return Card(
       child: Column(
@@ -452,6 +484,18 @@ class _Info extends StatelessWidget {
                 habit.target == null
                     ? l10n.detailNoTarget
                     : formatAmount(habit.target!, habit.unit),
+              ),
+            ),
+          if (place != null)
+            ListTile(
+              key: const Key('habitPlace'),
+              leading: const Icon(Icons.place_outlined),
+              title: Text(l10n.editPlace),
+              subtitle: Text(place.name),
+              trailing: const Icon(Icons.map_outlined),
+              onTap: () => context.goNamed(
+                AppRoutes.places,
+                queryParameters: {'focus': place.id},
               ),
             ),
           ListTile(

@@ -8,16 +8,22 @@ import 'package:provider/provider.dart';
 import 'core/di/injection.dart';
 import 'core/theme/app_theme.dart';
 import 'domain/repositories/auth_repository.dart';
+import 'domain/repositories/device_repository.dart';
+import 'domain/repositories/habit_repository.dart';
+import 'domain/repositories/photo_repository.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'presentation/blocs/auth/auth_cubit.dart';
 import 'presentation/blocs/categories/categories_cubit.dart';
 import 'presentation/blocs/favorites/favorites_cubit.dart';
 import 'presentation/blocs/goals/goals_cubit.dart';
 import 'presentation/blocs/habits/habits_bloc.dart';
+import 'presentation/blocs/location/location_cubit.dart';
 import 'presentation/blocs/metrics/metrics_cubit.dart';
+import 'presentation/blocs/places/places_cubit.dart';
 import 'presentation/blocs/quote/quote_cubit.dart';
 import 'presentation/providers/settings_notifier.dart';
 import 'presentation/router/app_router.dart';
+import 'presentation/services/sensors_controller.dart';
 
 class HabitStudyTrackerApp extends StatefulWidget {
   const HabitStudyTrackerApp({super.key, this.router});
@@ -48,6 +54,17 @@ class _HabitStudyTrackerAppState extends State<HabitStudyTrackerApp> {
     // BLoC — через BlocProvider, настройки — через ChangeNotifierProvider.
     return MultiProvider(
       providers: [
+        RepositoryProvider<HabitRepository>.value(
+          value: getIt<HabitRepository>(),
+        ),
+        RepositoryProvider<PhotoRepository>.value(
+          value: getIt<PhotoRepository>(),
+        ),
+        RepositoryProvider<PhotoPicker>.value(value: getIt<PhotoPicker>()),
+        RepositoryProvider<DeviceRepository>.value(
+          value: getIt<DeviceRepository>(),
+        ),
+        Provider<SensorsController>.value(value: getIt<SensorsController>()),
         BlocProvider<AuthCubit>(create: (_) => getIt<AuthCubit>()),
         BlocProvider<HabitsBloc>(
           create: (_) =>
@@ -56,6 +73,11 @@ class _HabitStudyTrackerAppState extends State<HabitStudyTrackerApp> {
         BlocProvider<CategoriesCubit>(create: (_) => getIt<CategoriesCubit>()),
         BlocProvider<GoalsCubit>(create: (_) => getIt<GoalsCubit>()),
         BlocProvider<MetricsCubit>(create: (_) => getIt<MetricsCubit>()),
+        BlocProvider<PlacesCubit>(create: (_) => getIt<PlacesCubit>()),
+        // Тихо (без диалога) узнаём позицию для подсказки «вы рядом».
+        BlocProvider<LocationCubit>(
+          create: (_) => getIt<LocationCubit>()..locateSilently(),
+        ),
         BlocProvider<QuoteCubit>(create: (_) => getIt<QuoteCubit>()..load()),
         BlocProvider<FavoritesCubit>(create: (_) => getIt<FavoritesCubit>()),
         ChangeNotifierProvider<SettingsNotifier>.value(

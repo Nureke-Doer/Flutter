@@ -66,6 +66,21 @@ class InMemoryHabitRepository implements HabitRepository {
   }
 
   @override
+  Future<List<HabitEntry>> entriesPage(
+    String habitId, {
+    DateTime? before,
+    int limit = 20,
+  }) async {
+    final page =
+        _entries.values
+            .where((e) => e.habitId == habitId)
+            .where((e) => before == null || e.date.isBefore(before))
+            .toList()
+          ..sort((a, b) => b.date.compareTo(a.date));
+    return page.take(limit).toList();
+  }
+
+  @override
   Future<void> restoreEntries(List<HabitEntry> entries) async {
     for (final e in entries) {
       _entries[e.key] = e;

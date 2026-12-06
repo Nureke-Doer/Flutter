@@ -19,6 +19,7 @@ void main() {
     entries: testCollection(HiveBoxes.entries),
     categories: testCollection(HiveBoxes.categories),
     goals: testCollection(HiveBoxes.goals),
+    places: testCollection(HiveBoxes.places),
     meta: hiveBox(HiveBoxes.meta),
   );
 
@@ -96,5 +97,25 @@ void main() {
     // Демо-данные мигрировавшему пользователю не добавляются.
     expect(habits, hasLength(2));
     expect(await Hive.boxExists(HiveBoxes.legacyHabits), isFalse);
+  });
+
+  test('демо-места привязываются к демо-привычкам один раз', () async {
+    await bootstrap().run();
+    expect(testCollection(HiveBoxes.places).readAll(), hasLength(2));
+    final workout = testCollection(HiveBoxes.habits).read('workout')!;
+    expect(workout['placeId'], 'place_gym');
+
+    // Пользователь удалил места — повторно не добавляются.
+    for (final p in testCollection(HiveBoxes.places).readAll()) {
+      await testCollection(HiveBoxes.places).delete(p['id'] as String);
+    }
+    await bootstrap().run();
+    expect(testCollection(HiveBoxes.places).readAll(), isEmpty);
+  });
+
+  test('без демо-привычек места не добавляются', () async {
+    await hiveBox(HiveBoxes.meta).put(LocalBootstrap.seededKey, 'x');
+    await bootstrap().run();
+    expect(testCollection(HiveBoxes.places).readAll(), isEmpty);
   });
 }

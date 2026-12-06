@@ -22,6 +22,12 @@ abstract final class HiveBoxes {
   /// Связи «привычка → метрика»: `habitId|metricId` → награда и штраф.
   static const metricRules = 'metric_rules';
 
+  /// Места для привычек (неделя 9).
+  static const places = 'places';
+
+  /// Фотодневник (неделя 11). Только на устройстве, без синхронизации.
+  static const photos = 'photos';
+
   /// Кэш ответов API: ключ запроса → JSON {savedAt, data}.
   static const apiCache = 'api_cache';
 
@@ -42,6 +48,8 @@ abstract final class HiveBoxes {
     goals,
     metrics,
     metricRules,
+    places,
+    photos,
     apiCache,
     favorites,
     meta,

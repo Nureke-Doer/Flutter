@@ -912,4 +912,237 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get copied => 'Скопировано';
+
+  @override
+  String distanceMeters(int count) {
+    return '$count м';
+  }
+
+  @override
+  String distanceKm(String km) {
+    return '$km км';
+  }
+
+  @override
+  String get editPlace => 'Место';
+
+  @override
+  String get locationAllow => 'Разрешить';
+
+  @override
+  String get locationDenied =>
+      'Нет доступа к геопозиции. Карта работает, но без вашего местоположения.';
+
+  @override
+  String get locationDeniedForever =>
+      'Доступ к геопозиции запрещён. Включите его в настройках приложения.';
+
+  @override
+  String get locationEnable => 'Включить';
+
+  @override
+  String get locationFailed => 'Не удалось определить местоположение';
+
+  @override
+  String get locationOpenSettings => 'Настройки';
+
+  @override
+  String get locationServiceDisabled => 'Геолокация на телефоне выключена';
+
+  @override
+  String get myLocation => 'Моё местоположение';
+
+  @override
+  String nearbyTitle(String place) {
+    return 'Вы рядом: $place';
+  }
+
+  @override
+  String nearbyHabits(String habits) {
+    return 'Не забудьте: $habits';
+  }
+
+  @override
+  String get placeDeleteBody => 'Привычки останутся, но без привязки к месту.';
+
+  @override
+  String placeDistanceFromYou(String distance) {
+    return '$distance от вас';
+  }
+
+  @override
+  String get placeEdit => 'Изменить место';
+
+  @override
+  String get placeHabits => 'Привычки в этом месте';
+
+  @override
+  String get placeKindGym => 'Спортзал';
+
+  @override
+  String get placeKindLibrary => 'Библиотека';
+
+  @override
+  String get placeKindStudy => 'Учёба';
+
+  @override
+  String get placeKindPark => 'Парк';
+
+  @override
+  String get placeKindHome => 'Дом';
+
+  @override
+  String get placeKindOther => 'Другое';
+
+  @override
+  String get placeNameHint => 'Например: Спортзал у дома';
+
+  @override
+  String get placeNew => 'Новое место';
+
+  @override
+  String get placeNoHabits =>
+      'Пока ни одна привычка не привязана. Выберите это место в настройках привычки.';
+
+  @override
+  String get placeNone => 'Без места';
+
+  @override
+  String get placeNotSelected => 'Не выбрано';
+
+  @override
+  String get placePickTitle => 'Выберите место';
+
+  @override
+  String placeRadius(int meters) {
+    return 'Радиус $meters м';
+  }
+
+  @override
+  String get placesEmpty => 'Мест пока нет';
+
+  @override
+  String get placesHint => 'Долгое нажатие на карте — добавить место';
+
+  @override
+  String get placesTitle => 'Места на карте';
+
+  @override
+  String historyTitle(String title) {
+    return 'История: $title';
+  }
+
+  @override
+  String get historyEmpty => 'Отметок пока нет';
+
+  @override
+  String get historyAll => 'Вся история отметок';
+
+  @override
+  String get deviceTitle => 'Устройство и датчики';
+
+  @override
+  String get deviceAndroidOnly => 'Доступно на Android-телефоне';
+
+  @override
+  String get deviceBattery => 'Заряд батареи';
+
+  @override
+  String get deviceModel => 'Устройство';
+
+  @override
+  String get deviceSteps => 'Шаги сегодня';
+
+  @override
+  String get deviceStepsHint =>
+      'Числовые привычки с включённым «Шагомером» заполняются автоматически.';
+
+  @override
+  String get deviceStepsEnable => 'Включить шагомер';
+
+  @override
+  String get deviceStepsDenied =>
+      'Нет датчика шагов или разрешения «Физическая активность»';
+
+  @override
+  String get deviceScreenTime => 'Время экрана сегодня';
+
+  @override
+  String deviceScreenTimeValue(int hours, int minutes) {
+    return '$hours ч $minutes мин';
+  }
+
+  @override
+  String get deviceScreenTimeNoAccess =>
+      'Нужен доступ «Статистика использования»';
+
+  @override
+  String get deviceChannelHint =>
+      'Заряд, модель, время экрана и шагомер приходят из собственного Platform Channel на Kotlin (MethodChannel и EventChannel).';
+
+  @override
+  String get editAutoSteps => 'Шагомер';
+
+  @override
+  String get editAutoStepsHint => 'Значение за день — шаги с датчика телефона';
+
+  @override
+  String get editAutoScreenTime => 'По времени экрана';
+
+  @override
+  String get editAutoScreenTimeHint =>
+      'Больше лимита за день — автоматически ✘';
+
+  @override
+  String get editScreenLimit => 'Лимит времени экрана в день';
+
+  @override
+  String get minutesUnit => 'мин';
+
+  @override
+  String get photoAdd => 'Добавить фото';
+
+  @override
+  String get photoAdded => 'Фото сохранено в фотодневник';
+
+  @override
+  String get photoCamera => 'Сделать фото';
+
+  @override
+  String get photoGallery => 'Выбрать из галереи';
+
+  @override
+  String get photoDiary => 'Фотодневник';
+
+  @override
+  String photoDiaryTitle(String title) {
+    return 'Фотодневник: $title';
+  }
+
+  @override
+  String get photoEmpty => 'Фото пока нет';
+
+  @override
+  String get photoEmptyHint =>
+      'Подтвердите выполнение фото — оно появится здесь';
+
+  @override
+  String get photoProof => 'Фото-подтверждение';
+
+  @override
+  String get crashTestReport => 'Отправить тестовый отчёт Crashlytics';
+
+  @override
+  String get crashTestReportHint =>
+      'Нефатальная ошибка — приложение продолжит работу';
+
+  @override
+  String get crashSent => 'Отчёт отправлен — проверьте консоль Firebase';
+
+  @override
+  String get crashTestCrash => 'Тестовый сбой';
+
+  @override
+  String get crashTestCrashHint =>
+      'Приложение закроется. Отчёт появится в Crashlytics после следующего запуска.';
 }

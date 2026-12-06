@@ -1,20 +1,90 @@
-# Сборка и проверка приложения при каждом пуше:
-# анализ, форматирование, тесты, APK для Android и web-версия на GitHub Pages.
+# CI/CD (неделя 12): при каждом пуше —
+#   1) проверки: форматирование, анализ, тесты с покрытием (порог 40%);
+#   2) integration-тест сквозного сценария на Linux (виртуальный экран);
+#   3) сборка Android: APK и AAB (release, обфускация);
+#   4) сборка web-версии;
+#   5) на основной ветке — APK в Releases и web на GitHub Pages.
 name: Build
 
 on:
   push:
+  pull_request:
   workflow_dispatch:
 
 concurrency:
   group: build-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  FLUTTER_VERSION: 3.47.7
+
 jobs:
-  build:
+  checks:
+    name: Анализ и тесты
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Установка зависимостей
+        run: flutter pub get
+
+      - name: Проверка форматирования
+        run: dart format --output=none --set-exit-if-changed lib test dart_tasks integration_test test_driver tool
+
+      - name: Статический анализ
+        run: flutter analyze
+
+      - name: Unit- и widget-тесты с покрытием
+        run: flutter test --coverage
+
+      - name: Отчёт о покрытии (порог 40%)
+        run: dart run tool/coverage.dart --min 40
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage-lcov
+          path: coverage/lcov.info
+
+  integration:
+    name: Integration-тест (Linux)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Зависимости для Linux-сборки
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev xvfb
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - run: flutter pub get
+
+      - name: Регистрация → привычка → ✔ → серия
+        run: xvfb-run -a flutter test integration_test/app_flow_test.dart -d linux
+
+  android:
+    name: Сборка Android (APK + AAB)
+    needs: checks
     runs-on: ubuntu-latest
     permissions:
       contents: write # для публикации APK в Releases
+    # Неделя 14: ключ подписи из Settings → Secrets → Actions (необязательно).
+    env:
+      KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
 
@@ -26,40 +96,52 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
-          flutter-version: 3.47.7
+          flutter-version: ${{ env.FLUTTER_VERSION }}
           cache: true
 
-      - name: Установка зависимостей
-        run: flutter pub get
+      - run: flutter pub get
 
-      - name: Проверка форматирования
-        run: dart format --output=none --set-exit-if-changed lib test dart_tasks
-
-      - name: Статический анализ
-        run: flutter analyze
-
-      - name: Тесты
-        run: flutter test --coverage
-
-      - name: Сборка APK
+      # Если секреты заданы — подписываем своим ключом, иначе отладочным.
+      - name: Ключ подписи из секретов
+        if: env.KEYSTORE_BASE64 != ''
         run: |
-          flutter build apk --release
+          echo "$KEYSTORE_BASE64" | base64 --decode > android/app/upload-keystore.jks
+          {
+            echo "storeFile=upload-keystore.jks"
+            echo "storePassword=$KEYSTORE_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "keyPassword=$KEY_PASSWORD"
+          } > android/key.properties
+
+      - name: Сборка APK (release, обфускация)
+        run: |
+          flutter build apk --release --obfuscate --split-debug-info=build/symbols
           cp build/app/outputs/flutter-apk/app-release.apk habit-study-tracker.apk
 
-      - name: Сборка web-версии
-        run: flutter build web --release --base-href /${{ github.event.repository.name }}/
+      - name: Сборка AAB для Google Play
+        run: |
+          flutter build appbundle --release --obfuscate --split-debug-info=build/symbols
+          cp build/app/outputs/bundle/release/app-release.aab habit-study-tracker.aab
 
       - uses: actions/upload-artifact@v4
         with:
           name: habit-study-tracker-apk
           path: habit-study-tracker.apk
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-artifact@v4
         with:
-          path: build/web
+          name: habit-study-tracker-aab
+          path: habit-study-tracker.aab
+
+      # Символы нужны, чтобы расшифровать стек ошибки обфусцированной сборки
+      # (flutter symbolize / Crashlytics).
+      - uses: actions/upload-artifact@v4
+        with:
+          name: debug-symbols
+          path: build/symbols
 
       - name: Публикация APK в Releases
-        if: github.ref_name == github.event.repository.default_branch
+        if: github.event_name == 'push' && github.ref_name == github.event.repository.default_branch
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
@@ -67,17 +149,42 @@ jobs:
           target_commitish: ${{ github.sha }}
           prerelease: false
           make_latest: true
-          files: habit-study-tracker.apk
+          files: |
+            habit-study-tracker.apk
+            habit-study-tracker.aab
           body: |
             Автоматическая сборка из коммита ${{ github.sha }}.
             Скачай `habit-study-tracker.apk` на Android-телефон и установи
             (разреши установку из неизвестных источников).
+            `habit-study-tracker.aab` — пакет для загрузки в Google Play.
+
+  web:
+    name: Сборка web-версии
+    needs: checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - run: flutter pub get
+
+      - name: Сборка web
+        run: flutter build web --release --base-href /${{ github.event.repository.name }}/
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
 
   # Web-версия: https://<user>.github.io/<repo>/
   # Требуется один раз включить: Settings → Pages → Source: GitHub Actions.
   deploy-web:
-    needs: build
-    if: github.ref_name == github.event.repository.default_branch
+    needs: web
+    if: github.event_name == 'push' && github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     continue-on-error: true # не «краснеть», пока Pages не включены
     permissions:

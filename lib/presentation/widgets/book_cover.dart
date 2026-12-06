@@ -1,8 +1,9 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 import '../../domain/entities/book.dart';
 
-/// Обложка книги из сети с индикатором загрузки и заглушкой при ошибке.
+/// Обложка книги из сети (с кэшем) и заглушкой при загрузке или ошибке.
 class BookCover extends StatelessWidget {
   const BookCover({
     super.key,
@@ -37,20 +38,20 @@ class BookCover extends StatelessWidget {
       borderRadius: BorderRadius.circular(8),
       child: url == null
           ? placeholder
-          : Image.network(
-              url,
+          // Неделя 10: cached_network_image — обложка скачивается один раз
+          // и дальше берётся из кэша на диске (и в памяти), в том числе
+          // без интернета. Раньше Image.network грузил её при каждом показе.
+          : CachedNetworkImage(
+              imageUrl: url,
               width: width,
               height: height,
               fit: BoxFit.cover,
-              // Уменьшаем декодируемую картинку до размера на экране — экономия памяти.
-              cacheWidth: (width * MediaQuery.devicePixelRatioOf(context))
+              // Декодируем картинку под размер на экране — экономия памяти.
+              memCacheWidth: (width * MediaQuery.devicePixelRatioOf(context))
                   .round(),
-              // В браузере сервер обложек не разрешает чтение картинок
-              // с другого сайта (CORS) — тогда показываем обычный <img>.
-              webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
-              loadingBuilder: (context, child, progress) =>
-                  progress == null ? child : placeholder,
-              errorBuilder: (_, _, _) => placeholder,
+              fadeInDuration: const Duration(milliseconds: 200),
+              placeholder: (_, _) => placeholder,
+              errorWidget: (_, _, _) => placeholder,
             ),
     );
   }

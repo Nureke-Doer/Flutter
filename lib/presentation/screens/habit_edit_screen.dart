@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/number_utils.dart';
@@ -7,8 +8,11 @@ import '../../domain/entities/habit.dart';
 import '../../domain/entities/metric.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../blocs/categories/categories_cubit.dart';
+import '../blocs/habits/habits_bloc.dart';
 import '../blocs/metrics/metrics_cubit.dart';
+import '../blocs/places/places_cubit.dart';
 import '../providers/settings_notifier.dart';
+import '../router/app_router.dart';
 import '../widgets/habit_visuals.dart';
 import '../widgets/metric_visuals.dart';
 
@@ -16,7 +20,8 @@ import '../widgets/metric_visuals.dart';
 ///
 /// Это `StatefulWidget`: экран хранит состояние формы
 /// (тип, категорию, иконку, цвет, расписание) и перерисовывается через
-/// `setState`. При сохранении экран закрывается и возвращает готовую [Habit].
+/// `setState`. При сохранении отправляет `HabitSaved` в [HabitsBloc],
+/// закрывается и возвращает готовую [Habit].
 class HabitEditScreen extends StatefulWidget {
   const HabitEditScreen({super.key, this.initial, this.initialCategoryId});
 
@@ -38,6 +43,9 @@ class _HabitEditScreenState extends State<HabitEditScreen> {
   late final TextEditingController _targetController;
 
   late HabitKind _kind;
+
+  /// Автоотметка с датчиков (неделя 11).
+  late HabitAutoSource _autoSource;
   String? _categoryId;
   late HabitIcon _icon;
   late int _colorValue;
@@ -45,6 +53,9 @@ class _HabitEditScreenState extends State<HabitEditScreen> {
   late Set<int> _weekdays;
   late int _timesPerWeek;
   int? _reminderMinutes;
+
+  /// Место привычки (неделя 9).
+  String? _placeId;
   bool _daysError = false;
 
   /// Черновики связей «привычка → метрика» (только если геймификация включена).
@@ -64,6 +75,7 @@ class _HabitEditScreenState extends State<HabitEditScreen> {
       text: h?.target == null ? '' : formatInput(h!.target!),
     );
     _kind = h?.kind ?? HabitKind.positive;
+    _autoSource = h?.autoSource ?? HabitAutoSource.none;
     _categoryId = h?.categoryId ?? widget.initialCategoryId;
     _icon = h?.icon ?? HabitIcon.check;
     _colorValue = h?.colorValue ?? habitPalette.first;
@@ -76,6 +88,7 @@ class _HabitEditScreenState extends State<HabitEditScreen> {
         ? schedule.timesPerWeek
         : 3;
     _reminderMinutes = h?.reminderMinutes;
+    _placeId = h?.placeId;
 
     _gamification = context.read<SettingsNotifier>().gamificationEnabled;
     if (_gamification) {
@@ -118,6 +131,15 @@ class _HabitEditScreenState extends State<HabitEditScreen> {
     }
   }
 
+  /// Выбор места на карте: экран возвращает id места ('' — без места).
+  Future<void> _pickPlace() async {
+    final id = await context.pushNamed<String>(
+      AppRoutes.placePick,
+      queryParameters: {'selected': ?_placeId},
+    );
+    if (id != null) setState(() => _placeId = id.isEmpty ? null : id);
+  }
+
   double? _parseTarget() => parseNumber(_targetController.text);
 
   HabitSchedule get _schedule => switch (_scheduleType) {
@@ -135,6 +157,13 @@ class _HabitEditScreenState extends State<HabitEditScreen> {
     if (!formValid || _daysError) return;
 
     final numeric = _kind == HabitKind.numeric;
+    // Шагомер — только у числовой привычки, время экрана — только у отказа.
+    final autoSource = switch ((_kind, _autoSource)) {
+      (HabitKind.numeric, HabitAutoSource.steps) => HabitAutoSource.steps,
+      (HabitKind.quit, HabitAutoSource.screenTime) =>
+        HabitAutoSource.screenTime,
+      _ => HabitAutoSource.none,
+    };
     final unit = _unitController.text.trim();
     final base =
         widget.initial ??
@@ -151,9 +180,14 @@ class _HabitEditScreenState extends State<HabitEditScreen> {
       icon: _icon,
       colorValue: _colorValue,
       unit: () => numeric && unit.isNotEmpty ? unit : null,
-      target: () => numeric ? _parseTarget() : null,
+      // Цель — для числовой; для «меньше телефона» — лимит минут экрана.
+      target: () => numeric || autoSource == HabitAutoSource.screenTime
+          ? _parseTarget()
+          : null,
+      autoSource: autoSource,
       schedule: _schedule,
       reminderMinutes: () => _reminderMinutes,
+      placeId: () => _placeId,
     );
     if (_gamification) {
       // Связь необязательна: пустой список — привычка не влияет на метрики.
@@ -168,6 +202,9 @@ class _HabitEditScreenState extends State<HabitEditScreen> {
             ),
       ]);
     }
+    // Форма сохраняет сама: так сохранение работает и при открытии
+    // по прямой ссылке (/habit/:id/edit), когда ждать результат некому.
+    context.read<HabitsBloc>().add(HabitSaved(habit));
     Navigator.of(context).pop(habit);
   }
 
@@ -289,6 +326,50 @@ class _HabitEditScreenState extends State<HabitEditScreen> {
                         ),
                       ],
                     ),
+                    SwitchListTile(
+                      key: const Key('autoSteps'),
+                      contentPadding: EdgeInsets.zero,
+                      secondary: const Icon(Icons.directions_walk),
+                      title: Text(l10n.editAutoSteps),
+                      subtitle: Text(l10n.editAutoStepsHint),
+                      value: _autoSource == HabitAutoSource.steps,
+                      onChanged: (on) => setState(
+                        () => _autoSource = on
+                            ? HabitAutoSource.steps
+                            : HabitAutoSource.none,
+                      ),
+                    ),
+                  ],
+                  if (_kind == HabitKind.quit) ...[
+                    SwitchListTile(
+                      key: const Key('autoScreenTime'),
+                      contentPadding: EdgeInsets.zero,
+                      secondary: const Icon(Icons.phonelink_erase_outlined),
+                      title: Text(l10n.editAutoScreenTime),
+                      subtitle: Text(l10n.editAutoScreenTimeHint),
+                      value: _autoSource == HabitAutoSource.screenTime,
+                      onChanged: (on) => setState(
+                        () => _autoSource = on
+                            ? HabitAutoSource.screenTime
+                            : HabitAutoSource.none,
+                      ),
+                    ),
+                    if (_autoSource == HabitAutoSource.screenTime)
+                      TextFormField(
+                        key: const Key('screenLimitField'),
+                        controller: _targetController,
+                        keyboardType: TextInputType.number,
+                        decoration: InputDecoration(
+                          labelText: l10n.editScreenLimit,
+                          suffixText: l10n.minutesUnit,
+                        ),
+                        validator: (v) {
+                          final t = _parseTarget();
+                          return t == null || t <= 0
+                              ? l10n.editTargetError
+                              : null;
+                        },
+                      ),
                   ],
                   _Label(l10n.editSchedule),
                   SegmentedButton<ScheduleType>(
@@ -414,6 +495,22 @@ class _HabitEditScreenState extends State<HabitEditScreen> {
                             : setState(() => _reminderMinutes = null),
                       ),
                       onTap: _pickReminder,
+                    ),
+                  ),
+                  const SizedBox(height: Gaps.s),
+                  Card(
+                    child: ListTile(
+                      key: const Key('placeField'),
+                      leading: const Icon(Icons.place_outlined),
+                      title: Text(l10n.editPlace),
+                      subtitle: Text(
+                        context.select(
+                              (PlacesCubit c) => c.byId(_placeId)?.name,
+                            ) ??
+                            l10n.placeNotSelected,
+                      ),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: _pickPlace,
                     ),
                   ),
                   if (_gamification) ...[

@@ -1,19 +1,28 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:habit_study_tracker/core/error/failures.dart';
 import 'package:habit_study_tracker/domain/entities/app_settings.dart';
 import 'package:habit_study_tracker/domain/entities/app_user.dart';
 import 'package:habit_study_tracker/domain/entities/book.dart';
 import 'package:habit_study_tracker/domain/entities/category.dart';
+import 'package:habit_study_tracker/domain/entities/device_info.dart';
+import 'package:habit_study_tracker/domain/entities/habit_photo.dart';
+import 'package:habit_study_tracker/domain/entities/location_result.dart';
 import 'package:habit_study_tracker/domain/entities/metric.dart';
+import 'package:habit_study_tracker/domain/entities/place.dart';
 import 'package:habit_study_tracker/domain/entities/quote.dart';
 import 'package:habit_study_tracker/domain/entities/study_goal.dart';
 import 'package:habit_study_tracker/domain/repositories/auth_repository.dart';
 import 'package:habit_study_tracker/domain/repositories/category_repository.dart';
+import 'package:habit_study_tracker/domain/repositories/device_repository.dart';
 import 'package:habit_study_tracker/domain/repositories/favorites_repository.dart';
 import 'package:habit_study_tracker/domain/repositories/goal_repository.dart';
+import 'package:habit_study_tracker/domain/repositories/location_repository.dart';
 import 'package:habit_study_tracker/domain/repositories/materials_repository.dart';
 import 'package:habit_study_tracker/domain/repositories/metric_repository.dart';
+import 'package:habit_study_tracker/domain/repositories/photo_repository.dart';
+import 'package:habit_study_tracker/domain/repositories/place_repository.dart';
 import 'package:habit_study_tracker/domain/repositories/settings_repository.dart';
 
 /// Создаёт тестовую книгу.
@@ -298,4 +307,219 @@ class FakeMetricRepository implements MetricRepository {
     _rules = [..._rules.where((r) => r.habitId != habitId), ...rules];
     _rulesController.add(List.of(_rules));
   }
+}
+
+/// Места в памяти.
+class FakePlaceRepository implements PlaceRepository {
+  FakePlaceRepository([List<Place> initial = const []])
+    : _items = List.of(initial);
+
+  List<Place> _items;
+  final _controller = StreamController<List<Place>>.broadcast();
+
+  @override
+  Stream<List<Place>> watchPlaces() async* {
+    yield List.of(_items);
+    yield* _controller.stream;
+  }
+
+  @override
+  Future<void> savePlace(Place place) async {
+    _items = [..._items.where((p) => p.id != place.id), place];
+    _controller.add(List.of(_items));
+  }
+
+  @override
+  Future<void> deletePlace(String id) async {
+    _items = _items.where((p) => p.id != id).toList();
+    _controller.add(List.of(_items));
+  }
+}
+
+/// Геопозиция для тестов: возвращает заданный результат.
+class FakeLocationRepository implements LocationRepository {
+  FakeLocationRepository([this.result = const LocationPermissionDenied()]);
+
+  LocationResult result;
+  final requests = <bool>[];
+  int settingsOpened = 0;
+  int locationSettingsOpened = 0;
+
+  @override
+  Future<LocationResult> currentPosition({bool request = true}) async {
+    requests.add(request);
+    return result;
+  }
+
+  @override
+  Future<void> openAppSettings() async => settingsOpened++;
+
+  @override
+  Future<void> openLocationSettings() async => locationSettingsOpened++;
+}
+
+/// Фотодневник в памяти.
+class FakePhotoRepository implements PhotoRepository {
+  final _items = <HabitPhoto>[];
+  final _controller = StreamController<void>.broadcast();
+  var _n = 0;
+
+  List<HabitPhoto> _of(String habitId) =>
+      _items.where((p) => p.habitId == habitId).toList();
+
+  @override
+  Stream<List<HabitPhoto>> watchPhotos(String habitId) async* {
+    yield _of(habitId);
+    yield* _controller.stream.map((_) => _of(habitId));
+  }
+
+  @override
+  Future<HabitPhoto> addPhoto(
+    String habitId,
+    DateTime date,
+    Uint8List bytes,
+  ) async {
+    final photo = HabitPhoto(
+      id: 'p${_n++}',
+      habitId: habitId,
+      date: date,
+      bytes: bytes,
+      createdAt: DateTime(2026),
+    );
+    _items.insert(0, photo);
+    _controller.add(null);
+    return photo;
+  }
+
+  @override
+  Future<void> deletePhoto(String id) async {
+    _items.removeWhere((p) => p.id == id);
+    _controller.add(null);
+  }
+}
+
+/// «Камера»: возвращает заранее заданную картинку (1×1 PNG).
+class FakePhotoPicker implements PhotoPicker {
+  FakePhotoPicker([Uint8List? bytes]) : bytes = bytes ?? transparentPng;
+
+  Uint8List? bytes;
+  final calls = <bool>[];
+
+  static final transparentPng = Uint8List.fromList(const [
+    0x89,
+    0x50,
+    0x4E,
+    0x47,
+    0x0D,
+    0x0A,
+    0x1A,
+    0x0A,
+    0x00,
+    0x00,
+    0x00,
+    0x0D,
+    0x49,
+    0x48,
+    0x44,
+    0x52,
+    0x00,
+    0x00,
+    0x00,
+    0x01,
+    0x00,
+    0x00,
+    0x00,
+    0x01,
+    0x08,
+    0x06,
+    0x00,
+    0x00,
+    0x00,
+    0x1F,
+    0x15,
+    0xC4,
+    0x89,
+    0x00,
+    0x00,
+    0x00,
+    0x0D,
+    0x49,
+    0x44,
+    0x41,
+    0x54,
+    0x78,
+    0x9C,
+    0x63,
+    0x60,
+    0x00,
+    0x02,
+    0x00,
+    0x00,
+    0x05,
+    0x00,
+    0x01,
+    0xE9,
+    0xFA,
+    0xDC,
+    0xD8,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x49,
+    0x45,
+    0x4E,
+    0x44,
+    0xAE,
+    0x42,
+    0x60,
+    0x82,
+  ]);
+
+  @override
+  Future<Uint8List?> pick({required bool fromCamera}) async {
+    calls.add(fromCamera);
+    return bytes;
+  }
+}
+
+/// Устройство для тестов.
+class FakeDeviceRepository implements DeviceRepository {
+  FakeDeviceRepository({
+    this.isSupported = true,
+    this.battery = 87,
+    this.screenTime = const ScreenTimeMinutes(135),
+    this.stepsGranted = true,
+  });
+
+  @override
+  final bool isSupported;
+  int? battery;
+  ScreenTimeResult screenTime;
+  bool stepsGranted;
+  int usageSettingsOpened = 0;
+  final steps = StreamController<int>.broadcast();
+
+  @override
+  Future<int?> batteryLevel() async => battery;
+
+  @override
+  Future<DeviceInfo?> deviceInfo() async => const DeviceInfo(
+    manufacturer: 'Google',
+    model: 'Pixel 8',
+    androidVersion: '16',
+    sdkInt: 36,
+  );
+
+  @override
+  Future<ScreenTimeResult> screenTimeToday() async => screenTime;
+
+  @override
+  Future<void> openUsageAccessSettings() async => usageSettingsOpened++;
+
+  @override
+  Future<bool> requestStepsPermission() async => stepsGranted;
+
+  @override
+  Stream<int> stepCounter() => steps.stream;
 }

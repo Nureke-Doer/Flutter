@@ -16,6 +16,18 @@ enum HabitKind {
   numeric,
 }
 
+/// Автоматическая отметка с датчиков телефона (неделя 11).
+enum HabitAutoSource {
+  none,
+
+  /// Числовая привычка «Шаги»: значение за день — показание шагомера.
+  steps,
+
+  /// Отказ «меньше телефона»: время экрана больше лимита ([Habit.target]
+  /// в минутах) — день отмечается ✘.
+  screenTime,
+}
+
 /// Набор иконок, которые можно выбрать для привычки.
 /// Модель не зависит от Flutter, поэтому храним только ключ,
 /// а саму `IconData` подбираем в слое UI (см. `widgets/habit_visuals.dart`).
@@ -64,6 +76,7 @@ class Habit extends Equatable {
     this.reminderMinutes,
     this.archived = false,
     this.placeId,
+    this.autoSource = HabitAutoSource.none,
   });
 
   final String id;
@@ -95,6 +108,9 @@ class Habit extends Equatable {
   /// Место, к которому привязана привычка (неделя 9).
   final String? placeId;
 
+  /// Автоматическая отметка с датчиков (шагомер, время экрана).
+  final HabitAutoSource autoSource;
+
   final DateTime createdAt;
 
   bool get isNumeric => kind == HabitKind.numeric;
@@ -114,6 +130,7 @@ class Habit extends Equatable {
     int? Function()? reminderMinutes,
     bool? archived,
     String? Function()? placeId,
+    HabitAutoSource? autoSource,
   }) {
     // Для nullable-полей используется функция: так можно отличить
     // «не менять» (параметр не передан) от «сбросить в null» (() => null).
@@ -134,6 +151,7 @@ class Habit extends Equatable {
           : this.reminderMinutes,
       archived: archived ?? this.archived,
       placeId: placeId != null ? placeId() : this.placeId,
+      autoSource: autoSource ?? this.autoSource,
     );
   }
 
@@ -152,6 +170,7 @@ class Habit extends Equatable {
     reminderMinutes,
     archived,
     placeId,
+    autoSource,
     createdAt,
   ];
 }

@@ -64,12 +64,28 @@ class LocalCollection {
 
   Stream<SyncRecord> get localChanges => _localChanges.stream;
 
+  /// Кэш разобранных записей: id → (исходная строка, запись).
+  ///
+  /// Неделя 10: раньше при каждом изменении весь JSON коллекции (тысячи
+  /// отметок) разбирался заново. Hive держит строки в памяти и отдаёт тот же
+  /// объект `String`, пока запись не изменилась, поэтому по `identical`
+  /// дёшево понять, что запись прежняя, и взять уже разобранную.
+  final _parsed = <String, (String, SyncRecord?)>{};
+
+  SyncRecord? _parse(String id, String raw) {
+    final cached = _parsed[id];
+    if (cached != null && identical(cached.$1, raw)) return cached.$2;
+    final record = SyncRecord.tryParse(id, raw);
+    _parsed[id] = (raw, record);
+    return record;
+  }
+
   /// Все записи, включая удалённые («надгробия»).
   Iterable<SyncRecord> records() sync* {
     for (final key in _box.keys) {
       final raw = _box.get(key);
       if (raw == null) continue;
-      final record = SyncRecord.tryParse(key as String, raw);
+      final record = _parse(key as String, raw);
       if (record != null) yield record;
     }
   }
@@ -83,14 +99,36 @@ class LocalCollection {
   Map<String, dynamic>? read(String id) {
     final raw = _box.get(id);
     if (raw == null) return null;
-    final record = SyncRecord.tryParse(id, raw);
+    final record = _parse(id, raw);
     return record == null || record.deleted ? null : record.data;
   }
 
   /// Сразу отдаёт текущие данные, затем — новые после каждого изменения.
-  Stream<List<Map<String, dynamic>>> watch() async* {
-    yield readAll();
-    yield* _box.watch().map((_) => readAll());
+  ///
+  /// - Подписка на коробку оформляется ДО выдачи первого значения, иначе
+  ///   изменение, сделанное сразу после подписки, терялось бы (гонка,
+  ///   найденная на неделе 10 при замерах).
+  /// - Несколько изменений подряд (например, `putAll` на сотни записей)
+  ///   склеиваются в одно событие: список пересобирается один раз.
+  Stream<List<Map<String, dynamic>>> watch() {
+    late final StreamController<List<Map<String, dynamic>>> controller;
+    StreamSubscription<BoxEvent>? subscription;
+    var scheduled = false;
+    controller = StreamController(
+      onListen: () {
+        subscription = _box.watch().listen((_) {
+          if (scheduled) return;
+          scheduled = true;
+          scheduleMicrotask(() {
+            scheduled = false;
+            if (!controller.isClosed) controller.add(readAll());
+          });
+        });
+        controller.add(readAll());
+      },
+      onCancel: () => subscription?.cancel(),
+    );
+    return controller.stream;
   }
 
   Future<void> put(String id, Map<String, dynamic> data) =>

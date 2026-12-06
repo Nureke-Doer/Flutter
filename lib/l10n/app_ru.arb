@@ -422,5 +422,139 @@
   "pushToken": "Токен устройства (FCM)",
   "pushTokenMissing": "Ещё не получен",
   "copy": "Копировать",
-  "copied": "Скопировано"
+  "copied": "Скопировано",
+  "distanceMeters": "{count} м",
+  "@distanceMeters": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "distanceKm": "{km} км",
+  "@distanceKm": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "editPlace": "Место",
+  "locationAllow": "Разрешить",
+  "locationDenied": "Нет доступа к геопозиции. Карта работает, но без вашего местоположения.",
+  "locationDeniedForever": "Доступ к геопозиции запрещён. Включите его в настройках приложения.",
+  "locationEnable": "Включить",
+  "locationFailed": "Не удалось определить местоположение",
+  "locationOpenSettings": "Настройки",
+  "locationServiceDisabled": "Геолокация на телефоне выключена",
+  "myLocation": "Моё местоположение",
+  "nearbyTitle": "Вы рядом: {place}",
+  "@nearbyTitle": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "nearbyHabits": "Не забудьте: {habits}",
+  "@nearbyHabits": {
+    "placeholders": {
+      "habits": {
+        "type": "String"
+      }
+    }
+  },
+  "placeDeleteBody": "Привычки останутся, но без привязки к месту.",
+  "placeDistanceFromYou": "{distance} от вас",
+  "@placeDistanceFromYou": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "placeEdit": "Изменить место",
+  "placeHabits": "Привычки в этом месте",
+  "placeKindGym": "Спортзал",
+  "placeKindLibrary": "Библиотека",
+  "placeKindStudy": "Учёба",
+  "placeKindPark": "Парк",
+  "placeKindHome": "Дом",
+  "placeKindOther": "Другое",
+  "placeNameHint": "Например: Спортзал у дома",
+  "placeNew": "Новое место",
+  "placeNoHabits": "Пока ни одна привычка не привязана. Выберите это место в настройках привычки.",
+  "placeNone": "Без места",
+  "placeNotSelected": "Не выбрано",
+  "placePickTitle": "Выберите место",
+  "placeRadius": "Радиус {meters} м",
+  "@placeRadius": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "placesEmpty": "Мест пока нет",
+  "placesHint": "Долгое нажатие на карте — добавить место",
+  "placesTitle": "Места на карте",
+  "historyTitle": "История: {title}",
+  "@historyTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "historyEmpty": "Отметок пока нет",
+  "historyAll": "Вся история отметок",
+  "deviceTitle": "Устройство и датчики",
+  "deviceAndroidOnly": "Доступно на Android-телефоне",
+  "deviceBattery": "Заряд батареи",
+  "deviceModel": "Устройство",
+  "deviceSteps": "Шаги сегодня",
+  "deviceStepsHint": "Числовые привычки с включённым «Шагомером» заполняются автоматически.",
+  "deviceStepsEnable": "Включить шагомер",
+  "deviceStepsDenied": "Нет датчика шагов или разрешения «Физическая активность»",
+  "deviceScreenTime": "Время экрана сегодня",
+  "deviceScreenTimeValue": "{hours} ч {minutes} мин",
+  "@deviceScreenTimeValue": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "deviceScreenTimeNoAccess": "Нужен доступ «Статистика использования»",
+  "deviceChannelHint": "Заряд, модель, время экрана и шагомер приходят из собственного Platform Channel на Kotlin (MethodChannel и EventChannel).",
+  "editAutoSteps": "Шагомер",
+  "editAutoStepsHint": "Значение за день — шаги с датчика телефона",
+  "editAutoScreenTime": "По времени экрана",
+  "editAutoScreenTimeHint": "Больше лимита за день — автоматически ✘",
+  "editScreenLimit": "Лимит времени экрана в день",
+  "minutesUnit": "мин",
+  "photoAdd": "Добавить фото",
+  "photoAdded": "Фото сохранено в фотодневник",
+  "photoCamera": "Сделать фото",
+  "photoGallery": "Выбрать из галереи",
+  "photoDiary": "Фотодневник",
+  "photoDiaryTitle": "Фотодневник: {title}",
+  "@photoDiaryTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "photoEmpty": "Фото пока нет",
+  "photoEmptyHint": "Подтвердите выполнение фото — оно появится здесь",
+  "photoProof": "Фото-подтверждение",
+  "crashTestReport": "Отправить тестовый отчёт Crashlytics",
+  "crashTestReportHint": "Нефатальная ошибка — приложение продолжит работу",
+  "crashSent": "Отчёт отправлен — проверьте консоль Firebase",
+  "crashTestCrash": "Тестовый сбой",
+  "crashTestCrashHint": "Приложение закроется. Отчёт появится в Crashlytics после следующего запуска."
 }

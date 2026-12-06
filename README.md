@@ -4,6 +4,11 @@
 привычек и учебных целей: серии (streaks), статистика, напоминания.
 
 > Тема №3 курса «Разработка мобильных приложений на Flutter».
+> Выполнены все недели плана (1–16) — таблица в конце README.
+
+**Для защиты:** [шпаргалка по коду и архитектуре](docs/defense_guide.md) ·
+[план демонстрации / видео](docs/presentation_plan.md) ·
+[публикация](docs/release_guide.md) · [оптимизация](docs/week10_performance.md)
 
 ## Как посмотреть приложение
 
@@ -44,38 +49,48 @@
 | **Habitica** | Геймификация, сообщество | Перегружен интерфейс, сложен для новичка |
 | **Forest** | Фокус на учёбе (таймер) | Нет привычек и серий по дням, платный |
 
-**Отличие нашего приложения:** объединяет привычки и учебные цели в одном
-месте и сразу подсказывает учебные материалы по теме цели.
+**Отличие нашего приложения:** гибкие **пользовательские метрики**
+(геймификация по желанию: свои метрики с наградами и штрафами вместо
+фиксированных очков Habitica), **учебные цели с автоматическим прогрессом**
+по привычкам и учебные материалы по теме цели — всё в одном месте.
 
 ### Список экранов
 
-1. **Сегодня (Home)** — список привычек и целей на сегодня, отметка выполнения,
-   прогресс дня, мотивационная цитата.
-2. **Детали цели** — серия, лучшая серия, календарь выполнений за месяц.
-3. **Создание / редактирование цели** — название, тип (привычка / учёба),
-   иконка, цвет, дни недели, время напоминания.
-4. **Статистика** — процент выполнения за неделю, график по дням,
-   лидеры по сериям.
-5. **Учебные материалы** — поиск книг через Open Library API,
-   сохранение в «избранное».
-6. **Карточка книги** — обложка, авторы, год, темы.
-7. **Настройки** — тема (светлая / тёмная / системная), язык, уведомления.
-8. **Вход / регистрация** — Firebase Authentication (неделя 8).
-9. **Карта** — места для учёбы рядом (библиотеки, коворкинги) (неделя 9).
+| № | Экран | Что на нём |
+|---|---|---|
+| 1 | **Вход / регистрация** | email + пароль, Google, гостевой режим |
+| 2 | **Сегодня** | привычки по категориям, отметка ✔ / ✘ / 0 / число, прогресс дня, цитата, метрики, «вы рядом» |
+| 3 | **Привычки** | все привычки по категориям, архив; на планшете — список + детали |
+| 4 | **Категории** | создать, переименовать, перетащить, удалить |
+| 5 | **Детали привычки** | серии, статистика, календарь, тепловая карта, по месяцам, место, фото |
+| 6 | **Создание / редактирование привычки** | тип, единица и цель, расписание, категория, место, напоминание, датчики, влияние на метрики |
+| 7 | **История отметок** | бесконечная прокрутка (пагинация) |
+| 8 | **Фотодневник** | фото-подтверждения, просмотр с масштабированием |
+| 9 | **Статистика** | процент за неделю, график по дням, лидеры по сериям |
+| 10 | **Учебные цели**, детали, создание | дедлайн, прогресс, привязанные привычки, книга |
+| 11 | **Учебные материалы**, карточка книги | поиск Open Library, сохранённые |
+| 12 | **Места на карте** | Google Maps / OpenStreetMap, геопозиция, выбор места |
+| 13 | **Метрики**, метрика, создание | геймификация: график, история по дням |
+| 14 | **Профиль**, **Настройки** | аккаунт, синхронизация, тема, язык, уведомления, геймификация, Crashlytics |
+| 15 | **Устройство и датчики** | заряд, модель, время экрана, шагомер (свой Platform Channel) |
 
 ### MVP (минимально жизнеспособный продукт)
 
-- [x] CRUD привычек и учебных целей
-- [x] Отметка выполнения за день, подсчёт текущей и лучшей серии
-- [x] Статистика за 7 дней
+- [x] Привычки трёх типов, категории, расписание, архив
+- [x] Отметка дня ✔ / ✘ / 0 / число; текущая и лучшая серия
+- [x] Статистика, тепловая карта, итоги по месяцам, история
+- [x] Учебные цели с дедлайном и автоматическим прогрессом
 - [x] Поиск учебных материалов через REST API
-- [x] Светлая / тёмная тема, хранение настроек
-- [x] Офлайн-работа (локальная БД)
-- [ ] Напоминания (push / локальные уведомления) — недели 8, 11
+- [x] Светлая / тёмная тема, ru / en, хранение настроек
+- [x] Офлайн-работа (Hive) и синхронизация (Firestore)
+- [x] Напоминания (локальные) и push (FCM)
+- [x] Места на карте, камера, шагомер, время экрана
+- [x] Геймификация (скрыта по умолчанию)
 
 ## 2. Как запустить
 
-**Требования:** Flutter 3.32+ (Dart 3.8+), Android Studio или VS Code, эмулятор Android или телефон.
+**Требования:** Flutter 3.44+ (в CI — 3.47.7), Android Studio или VS Code,
+Chrome, эмулятор Android или телефон.
 
 ```bash
 git clone https://github.com/Nureke-Doer/Flutter.git
@@ -83,15 +98,21 @@ cd Flutter
 flutter doctor        # проверка окружения — не должно быть ошибок
 flutter pub get       # установка зависимостей
 flutter run           # запуск на эмуляторе / устройстве
+flutter run -d chrome # или в браузере
 ```
+
+Без настройки работает всё, кроме входа по email/Google, push и Crashlytics
+(нужен свой проект Firebase — неделя 8) и Google Maps (без ключа показывается
+OpenStreetMap — неделя 9).
 
 Проверки качества:
 
 ```bash
 flutter analyze                 # статический анализ — No issues found
-flutter test                    # все тесты (93 шт.)
-flutter test --coverage         # отчёт о покрытии в coverage/lcov.info (~87%)
-dart format .                   # форматирование кода
+flutter test                    # unit- и widget-тесты (240+)
+flutter test --coverage && dart run tool/coverage.dart   # покрытие по слоям (~83%)
+flutter test integration_test/app_flow_test.dart         # integration (на устройстве)
+dart format lib test            # форматирование кода
 ```
 
 Кодогенерация (нужна только при изменении моделей или текстов):
@@ -113,7 +134,14 @@ flutter gen-l10n                                           # тексты из l
 | Локальное хранение | `shared_preferences`, `hive_ce` |
 | Сравнение объектов | `equatable` |
 | Локализация | `flutter_localizations`, `intl` (ru / en) |
-| Тесты | `flutter_test`, `bloc_test`, `mocktail` |
+| Навигация | `go_router` |
+| Firebase | `firebase_core`, `firebase_auth`, `cloud_firestore`, `firebase_messaging`, `firebase_crashlytics` |
+| Уведомления | `flutter_local_notifications`, `timezone`, `flutter_timezone` |
+| Карты, геопозиция | `google_maps_flutter`, `flutter_map` + `latlong2` (OpenStreetMap), `geolocator` |
+| Картинки | `cached_network_image`, `image_picker` |
+| Нативное | собственный `MethodChannel` / `EventChannel` на Kotlin |
+| Иконка, заставка | `flutter_launcher_icons`, `flutter_native_splash` |
+| Тесты | `flutter_test`, `bloc_test`, `mocktail`, `integration_test`, `flutter_driver` |
 
 ## 3. Задачи на Dart (неделя 1)
 
@@ -608,7 +636,222 @@ Hive ◀──applyRemote (если новее)── Firestore snapshots (др�
 реальная доставка push — нужен настоящий проект Firebase и устройство
 (шаги выше).
 
-## 13. План по неделям
+## 13. Неделя 9 — карты и геолокация
+
+**Идея по теме:** привычку можно привязать к месту (спортзал, библиотека,
+место для учёбы). На карте видно места, их радиус и привычки, а на
+«Сегодня» появляется подсказка «Вы рядом: Спортзал — не забудьте
+Тренировку».
+
+| Что | Где |
+|---|---|
+| Сущности `Place`, `GeoPoint` (расстояние по формуле гаверсинусов), `LocationResult` (sealed: найдено / отказ / отказ навсегда / геолокация выключена / ошибка) | `lib/domain/entities/` |
+| `findNearbyPlaces` — места в радиусе с невыполненными привычками | `lib/domain/services/nearby_places.dart` |
+| `GeolocatorLocationRepository` — служба → разрешение → координаты (таймаут 15 с) | `lib/data/services/` |
+| `HivePlaceRepository` (+ синхронизация `places` с Firestore) | `lib/data/repositories/` |
+| `PlacesCubit`, `LocationCubit` (тихая проверка при запуске без диалога) | `lib/presentation/blocs/` |
+| Экран карты: маркеры, информационные окна, круги радиуса, долгое нажатие — новое место, «Моё местоположение», режим выбора места для привычки | `lib/presentation/screens/places_map_screen.dart` |
+| `HabitMap` — один виджет, внутри Google Maps или OpenStreetMap | `lib/presentation/widgets/map/` |
+
+**Маршруты:** `/profile/places?focus=<id>` (вкладка «Профиль → Места на карте»)
+и `/places/pick?selected=<id>` — выбор места из настроек привычки (экран
+возвращает id через `pop`).
+
+### Отказ в разрешении (обязательный пункт)
+
+| Ситуация | Что видит пользователь |
+|---|---|
+| Отказ | Плашка «Нет доступа к геопозиции» + кнопка **Разрешить** (диалог ещё раз) |
+| Отказ навсегда | Плашка + кнопка **Настройки** (`Geolocator.openAppSettings`) |
+| Геолокация выключена | Плашка + кнопка **Включить** (`openLocationSettings`) |
+| Таймаут / нет сигнала | Плашка + **Повторить** |
+
+Карта и места работают в любом случае, просто без синего маркера «я».
+Все варианты покрыты тестами (`test/presentation/location_cubit_test.dart`,
+`test/presentation/places_test.dart`).
+
+### Google Maps и ключ
+
+- **С ключом** — Google Maps (`google_maps_flutter`):
+  ```bash
+  # android/local.properties (файл не попадает в git):
+  MAPS_API_KEY=ваш_ключ
+  # запуск:
+  flutter run --dart-define=MAPS_API_KEY=ваш_ключ
+  ```
+  Ключ создаётся в Google Cloud Console → APIs & Services → Credentials;
+  включить «Maps SDK for Android» (и «Maps JavaScript API» для браузера).
+  В браузере скрипт Google Maps подключается из кода
+  (`lib/core/maps/google_maps_loader_web.dart`), поэтому ключ не лежит
+  в `web/index.html`.
+- **Без ключа** — карта OpenStreetMap (`flutter_map`) с теми же маркерами,
+  окнами и радиусами. Поэтому приложение запускается и показывается
+  в браузере без настройки.
+
+Выбор — в `MapsConfig.backend` (`lib/core/maps/maps_config.dart`); экраны
+об этом не знают (тот же приём, что Repository, только для UI).
+
+## 14. Неделя 10 — оптимизация производительности
+
+Подробно, с замерами и инструкцией для DevTools: [`docs/week10_performance.md`](docs/week10_performance.md).
+
+| Замер | До | После |
+|---|---|---|
+| Чтение 5000 отметок из Hive | ~12 мс | **~2 мс** |
+| Отметка ✔ → новый список у подписчика | ~10 мс | **~2 мс** |
+| Перестроенных карточек при отметке одной привычки из 20 | 13 | **1** |
+
+- **Кэш разобранного JSON** в `LocalCollection` и склейка событий `putAll`;
+  попутно исправлена гонка в `watch()`.
+- **Точечные подписки**: каждая карточка «Сегодня» слушает только свою
+  привычку (`context.select`), экран — только статус (`BlocSelector`).
+- **`ListView.builder`** на всех длинных списках.
+- **Пагинация**: «Детали привычки → Вся история отметок» — бесконечная
+  прокрутка по 20 записей (`HistoryCubit`, курсор — дата).
+- **`cached_network_image`** для обложек книг + `memCacheWidth`.
+- **`RepaintBoundary`** для графиков, **`const`** — правило линтера.
+- Замер кадров на устройстве: `integration_test/scroll_performance_test.dart`
+  + `test_driver/perf_driver.dart` (`flutter drive --profile …`).
+
+## 15. Неделя 11 — камера, датчики и свой Platform Channel (Kotlin)
+
+### Собственный Platform Channel
+
+Нативный код: [`MainActivity.kt`](android/app/src/main/kotlin/kz/almau/habit_study_tracker/MainActivity.kt),
+Dart-сторона: `lib/data/services/platform_device_repository.dart`.
+
+| Канал | Метод / событие | Что делает (Android API) |
+|---|---|---|
+| `MethodChannel` `…/device` | `getBatteryLevel` | заряд, % (`BatteryManager`) |
+| | `getDeviceInfo` | производитель, модель, версия Android (`Build`) |
+| | `getScreenTimeMinutes` | время экрана за сегодня (`UsageStatsManager`); без доступа — ошибка `NO_PERMISSION` |
+| | `hasUsageAccess`, `openUsageAccessSettings` | проверить / открыть экран выдачи доступа «Статистика использования» |
+| | `hasStepSensor` | есть ли датчик шагов |
+| `EventChannel` `…/steps` | поток событий | показания шагомера `Sensor.TYPE_STEP_COUNTER` |
+
+- **MethodChannel** — запрос → ответ (`invokeMethod`), **EventChannel** — поток
+  событий (`receiveBroadcastStream`): подписка на датчик живёт, пока Dart слушает.
+- Ошибки платформы (`PlatformException`) и отсутствие нативной части
+  (`MissingPluginException`: браузер, iOS) превращаются в «недоступно» —
+  приложение не падает.
+- Тесты каналов без телефона: нативная сторона подменяется
+  `setMockMethodCallHandler` / `setMockStreamHandler`
+  (`test/data/platform_device_repository_test.dart`).
+
+### Датчики
+
+- **Шагомер:** «Профиль → Устройство и датчики → Включить шагомер»
+  (разрешение «Физическая активность»). Числовая привычка с переключателем
+  «Шагомер» заполняется автоматически. Шаги за день = показание − показание
+  утром; перезагрузка телефона учитывается (`updateStepDay`, 6 тестов).
+- **Время экрана:** отказ «Меньше телефона» с переключателем «По времени
+  экрана» и лимитом в минутах — если за день больше лимита, день
+  автоматически отмечается ✘.
+
+### Камера: фото-подтверждение и фотодневник
+
+- «Детали привычки → Фото-подтверждение»: камера или галерея (`image_picker`,
+  фото сжимается до 1280 px / качество 70) → фото сохраняется за сегодня,
+  привычка отмечается ✔.
+- «Фотодневник»: сетка миниатюр (`GridView.builder`, миниатюры декодируются
+  в маленьком размере), просмотр на весь экран с масштабированием
+  (`InteractiveViewer`), удаление.
+- Фото хранятся только на устройстве (Hive, base64) и не синхронизируются.
+
+**Проверить на телефоне:** камера, шагомер, время экрана и заряд работают
+только на реальном Android-устройстве (в эмуляторе нет датчика шагов).
+В браузере экран «Устройство» честно пишет «Доступно на Android-телефоне».
+
+## 16. Неделя 12 — CI/CD (GitHub Actions)
+
+Файл: [`.github/workflows/build.yml`](.github/workflows/build.yml). Запускается
+на каждый пуш и pull request.
+
+```mermaid
+flowchart LR
+    push[push / PR] --> checks[Анализ и тесты<br/>format · analyze · test --coverage<br/>порог покрытия 40%]
+    push --> integration[Integration-тест<br/>Linux + xvfb]
+    checks --> android[Android<br/>APK + AAB, --obfuscate]
+    checks --> web[Web<br/>flutter build web]
+    android -->|main| release[Releases: APK, AAB]
+    web -->|main| pages[GitHub Pages]
+```
+
+| Job | Шаги |
+|---|---|
+| **Анализ и тесты** | `flutter pub get` → `dart format --set-exit-if-changed` → `flutter analyze` → `flutter test --coverage` → `dart run tool/coverage.dart --min 40` (таблица покрытия на странице запуска, `lcov.info` — артефакт) |
+| **Integration-тест** | сборка Linux-версии и запуск сквозного сценария под виртуальным экраном (`xvfb-run`) |
+| **Android** | `flutter build apk` и `flutter build appbundle` (release, `--obfuscate --split-debug-info`) → артефакты APK, AAB и символы отладки |
+| **Web** | `flutter build web` → артефакт для Pages |
+| **Публикация** (только основная ветка) | APK и AAB в Releases, web на GitHub Pages |
+
+Сборки ждут прохождения проверок (`needs: checks`): APK не собирается из
+кода, который не прошёл анализ или тесты. `concurrency` отменяет устаревший
+запуск при новом пуше в ту же ветку.
+
+**Скачать сборку:** вкладка **Actions** → нужный запуск → внизу **Artifacts**
+(`habit-study-tracker-apk`, `habit-study-tracker-aab`, `coverage-lcov`).
+
+## 17. Неделя 13 — тестирование
+
+```bash
+flutter test --coverage              # unit + widget (240+ тестов)
+dart run tool/coverage.dart --min 40 # сводка покрытия по слоям
+xvfb-run -a flutter test integration_test/app_flow_test.dart -d linux  # как в CI
+flutter test integration_test/app_flow_test.dart                       # на телефоне
+```
+
+| Вид | Что проверяется | Где |
+|---|---|---|
+| **Unit** | серии (✘ обрывает, 0 и пусто не влияют), числовые привычки, статистика, цели, метрики в обоих режимах и лимиты, пересчёт после смены весов, расписание, расстояния, шагомер, напоминания, разбор чисел | `test/domain`, `test/core` |
+| **Репозитории и хранилище** | Hive (перезапуск, повреждённые записи, миграция), синхронизация с «облаком» в памяти, SharedPreferences, кэш API, Firebase Auth на моках (mocktail), Platform Channel с подменой нативной стороны | `test/data` |
+| **BLoC / Cubit** | `bloc_test` + mocktail: HabitsBloc, MaterialsBloc (debounce, пагинация), Location, Metrics, History, Quote | `test/presentation/*_test.dart` |
+| **Widget** | экраны «Сегодня», формы, детали, навигация и redirect, адаптивная вёрстка (3 размера), карта, фото, устройство, геймификация | `test/presentation` |
+| **Производительность** | одна отметка перестраивает одну карточку | `test/performance` |
+| **Integration** | настоящее приложение целиком: **регистрация → новая привычка → ✔ → серия 1 день** | `integration_test/app_flow_test.dart` |
+
+**Покрытие: ≈ 83%** при требовании > 40% (без сгенерированного кода `*.g.dart`
+и локализации). CI падает, если покрытие опустится ниже 40%.
+
+Для integration-теста регистрация идёт через `InMemoryAuthRepository`
+(`integration_test/support/`) — тот же интерфейс `AuthRepository`, что и у
+Firebase, поэтому сценарий проходит без сети и настоящего проекта Firebase.
+
+## 18. Неделя 14 — release-сборка и подготовка к публикации
+
+Пошаговая инструкция (ключ, сборка, Crashlytics, Google Play, App
+Distribution, App Store): [`docs/release_guide.md`](docs/release_guide.md).
+
+| Требование | Что сделано |
+|---|---|
+| Подпись (keystore) | `android/app/build.gradle.kts` читает `android/key.properties`; без него — отладочный ключ, сборка не ломается. В CI ключ берётся из GitHub Secrets |
+| Иконка | `assets/icon/` → `flutter_launcher_icons` (Android, адаптивная иконка, iOS, web) |
+| Splash | `flutter_native_splash` (Android, Android 12+, iOS, web) |
+| Версия | `1.0.0+14` в `pubspec.yaml` |
+| Обфускация | `--obfuscate --split-debug-info=build/symbols` + R8 (`isMinifyEnabled`, `isShrinkResources`); символы — артефакт CI |
+| Crashlytics | `lib/core/firebase/crash_reporting.dart`: ошибки Flutter и асинхронные ошибки → Crashlytics; «Настройки → Отправить тестовый отчёт / Тестовый сбой» (видно, когда Firebase подключён) |
+| AAB | `flutter build appbundle` в CI → артефакт и Releases |
+| Материалы для магазина | [`docs/store/`](docs/store): описание ru/en, анкета Data safety, иконка 512, баннер 1024×500, скриншоты, [политика конфиденциальности](docs/store/privacy_policy.md) (страница `web/privacy.html` публикуется вместе с web-версией) |
+| App Store | краткие шаги в `docs/release_guide.md` |
+
+| Иконка | Баннер для Google Play |
+|---|---|
+| ![](docs/store/icon_512.png) | ![](docs/store/feature_graphic.png) |
+
+**Сделать самому (нужны ваши аккаунты):** создать keystore, подключить
+Firebase и сделать тестовый сбой (скриншот Crashlytics), загрузить AAB
+в Play Console или раздать APK через App Distribution.
+
+## 19. Недели 15–16 — презентация и защита
+
+- [`docs/presentation_plan.md`](docs/presentation_plan.md) — сценарий
+  демонстрации и видео на 7–10 минут: что показать, что сказать и куда
+  нажать, плюс что делать, если что-то пошло не так.
+- [`docs/defense_guide.md`](docs/defense_guide.md) — шпаргалка к защите:
+  устройство приложения, «маршрут одного нажатия» через все слои и ответы
+  на вопросы по каждой неделе.
+
+## 20. План по неделям
 
 | Неделя | Тема | Статус |
 |---|---|---|
@@ -620,11 +863,17 @@ Hive ◀──applyRemote (если новее)── Firestore snapshots (др�
 | 6 | Локальное хранение данных | ✅ |
 | 7 | GoRouter, адаптивный интерфейс | ✅ |
 | 8 | Firebase: Auth, Firestore, FCM | ✅ |
-| 9 | Google Maps, геолокация (места для учёбы рядом) | ⏳ |
-| 10 | Производительность, DevTools | ⏳ |
-| 11 | Камера/датчики, Platform Channel (Kotlin) | ⏳ |
-| 12 | CI/CD (GitHub Actions) | ⏳ |
-| 13 | Тестирование, покрытие > 40% | ⏳ (уже ~87%) |
-| 14 | Release-сборка, Crashlytics | ⏳ |
+| 9 | Google Maps, геолокация (места для привычек) | ✅ |
+| 10 | Производительность, DevTools | ✅ |
+| 11 | Камера/датчики, Platform Channel (Kotlin) | ✅ |
+| 12 | CI/CD (GitHub Actions) | ✅ |
+| 13 | Тестирование, покрытие > 40% | ✅ (~83%) |
+| 14 | Release-сборка, Crashlytics | ✅ |
+| 15–16 | Презентация, защита | ✅ (план демонстрации и шпаргалка) |
+| + | Модуль «Геймификация» | ✅ |
 
-Шпаргалка по коду для защиты: [`docs/defense_guide.md`](docs/defense_guide.md).
+**Что остаётся сделать вручную** (нужны устройство или ваши аккаунты):
+скриншоты DevTools «до/после» (`docs/week10_performance.md`), проверка камеры,
+шагомера и уведомлений на телефоне, подключение Firebase
+(`flutterfire configure`) и тестовый сбой Crashlytics, ключ Google Maps
+(по желанию), keystore и загрузка AAB (`docs/release_guide.md`).

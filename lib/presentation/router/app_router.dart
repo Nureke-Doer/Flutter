@@ -7,12 +7,15 @@ import '../../domain/repositories/auth_repository.dart';
 import '../providers/settings_notifier.dart';
 import '../screens/book_details_screen.dart';
 import '../screens/categories_screen.dart';
+import '../screens/device_screen.dart';
 import '../screens/edit_loaders.dart';
 import '../screens/goal_detail_screen.dart';
 import '../screens/goal_edit_screen.dart';
 import '../screens/goals_screen.dart';
 import '../screens/habit_detail_screen.dart';
 import '../screens/habit_edit_screen.dart';
+import '../screens/habit_history_screen.dart';
+import '../screens/habit_photos_screen.dart';
 import '../screens/habits_screen.dart';
 import '../screens/login_screen.dart';
 import '../screens/materials_screen.dart';
@@ -20,6 +23,7 @@ import '../screens/metric_detail_screen.dart';
 import '../screens/metric_edit_screen.dart';
 import '../screens/metrics_screen.dart';
 import '../screens/not_found_screen.dart';
+import '../screens/places_map_screen.dart';
 import '../screens/profile_screen.dart';
 import '../screens/scaffold_with_navigation.dart';
 import '../screens/settings_screen.dart';
@@ -45,10 +49,15 @@ abstract final class AppRoutes {
   static const habit = 'habit';
   static const habitNew = 'habit-new';
   static const habitEdit = 'habit-edit';
+  static const habitHistory = 'habit-history';
+  static const habitPhotos = 'habit-photos';
+  static const device = 'device';
   static const metrics = 'metrics';
   static const metric = 'metric';
   static const metricNew = 'metric-new';
   static const metricEdit = 'metric-edit';
+  static const places = 'places';
+  static const placePick = 'place-pick';
   static const materials = 'materials';
   static const book = 'book';
 }
@@ -182,6 +191,20 @@ GoRouter createRouter({
                     name: AppRoutes.settings,
                     builder: (context, state) => const SettingsScreen(),
                   ),
+                  // Неделя 11: Platform Channel, шагомер, время экрана.
+                  GoRoute(
+                    path: 'device',
+                    name: AppRoutes.device,
+                    builder: (context, state) => const DeviceScreen(),
+                  ),
+                  // Неделя 9: карта мест (?focus=<id> — открыть на месте).
+                  GoRoute(
+                    path: 'places',
+                    name: AppRoutes.places,
+                    builder: (context, state) => PlacesMapScreen(
+                      focusPlaceId: state.uri.queryParameters['focus'],
+                    ),
+                  ),
                   // Модуль «Геймификация»: пока он выключен в настройках,
                   // экраны метрик недоступны даже по прямой ссылке.
                   GoRoute(
@@ -244,7 +267,28 @@ GoRouter createRouter({
             builder: (context, state) =>
                 HabitEditLoader(habitId: state.pathParameters['id']!),
           ),
+          GoRoute(
+            path: 'photos',
+            name: AppRoutes.habitPhotos,
+            builder: (context, state) =>
+                HabitPhotosScreen(habitId: state.pathParameters['id']!),
+          ),
+          GoRoute(
+            path: 'history',
+            name: AppRoutes.habitHistory,
+            builder: (context, state) =>
+                HabitHistoryScreen(habitId: state.pathParameters['id']!),
+          ),
         ],
+      ),
+      // Выбор места для привычки: экран возвращает id места через pop.
+      GoRoute(
+        path: '/places/pick',
+        name: AppRoutes.placePick,
+        builder: (context, state) => PlacesMapScreen(
+          pickMode: true,
+          focusPlaceId: state.uri.queryParameters['selected'],
+        ),
       ),
       GoRoute(
         path: '/materials',

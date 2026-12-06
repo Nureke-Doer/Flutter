@@ -209,29 +209,36 @@ class CalendarHeatmap extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final firstMonday = addDays(startOfWeek(today), -7 * (weeks - 1));
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        const gap = 3.0;
-        final cell = ((constraints.maxWidth - gap * (weeks - 1)) / weeks).clamp(
-          4.0,
-          18.0,
-        );
-        return Row(
-          mainAxisAlignment: MainAxisAlignment.end,
-          children: [
-            for (var w = 0; w < weeks; w++)
-              Padding(
-                padding: EdgeInsets.only(left: w == 0 ? 0 : gap),
-                child: Column(
-                  children: [
-                    for (var d = 0; d < 7; d++)
-                      _cell(addDays(firstMonday, w * 7 + d), cell, gap, scheme),
-                  ],
+    // RepaintBoundary: карта из 140 клеток рисуется отдельным слоем и не
+    // перерисовывается, когда меняется что-то другое на экране.
+    return RepaintBoundary(
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          const gap = 3.0;
+          final cell = ((constraints.maxWidth - gap * (weeks - 1)) / weeks)
+              .clamp(4.0, 18.0);
+          return Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              for (var w = 0; w < weeks; w++)
+                Padding(
+                  padding: EdgeInsets.only(left: w == 0 ? 0 : gap),
+                  child: Column(
+                    children: [
+                      for (var d = 0; d < 7; d++)
+                        _cell(
+                          addDays(firstMonday, w * 7 + d),
+                          cell,
+                          gap,
+                          scheme,
+                        ),
+                    ],
+                  ),
                 ),
-              ),
-          ],
-        );
-      },
+            ],
+          );
+        },
+      ),
     );
   }
 
