@@ -764,7 +764,32 @@ flowchart LR
 **Скачать сборку:** вкладка **Actions** → нужный запуск → внизу **Artifacts**
 (`habit-study-tracker-apk`, `habit-study-tracker-aab`, `coverage-lcov`).
 
-## 17. План по неделям
+## 17. Неделя 13 — тестирование
+
+```bash
+flutter test --coverage              # unit + widget (240+ тестов)
+dart run tool/coverage.dart --min 40 # сводка покрытия по слоям
+xvfb-run -a flutter test integration_test/app_flow_test.dart -d linux  # как в CI
+flutter test integration_test/app_flow_test.dart                       # на телефоне
+```
+
+| Вид | Что проверяется | Где |
+|---|---|---|
+| **Unit** | серии (✘ обрывает, 0 и пусто не влияют), числовые привычки, статистика, цели, метрики в обоих режимах и лимиты, пересчёт после смены весов, расписание, расстояния, шагомер, напоминания, разбор чисел | `test/domain`, `test/core` |
+| **Репозитории и хранилище** | Hive (перезапуск, повреждённые записи, миграция), синхронизация с «облаком» в памяти, SharedPreferences, кэш API, Firebase Auth на моках (mocktail), Platform Channel с подменой нативной стороны | `test/data` |
+| **BLoC / Cubit** | `bloc_test` + mocktail: HabitsBloc, MaterialsBloc (debounce, пагинация), Location, Metrics, History, Quote | `test/presentation/*_test.dart` |
+| **Widget** | экраны «Сегодня», формы, детали, навигация и redirect, адаптивная вёрстка (3 размера), карта, фото, устройство, геймификация | `test/presentation` |
+| **Производительность** | одна отметка перестраивает одну карточку | `test/performance` |
+| **Integration** | настоящее приложение целиком: **регистрация → новая привычка → ✔ → серия 1 день** | `integration_test/app_flow_test.dart` |
+
+**Покрытие: ≈ 83%** при требовании > 40% (без сгенерированного кода `*.g.dart`
+и локализации). CI падает, если покрытие опустится ниже 40%.
+
+Для integration-теста регистрация идёт через `InMemoryAuthRepository`
+(`integration_test/support/`) — тот же интерфейс `AuthRepository`, что и у
+Firebase, поэтому сценарий проходит без сети и настоящего проекта Firebase.
+
+## 18. План по неделям
 
 | Неделя | Тема | Статус |
 |---|---|---|
@@ -780,7 +805,7 @@ flowchart LR
 | 10 | Производительность, DevTools | ✅ |
 | 11 | Камера/датчики, Platform Channel (Kotlin) | ✅ |
 | 12 | CI/CD (GitHub Actions) | ✅ |
-| 13 | Тестирование, покрытие > 40% | ⏳ (уже ~83%) |
+| 13 | Тестирование, покрытие > 40% | ✅ (~83%) |
 | 14 | Release-сборка, Crashlytics | ⏳ |
 
 Шпаргалка по коду для защиты: [`docs/defense_guide.md`](docs/defense_guide.md).
